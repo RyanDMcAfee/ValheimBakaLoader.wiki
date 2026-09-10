@@ -18,7 +18,7 @@ A layer is one saved copy of one world. BakaLoader shows six kinds, and it label
 
 A file pair named `{world}_{stamp}` with no `_backup_` in it is a rolling save. The game writes it, files it under the trimmed name, and never offers it as a world of its own. BakaLoader does the same: it is listed here as a layer of `{world}`, not as a world in the world picker. See [World file formats](World-file-formats).
 
-`AUTO SNAPSHOT` is the game's own rolling backup, written as it saves. The file is named `{world}_backup_auto-{stamp}`. How many are kept and how often they are taken is controlled by three settings on the Settings screen: Backups Kept, Backup Interval - Short (s) and Backup Interval - Long (s). Those go straight to the server as `-backups`, `-backupshort` and `-backuplong`. A fresh profile uses 4 backups, 7200 seconds and 43200 seconds.
+`AUTO SNAPSHOT` is the game's own rolling backup, written as it saves. The file is named `{world}_backup_auto-{stamp}`. How many are kept and how often they are taken is controlled by three settings on the Settings screen: Backups Kept, Backup Interval: Short (s) and Backup Interval: Long (s). Those go straight to the server as `-backups`, `-backupshort` and `-backuplong`. A fresh profile uses 4 backups, 7200 seconds and 43200 seconds.
 
 `LAST GOOD` is the game's pre-1.0 last known good pair, `{world}.fwl.old` and `{world}.db.old`.
 
@@ -38,7 +38,7 @@ The card on the Dashboard shows the countdown to the next save, the size and tim
 
 `OPEN` opens the save data folder in Explorer. Clicking the card itself opens the World Saves dialog, which lists the world's own files with sizes and times, the last five backups, and the folder path. From there, `Backups` opens the Barrow, `Open folder` opens Explorer and `Close` closes it.
 
-If the world has never saved you get "world files not found yet - created on first save", which is normal for a world you just named. A world with no backups yet says "No backups yet. The game lays down a snapshot as it saves, and BakaLoader copies the worlds aside before a build change."
+If the world has never saved you get "world files not found yet, they are created on the first save", which is normal for a world you just named. A world with no backups yet says "No backups yet. The game lays down a snapshot as it saves, and BakaLoader copies the worlds aside before a build change."
 
 ![The World Saves dialog before anything has been saved](images/empty-saves.png)
 
@@ -83,13 +83,20 @@ The button tells you why in its tooltip.
 
 Delete a world, or move it off this machine, and its backup layers stay behind. Nothing on the machine showed them, and until 1.0.1 nothing here did either, so the disk they held could not be seen or reclaimed.
 
-The Barrow now ends with a section headed **Backups without a world**, described as "layers left behind by a world that is no longer on disk - restore one to bring that world back, or delete it to reclaim the space". Each set is listed under the world it names, marked `no world on disk`, with its layer count and total size, and every layer sits on the same row as a live world's layers with `RESTORE` and the delete chip.
+The Barrow now ends with a section headed **Backups without a world**, described as "layers left behind by a world that is no longer on disk. Restore one to bring that world back, or delete one to reclaim the space.". Each set is listed under the world it names, marked `no world on disk`, with its layer count and total size, and every layer sits on the same row as a live world's layers with `RESTORE` and the delete chip.
 
 A world only counts as gone when it is missing from both worlds subfolders. Every live name in `worlds_local` and in `worlds` is gathered first, and a world in either one claims its layers wherever those layers sit. So a world you keep in `worlds` with its backups in `worlds_local` is not an orphan, and never shows up here.
 
 Restoring one brings that world back. There is no live world to copy aside first, so the layer is simply written out under the world's own name, and the restore is refused if something else has claimed that name while you had the panel open. Deleting one takes the space.
 
 A damaged layer here behaves exactly as it does inside a world: greyed for restore, still deletable. So a set that is only an orphaned `.db` is delete only.
+
+## Deleting a world
+
+`Delete world` sits beside `Backups` in the World Saves dialog and in the Barrow's own panel for a
+world. It asks you to type the world's name, keeps the backups unless you say otherwise, and is
+refused while a realm is running that world or still selects it. The whole thing is on
+[Deleting a world](Deleting-a-world).
 
 ## Deleting a layer
 

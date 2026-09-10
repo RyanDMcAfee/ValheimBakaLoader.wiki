@@ -22,7 +22,7 @@ Four steps.
 
 ![The domain wizard, welcome](images/domain-wizard-1.png)
 
-**Name the Waystone** takes the name. It is normalised as you type: a scheme, a path, a port or a trailing dot are stripped, then it is checked for shape. Letters, digits and hyphens, with at least one dot. The status line reads "type the name · letters, digits and hyphens, with at least one dot", then either "ᛉ a well-formed name · valheim.your-domain.com" or "ᚦ not a valid hostname - needs a dot, no spaces, no ports, like valheim.example.com".
+**Name the Waystone** takes the name. It is normalised as you type: a scheme, a path, a port or a trailing dot are stripped, then it is checked for shape. Letters, digits and hyphens, with at least one dot. The status line reads "type the name · letters, digits and hyphens, with at least one dot", then either "ᛉ a well-formed name · valheim.your-domain.com" or "ᚦ not a valid hostname: it needs a dot, no spaces and no ports, like valheim.example.com".
 
 ![Naming the domain](images/domain-wizard-2.png)
 
@@ -38,9 +38,9 @@ There is a Cloudflare note worth reading: set the cloud to DNS only, the grey on
 
 Three outcomes:
 
-"ᛉ the name answers with this server's IP - perfect" means it is done.
+"ᛉ the name answers with this server's IP, perfect" means it is done.
 
-"ᚦ the name resolves, but not to this server's public IP - a stale record, a proxy (orange cloud?), or propagation still in flight" means the record exists but points somewhere else. Usually propagation, or a proxy.
+"ᚦ the name resolves, but not to this server's public IP: a stale record, a proxy (orange cloud?), or propagation still in flight" means the record exists but points somewhere else. Usually propagation, or a proxy.
 
 "ᚦ the name does not resolve yet · give DNS a few minutes, then Check again" means nothing is there yet.
 

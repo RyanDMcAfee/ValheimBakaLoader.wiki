@@ -76,13 +76,23 @@ Two sparklines, sampled from the server process itself, not the whole machine. A
 
 ## The Upkeep card
 
-Click the header to expand it. Four switches.
+Click the header to expand it. Seven switches, in reading order.
 
 ![The Upkeep card expanded](images/dashboard-upkeep.png)
 
-`Auto-update BakaLoader` fetches new releases at launch and on restarts. With it off, an update notice tells you one exists and waits.
+`Check for BakaLoader updates` asks GitHub for a newer release. It runs at launch and again before a scheduled restart, so a machine that never closes the app still finds out. Nothing is installed by this switch alone.
+
+`Auto-update BakaLoader` is what installs one. It is dimmed while checking is off, because there would be nothing to install from: the row carries the reason as its tooltip, "turn on update checking above to let BakaLoader install a new version", and clicking it says "update checking is off. Turn it on to let BakaLoader install a new version".
+
+![The Upkeep card with update checking off](images/dashboard-upkeep-checking-off.png)
+
+The standing update notice reads both switches, so it tells you the truth rather than promising an install that cannot happen. With both on, "It installs the next time you close the app." With checking on and installing off, "Auto-update is off, so it waits until you turn that on in Upkeep." With checking off, "Update checking is off in Upkeep, so nothing installs itself until you turn it back on."
+
+`Update mods at scheduled restarts` installs waiting Thunderstore updates during a scheduled restart, and once the server has sat empty for ten minutes. See [Automatic restarts](Automatic-restarts).
 
 `Start BakaLoader with Windows` adds an entry under the Windows Run key. It is applied the moment you flip it, and it moves itself if you move the app.
+
+`Start minimized` opens the window minimized to the taskbar. There is no tray icon, so it waits on the taskbar rather than in the notification area.
 
 `Share anonymous usage stats` controls the heartbeat. Exactly three fields, every five minutes: a one way hash of your MAC address and machine name, the app version, and whether a server is running. Nothing else. See [Privacy and network](Privacy-and-network).
 

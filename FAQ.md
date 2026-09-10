@@ -36,7 +36,7 @@
 
 **Does updating a mod delete my config?** No. Configs live in `BepInEx\config` and the update only touches the mod's own folder in `plugins`.
 
-**Can it update mods on a schedule?** Yes. With auto update on, it waits until the server has been empty for 10 minutes, then restarts and applies them in the gap while the server is down.
+**Can it update mods on a schedule?** Yes. Turn on `Update mods at scheduled restarts` in the Upkeep card. They are installed during a scheduled restart, and also once the server has sat empty for ten minutes, in the gap while the server is down.
 
 **Will it update the mods my players have?** No. It only manages the server.
 
@@ -59,6 +59,10 @@
 **Does it delete anything?** Only what you tell it to. Deleting a backup layer and deleting a profile with its files are both explicit and both confirmed.
 
 **Can I go back to an old save?** Yes, from the backup manager. It copies the live world aside first, so a restore is itself undoable.
+
+**How do I reset the statistics?** `Reset statistics` in the page head on the [Statistics](Statistics-(Skald)) screen. It asks first, clears every counter for every server, and renames the old journal to `analytics.json.bak-<stamp>` beside itself. One backup is kept, so a second reset replaces the first.
+
+**How do I delete a world?** `Delete world`, beside `Backups` in the World Saves dialog and in the Barrow's panel for that world. You have to type the world's name exactly to confirm, and `Also delete its backups` is off by default so the layers stay behind unless you say otherwise. It is refused while a server is running that world, and while any realm still selects it: point that realm at another world first. See [Deleting a world](Deleting-a-world).
 
 **I deleted a world. Can I get it back?** If its backup layers are still on disk, yes. They show under **Backups without a world** at the bottom of the backup manager, and restoring one brings the world back under its own name.
 

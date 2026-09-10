@@ -56,7 +56,7 @@ Press Enter and it goes straight to the server over RCON. So the palette doubles
 
 An entry that cannot work right now is greyed with a reason in its tooltip.
 
-Save world now, Kill all monsters, Broadcast message and Send console command all need the server running, so they say "Server not running - nothing to send the command to".
+Save world now, Kill all monsters, Broadcast message and Send console command all need the server running, so they say "Server not running, so there is nothing to send the command to".
 
 Update server needs an update actually waiting, an install BakaLoader can update, and the server stopped.
 

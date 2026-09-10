@@ -52,7 +52,7 @@ While you edit a profile, a live check warns about overlaps without blocking you
 
 "Game port 2456 overlaps 'Final Sunset' (uses 2456-2457). Space game ports at least 2 apart."
 
-Two profiles on the same RCON port, two profiles pointing at the same install ("Shares its install... their mods and configs would collide"), and two profiles pointing the same world name at the same save folder all get their own warning.
+Two profiles on the same RCON port, two profiles pointing at the same install ("Shares its install (valheim_server.exe) with 'Final Sunset', so their mods and configs would collide. Give this realm its own install."), and two profiles pointing the same world name at the same save folder all get their own warning.
 
 ## The chip menu
 

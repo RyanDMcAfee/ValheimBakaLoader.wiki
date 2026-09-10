@@ -66,9 +66,9 @@ If an edit comes back as not found, because someone deleted the post or the webh
 
 "That does not look like a Discord webhook URL. It should start with https://discord.com/api/webhooks/"
 
-"Discord says that webhook does not exist. It may have been deleted - create a new one and paste the fresh URL."
+"Discord says that webhook does not exist. It may have been deleted, so create a new one and paste the fresh URL."
 
-"Discord answered 429 - try again in a moment."
+"Discord answered 429. Try again in a moment."
 
 "No server snapshot is available yet." means BakaLoader has not seen the server yet, so there is nothing to post.
 

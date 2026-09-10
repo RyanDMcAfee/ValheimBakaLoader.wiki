@@ -39,13 +39,17 @@ a loop cannot turn into a stream of prompts.
 
 ## Restarts and mod updates
 
-A scheduled restart carries pending mod updates with it when auto update is on, and the countdown
-says so: each warning gains " (2 mod updates pending)".
+One switch drives both halves of this: `Update mods at scheduled restarts`, in the Upkeep card on the
+[Dashboard](Dashboard-(Hearth)). It is app wide, not per realm.
 
-The empty server update check is separate from the empty server restart switch, and runs whether or
-not that switch is on. Ten minutes after the last player leaves, and every ten minutes after that,
-BakaLoader looks for mod updates. If there are any and auto update is on, it restarts and applies
-them in the gap while the process is down. That is the only mod update path that is safe by
+A scheduled restart carries pending mod updates with it when that switch is on, and the countdown says
+so: each warning gains " (2 mod updates pending)".
+
+The empty server check is the other half, and it is separate from the Empty-Server Restart switch. It
+starts watching whenever the last player leaves, whether or not that restart rule is on. Ten minutes
+later, and every ten minutes after that while the server stays empty, BakaLoader looks for mod updates.
+If there are any it restarts and applies them in the gap while the process is down. With
+`Update mods at scheduled restarts` off, the count comes back as zero and nothing happens. That is the only mod update path that is safe by
 construction, because nothing touches a plugin file while the server has it open. See
 [Mods](Mods).
 

@@ -54,7 +54,7 @@ Config files are not touched. They live in `BepInEx\config`, and nothing in the 
 
 ## Installing from a link
 
-`Add from Thunderstore` opens a single field. The body says: "Paste any Thunderstore link. The mod's page, its versions page, a direct download link, or a ror2mm:// mod manager link. If the link has no version, the latest release is installed."
+`Add from Thunderstore` opens a single field. The body says: "Paste any Thunderstore link. The mod's page, its versions page, a direct download link, or a ror2mm:// mod-manager link. If the link has no version, the latest release is installed."
 
 All of these work:
 
@@ -68,7 +68,7 @@ ror2mm://v1/install/thunderstore.io/denikson/BepInExPack_Valheim/5.4.2333/
 
 A link without a version installs the latest. A link with one installs exactly that version.
 
-Bad links get a specific message rather than a generic failure. "Paste a Thunderstore link first." for an empty box, "That doesn't look like a link (missing https:// or ror2mm://).", "Not a thunderstore.io link.", "Download links need owner, mod name, and version - e.g. /package/download/denikson/BepInExPack_Valheim/5.4.2333/." and a few more in the same shape.
+Bad links get a specific message rather than a generic failure. "Paste a Thunderstore link first." for an empty box, "That doesn't look like a link (missing https:// or ror2mm://).", "Not a thunderstore.io link.", "Download links need owner, mod name, and version, for example /package/download/denikson/BepInExPack_Valheim/5.4.2333/." and a few more in the same shape.
 
 **Dependencies are not installed for you.** If a mod needs another mod, paste that one's link too. There is no dependency resolver.
 
@@ -88,7 +88,7 @@ BakaLoader will not remove its own bundled plugins here: "This plugin is managed
 
 Some player actions need a mod on the server. If BakaLoader's own Commander plugin is installed, everything works and you never see this. If it is not, and the third party mods that do the same job are also missing, a banner appears on the [Players](Players-(Vikings)) screen:
 
-> Some actions are unavailable - the server is missing required mods
+> Some actions are unavailable because the server is missing required mods
 
 with a line per mod and an `Install missing mods` button. That button downloads and installs them, and the note beside it says "fetched from Thunderstore · loads on the next server start". Installing a brand new plugin folder is safe while the server runs, because nothing has that folder open yet.
 
@@ -104,7 +104,7 @@ with a `Review in Mods` button. It stays until you deal with it or dismiss it.
 
 ## Updating on a schedule
 
-Turn on auto update in the profile and BakaLoader will do it without you. It waits until the server has been running with nobody on it for 10 minutes, re-checks for updates every 10 minutes after that, and if there are any it restarts the server with the reason "empty" and applies them.
+Turn on `Update mods at scheduled restarts`, in the Upkeep card on the [Dashboard](Dashboard-(Hearth)), and BakaLoader will do it without you. Waiting updates are installed during a scheduled restart. Separately, it waits until the server has been running with nobody on it for 10 minutes, re-checks every 10 minutes after that, and if there are any it restarts the server with the reason "empty" and applies them.
 
 That path is the safe one by construction. The mod files are replaced after the server process has exited and before it is started again, so nothing is ever swapped under a running server.
 

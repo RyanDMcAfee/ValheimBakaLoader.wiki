@@ -22,6 +22,10 @@ Each screen has a plain name with its Norse name as a caption. A `Show Norse nam
 | [Discord](Discord-(Herald)) (Herald) | One status post in a Discord channel that edits itself as the server changes. |
 | [Statistics](Statistics-(Skald)) (Skald) | Uptime, sessions, deaths and mod history, counted on your machine only. |
 
+## New in 1.0.2
+
+Three switches in the Upkeep card: update checking separated from installing, one switch for both automatic mod update paths, and start minimized. A password rule switch under the password box. `Delete world`, with a typed confirmation, in the World Saves dialog and the Barrow. `Reset statistics` on the Statistics screen. See [Release notes](Release-notes).
+
 ## New in 1.0.1
 
 BakaLoader can now update the Valheim server for you. When Steam has an update queued, the start prompt offers `Update and start`: it copies your worlds aside, runs the update through Steam or steamcmd depending on how the server was installed, then starts it. See [Server updates and the launch guard](Server-updates-and-the-launch-guard).
@@ -36,7 +40,7 @@ Live player positions in the roster, the Ashlands drawn with the game's real ter
 
 **[Server updates and the launch guard](Server-updates-and-the-launch-guard)** covers the three prompts the guard can raise, and **[Updating the server](Updating-the-server)** covers what Update and start actually does and what happens when it fails.
 
-**[Worlds, backups and restore](Worlds-backups-and-restore)** covers every backup layer, the restore flow and what is safe to delete. **[World file formats](World-file-formats)** has the 1.0 folder format and the one way conversion.
+**[Worlds, backups and restore](Worlds-backups-and-restore)** covers every backup layer, the restore flow and what is safe to delete. **[Deleting a world](Deleting-a-world)** covers taking one off the disk for good. **[World file formats](World-file-formats)** has the 1.0 folder format and the one way conversion.
 
 **[Multiple servers](Multiple-servers)** covers profiles, isolated installs, ports and bringing an old world back.
 

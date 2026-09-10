@@ -16,17 +16,21 @@ These are per server. Each profile has its own copy. Nothing here reaches a runn
 
 **World Seed** is read only with a `COPY` chip. A world's seed is set when it is created and can never change. The one exception is a world that has not been created yet, where the first run wizard can set one.
 
-**Password** with a `SHOW` chip. Valheim rejects a password that appears inside the server name, and rejects one shorter than five characters.
+**Password** with a `SHOW` chip, and under it a switch, **Require a 5 character password**.
+
+The rule is Valheim's, not BakaLoader's. A public server needs a password. It has to be at least 5 characters, and it may not contain the server name or the world name. With the switch on, BakaLoader stops the start and names the rule that was broken: "The password needs at least 5 characters.", "The password may not contain the server name ('Baka Gaijin').", "The password may not contain the world name ('Midgard').", or "Community (public) servers require a password. Set one, or turn off the Community Server option."
+
+With it off, BakaLoader starts the server anyway and leaves the last word to the game, which will turn the password down itself. The switch is app wide: it applies to every realm, not just this one.
 
 **Port** defaults to 2456. The server also silently uses the port above it, so if you run two servers space their ports at least 2 apart.
 
-**Visibility** is one switch, "Public - listed in community browser". Off means friends need the address, which is most private servers.
+**Visibility** is one switch, "Public, listed in community browser". Off means friends need the address, which is most private servers.
 
 **Crossplay** adds the crossplay backend, which is what gives you a join code that works from consoles.
 
 **Save Interval (s)** is how often the world is written, 600 seconds by default. This is your real crash exposure. Ten minutes means up to ten minutes lost if the machine dies.
 
-**Backups Kept**, **Backup Interval - Short (s)** and **Backup Interval - Long (s)** are Valheim's own automatic backups, passed straight through as `-backups`, `-backupshort` and `-backuplong`. A fresh profile uses 4, 7200 and 43200. The save interval has to be less than or equal to both intervals, and short has to be less than or equal to long.
+**Backups Kept**, **Backup Interval: Short (s)** and **Backup Interval: Long (s)** are Valheim's own automatic backups, passed straight through as `-backups`, `-backupshort` and `-backuplong`. A fresh profile uses 4, 7200 and 43200. The save interval has to be less than or equal to both intervals, and short has to be less than or equal to long.
 
 ## World modifiers
 

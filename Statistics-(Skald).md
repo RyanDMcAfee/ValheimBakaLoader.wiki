@@ -56,9 +56,17 @@ The separate anonymous heartbeat is a different thing entirely, sends three fiel
 
 ## Resetting it
 
-There is no reset button in the app. To clear the history, close BakaLoader and delete `analytics.json`, or edit it and empty the `events` array. It is recreated on the next event.
+New in 1.0.2. `Reset statistics` sits in the page head, with the tooltip "Clear every counted number and start the journal again".
 
-Close the app first. Deleting it while BakaLoader is running means the next write puts it straight back.
+![Confirming a statistics reset](images/modal-reset-statistics.png)
+
+It asks first, and the dialog says the two things worth knowing. That it clears everything for every server, because they are all counted in the one journal: "Uptime, starts, crashes, playtime, sessions, deaths and the mod chronicle all go back to nothing, for every realm. They are counted in one journal on this machine." And that the old journal is not thrown away: "The old journal is set aside as one backup copy beside it, and the counting starts again from now."
+
+The old file is renamed to `analytics.json.bak-20260910-181500`, with the stamp taken when you pressed it. One copy is kept, so a second reset replaces the first backup rather than leaving a pile of them. The toast names the file it kept.
+
+The counters are cleared in memory whether or not the rename works, so you always get what you asked for. If the file could not be set aside, the log says so and only the kept copy is missing.
+
+You can still do it by hand: close BakaLoader and delete `analytics.json`. Close the app first, or the next write puts it straight back.
 
 ## How the roster uses it
 

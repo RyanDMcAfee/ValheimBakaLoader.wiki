@@ -20,8 +20,8 @@ These are read once, when the server session starts, into a snapshot the running
 | Password | `password` | adds `-password "<value>"` when not blank |
 | Save Interval (s) | `saveInterval` | `-saveinterval <value>` |
 | Backups Kept | `backupCount` | `-backups <value>` |
-| Backup Interval - Short (s) | `backupIntervalShort` | `-backupshort <value>` |
-| Backup Interval - Long (s) | `backupIntervalLong` | `-backuplong <value>` |
+| Backup Interval: Short (s) | `backupIntervalShort` | `-backupshort <value>` |
+| Backup Interval: Long (s) | `backupIntervalLong` | `-backuplong <value>` |
 | World modifiers | on the world entry, not the server | `-preset X`, or one `-modifier key value` per dial, or `-setkey key`. A preset wins and the two are never combined. |
 | Additional Launch Args | `additionalArgs` | appended verbatim after sanitizing |
 | Server Executable | `valheimServerPath` | overrides the app wide exe path for this profile. Blank inherits. |
@@ -50,7 +50,11 @@ Server name must not equal the world name. Password rules apply when password va
 
 | Field on screen | Key | What it does | Takes effect |
 |---|---|---|---|
-| Auto-update BakaLoader (Upkeep) | `autoUpdateBakaLoader` | allows the self update to download and install | Immediately, read fresh each time |
+| Check for BakaLoader updates (Upkeep) | `checkForUpdates` | asks GitHub for a newer release, at launch and before a scheduled restart | Immediately |
+| Auto-update BakaLoader (Upkeep) | `autoUpdateBakaLoader` | allows the self update to download and install. Both this and `checkForUpdates` have to be on before anything installs itself | Immediately, read fresh each time |
+| Update mods at scheduled restarts (Upkeep) | `autoUpdateMods` | installs waiting Thunderstore updates during a scheduled restart, and once the server has been empty for ten minutes | Immediately, read fresh each time |
+| Start minimized (Upkeep) | `startMinimized` | the window opens minimized to the taskbar | Next app launch |
+| Require a 5 character password (Settings) | `enablePasswordValidation` | stops a start whose password breaks Valheim's own rule, rather than letting the game turn it down | Next server start |
 | Start BakaLoader with Windows (Upkeep) | `startWithWindows` | writes or removes the Windows Run entry | Immediately |
 | Share anonymous usage stats (Upkeep) | `shareAnonymousStats` | allows the heartbeat | Immediately, read fresh on every beat |
 | Show Norse names (Upkeep) | `plainTerminology`, inverted | swaps Norse labels for plain English | Immediately |
@@ -62,14 +66,6 @@ Server name must not equal the world name. Password rules apply when password va
 ### Keys with no control on screen
 
 These are real and they work. They just have no switch at the moment.
-
-`checkForUpdates` gates the daily passive update check. Defaults on.
-
-`autoUpdateMods` gates the automatic mod update on an empty server. Defaults off.
-
-`startMinimized` starts the app minimised. Read once at launch. Defaults off.
-
-`enablePasswordValidation` turns the password rules on or off. Defaults on.
 
 `darkMode` themes the native window chrome, the splash and the system dialogs. The main screen has its own dark styling and does not follow it. Defaults on. Nothing re-applies it after a change, so it would need an app restart.
 

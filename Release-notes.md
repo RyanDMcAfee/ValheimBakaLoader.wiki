@@ -2,6 +2,32 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the three that matter for anything written in this wiki.
 
+## 1.0.2
+
+### Upkeep
+
+Three new switches in the Upkeep card on the Dashboard.
+
+`Check for BakaLoader updates` asks GitHub for a newer release, at launch and again before a scheduled restart, so a machine that never closes the app still finds out. It only checks. `Auto-update BakaLoader` is what installs one, and it is now dimmed while checking is off, with the reason on the row. The standing update notice reads both switches, so it no longer promises an install that cannot happen.
+
+`Update mods at scheduled restarts` is the one switch behind both automatic mod update paths: during a scheduled restart, and once the server has sat empty for ten minutes.
+
+`Start minimized` opens the window minimized to the taskbar. There is no tray icon, so it waits there rather than in the notification area.
+
+### Settings
+
+`Require a 5 character password` sits under the password box. Valheim wants a password of at least 5 characters that does not contain the server name or the world name, and a public server needs one at all. With the switch on BakaLoader stops the start and names the rule that was broken. With it off it starts anyway and leaves the last word to the game.
+
+### Deleting a world
+
+`Delete world` in the World Saves dialog and in the Barrow. It takes the world folder or the legacy pair, any world of the same name in the other worlds folder, and the biome cache the game keeps for it. `Also delete its backups` is off by default. You have to type the world's name exactly to confirm.
+
+It is refused while a server is running that world, and while any realm still selects it, and the button is greyed with the reason rather than offered and then turned down.
+
+### Statistics
+
+`Reset statistics` clears every counter for every server, since they are all counted in one journal, and sets the old journal aside as `analytics.json.bak-<stamp>` rather than throwing it away. One copy is kept.
+
 ## 1.0.1
 
 ### Update the server from the app

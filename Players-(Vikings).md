@@ -40,7 +40,7 @@ Right click a row, or press the `⋯` button at the end of it. Same menu either 
 
 `Smite` kills them. Asks for a second click first.
 
-`Teleport…` opens a box: "destination - player name, or x,z,y coords (spaces fine)". Both work.
+`Teleport…` opens a box: "destination: player name, or x,z,y coords (spaces fine)". Both work.
 
 `Spawn item at…` opens the item picker. See below.
 
@@ -86,9 +86,9 @@ Spawned items carry the same cheat marking the game's own spawn command applies.
 
 If the server cannot take remote commands, a banner sits above the table:
 
-> Some actions are unavailable - the server is missing required mods
+> Some actions are unavailable because the server is missing required mods
 
-with a line per mod saying what it is needed for, and an `Install missing mods` button. The note beside it: "fetched from Thunderstore · loads on the next server start."
+with a line per mod saying what it is needed for, and an `Install missing mods` button. The note beside it: "fetched from Thunderstore · loads on the next server start"
 
 Normally you never see this, because BakaLoader installs its own plugin that does the job. See [How mods are matched and updated](Mods-matching-and-updates) and [For mod authors](For-mod-authors).
 

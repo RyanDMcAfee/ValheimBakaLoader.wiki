@@ -22,6 +22,7 @@
 [Server updates and the launch guard](Server-updates-and-the-launch-guard)
 [Updating the server](Updating-the-server)
 [Worlds, backups and restore](Worlds-backups-and-restore)
+[Deleting a world](Deleting-a-world)
 [Multiple servers](Multiple-servers)
 [Custom domain](Custom-domain)
 [The condition bar](The-condition-bar)
