@@ -1,0 +1,119 @@
+# Command palette and shortcuts
+
+Press `Ctrl+K` anywhere in the app and type. It is the fastest way to do almost anything, and the only way to reach a couple of things.
+
+![The command palette](images/command-palette.png)
+
+## Opening it
+
+`Ctrl+K`, or `Cmd+K`, or click the `Command` chip in the title bar. Press it again to close. `Escape` closes it too.
+
+Type to filter. `↑` and `↓` move between what is left. `Enter` runs the highlighted one.
+
+## What is in it
+
+**Restart server**, **Start server**, **Stop server** are the lifecycle. Restart is here because the header strip only carries one button.
+
+**Save world now** asks the server to write the world immediately.
+
+**Kill all monsters** clears hostiles. Players, tamed animals and training dummies are spared.
+
+**Broadcast message…** opens a box and shows what you type to everyone in game.
+
+![A text prompt](images/modal-prompt.png)
+
+**Send console command…** opens the console dialog. See below.
+
+**Kick player…** picks a player and disconnects them.
+
+**Update server** runs the Valheim server update. See [Server updates and the launch guard](Server-updates-and-the-launch-guard).
+
+**Update all mods** updates every mod with a newer version on Thunderstore.
+
+**Copy join address** puts the address on the clipboard.
+
+**Discord sharing** goes to the [Discord](Discord-(Herald)) screen.
+
+**Custom domain** opens the domain wizard.
+
+**World backups** opens the backup manager. See [Worlds, backups and restore](Worlds-backups-and-restore).
+
+**Server analytics** goes to [Statistics](Statistics-(Skald)).
+
+**Open world folder**, **Open config folder**, **Open plugins folder**, **Open server logs** open those folders in Explorer.
+
+**Log settings…** opens the log settings dialog.
+
+## Typing something that is not there
+
+If nothing matches what you typed, one extra entry appears at the bottom:
+
+> Send "give me my sword back" to server console
+
+Press Enter and it goes straight to the server over RCON. So the palette doubles as a console line without switching screens.
+
+## Greyed entries
+
+An entry that cannot work right now is greyed with a reason in its tooltip.
+
+Save world now, Kill all monsters, Broadcast message and Send console command all need the server running, so they say "Server not running - nothing to send the command to".
+
+Update server needs an update actually waiting, an install BakaLoader can update, and the server stopped.
+
+Start, Stop and Restart follow whether the server can currently be started or stopped.
+
+## The console dialog
+
+`Send console command…` opens a bigger version with a list of the commands worth knowing.
+
+![The console dialog](images/modal-console.png)
+
+`save` writes the world to disk.
+
+`playerlist` lists online players and their positions.
+
+`baka_killall` kills hostile mobs only, sparing players, pets and allies.
+
+`broadcast center <message>` shows a banner to everyone online.
+
+`dmg <player> <amount>` damages a player. A negative amount heals.
+
+`tp <player> <x,z,y | player>` teleports a player to coordinates or to another player.
+
+`kick <player | hostId>` removes someone.
+
+`baka_spawn <prefab> <x,z,y> [amount] [level]` spawns an object into the world.
+
+`skiptime <seconds>` advances world time.
+
+`sleep` skips to morning.
+
+Clicking a command with no arguments, like `save` or `playerlist`, sends it straight away. Clicking one that takes arguments puts it in the box for you to finish.
+
+Anything the plugin does not recognise is passed to the game's own console, so the rest of Valheim's commands work too.
+
+## Other keys
+
+`Escape` closes any dialog, the palette or the context menu.
+
+`Enter` in a text prompt confirms it.
+
+Right click a player row, a mod row or a server chip for its own menu. The `⋯` button at the end of a player row opens the same menu, so a trackpad and the keyboard both reach it.
+
+## A worked example
+
+Someone is about to log off and you want to restart, but you are on the Map screen.
+
+`Ctrl+K`, type `res`, `Restart server` is highlighted, press Enter. The countdown starts and warns them in game at 1 minute, 30 seconds and 10 seconds.
+
+Or you want to check something quickly: `Ctrl+K`, type `playerlist`, no match, so the bottom entry offers to send it to the console. Enter, and the reply comes back in the log.
+
+## Questions people ask
+
+**Ctrl+K does nothing.** A text field has focus and is swallowing it. Click elsewhere first.
+
+**Everything is greyed out.** The server is not running. Most of the palette talks to a live server.
+
+**Can I add my own commands?** No. Type them into the palette instead, and anything with no match goes to the console.
+
+**Does the console need a mod?** RCON has to be on and something has to be answering it. BakaLoader installs its own plugin for that at every server start. See [For mod authors](For-mod-authors).

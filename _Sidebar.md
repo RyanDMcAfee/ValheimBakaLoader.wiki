@@ -1,0 +1,44 @@
+### BakaLoader
+
+[Home](Home)
+[Install and first run](Install-and-first-run)
+
+**Screens**
+
+[Dashboard (Hearth)](Dashboard-(Hearth))
+[Players (Vikings)](Players-(Vikings))
+[Mods](Mods)
+[Settings (World)](Settings-(World))
+[Map (Atlas)](Map-(Atlas))
+[Configs (Runes)](Configs-(Runes))
+[Log (Saga)](Log-(Saga))
+[Discord (Herald)](Discord-(Herald))
+[Statistics (Skald)](Statistics-(Skald))
+
+**Guides**
+
+[Running the server](Running-the-server)
+[Automatic restarts](Automatic-restarts)
+[Server updates and the launch guard](Server-updates-and-the-launch-guard)
+[Updating the server](Updating-the-server)
+[Worlds, backups and restore](Worlds-backups-and-restore)
+[Multiple servers](Multiple-servers)
+[Custom domain](Custom-domain)
+[The condition bar](The-condition-bar)
+[Command palette and shortcuts](Command-palette-and-shortcuts)
+[Privacy and network](Privacy-and-network)
+
+**Reference**
+
+[Settings reference](Settings-reference)
+[How mods are matched and updated](Mods-matching-and-updates)
+[The bundled plugins](Bundled-plugins)
+[World file formats](World-file-formats)
+[How the map is drawn](How-the-map-is-drawn)
+[For mod authors](For-mod-authors)
+
+**Help**
+
+[Troubleshooting](Troubleshooting)
+[FAQ](FAQ)
+[Release notes](Release-notes)

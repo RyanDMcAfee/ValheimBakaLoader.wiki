@@ -1,0 +1,79 @@
+# Configs (Runes)
+
+Edit your mods' config files without leaving the app. BepInEx writes a `.cfg` file per plugin, and this screen lists them and lets you change them in place.
+
+![The Configs screen](images/screen-configs.png)
+
+## The list
+
+Every `*.cfg` file in `<server folder>\BepInEx\config`, top level only. Click one to open it in the editor on the right. The subtitle says how many there are.
+
+A file with unsaved changes shows a dot beside its name.
+
+If the folder holds nothing, the list shows "no .cfg scrolls found". Usually that means the server has not been started since the mods were installed. BepInEx writes a plugin's config the first time it loads.
+
+## The toolbar
+
+`Open folder` opens `BepInEx\config` in Explorer.
+
+`Reload` re-reads the list and the open file from disk. If you have unsaved changes it asks first: "Discard changes?" with the file named, and a `Discard & reload` button.
+
+`Save` writes the open file. It asks for a second click first: the button changes to `Confirm save?` for three seconds, then goes back to `Save` if you do not press it again. A config file is a live server's behaviour, and a stray click on the wrong file is worth one more press.
+
+Switching to a different file with unsaved changes asks the same "Discard changes?" question.
+
+## When changes take effect
+
+BepInEx reads a config when the plugin loads, which is at server start. Some mods watch their config file and re-read it live, but most do not, and you cannot tell which from here.
+
+The safe rule: stop the server, edit, save, start.
+
+Editing a config while the server runs is not blocked. It just may not do anything until the next start, and a mod that does watch its file will pick up a half typed value if you save mid edit.
+
+## What the editor is
+
+A plain text box. No syntax highlighting, no validation, no undo beyond what the text box gives you. What you type is what is written.
+
+BepInEx config format is sections in square brackets, then `Key = Value`, with comments on lines starting with `#`. A typical file:
+
+```
+## Settings file was created by plugin Warfare v1.9.7
+## Plugin GUID: Therzie.Warfare
+
+[General]
+
+## Enable the new weapons
+# Setting type: Boolean
+# Default value: true
+EnableWeapons = true
+```
+
+Leave the comment lines alone. Some mods regenerate the file and use them.
+
+## What can be opened
+
+Only a bare `*.cfg` name in that one folder. A name with a path in it is refused, so nothing on this screen can reach outside `BepInEx\config`.
+
+## A worked example
+
+You want raids off in a difficulty mod.
+
+Stop the server. Open Configs. The list shows `Therzie.Warfare.cfg` among others. Click it. The file opens on the right.
+
+Find the key, change `EnableRaids = true` to `EnableRaids = false`. The file's name in the list gains a dot.
+
+Press `Save`. It changes to `Confirm save?`. Press it again. The toast reads "Rune etched · Therzie.Warfare.cfg saved" and the log records it.
+
+Start the server. Check the [Log](Log-(Saga)) for the plugin loading without complaint.
+
+## Questions people ask
+
+**My mod's config is not in the list.** Start the server once. BepInEx writes the file on the plugin's first load. If it is still missing, the mod may not use BepInEx configuration at all.
+
+**Can I edit `BepInEx.cfg` itself?** Yes, it is in the same folder and it is listed. Be careful, it controls whether BepInEx loads at all.
+
+**Do my configs survive a mod update?** Yes. Updating a mod only touches `BepInEx\plugins\<Author-ModName>`. Config files are in a different folder. See [How mods are matched and updated](Mods-matching-and-updates).
+
+**Removing a mod deleted my config.** Only if you left the checkbox ticked in the removal dialog. It offers to delete configs whose names look like the mod's, and it copies them into the removal backup first.
+
+**Is there an undo?** Not in the app. Press `Reload` before saving to go back to what is on disk.

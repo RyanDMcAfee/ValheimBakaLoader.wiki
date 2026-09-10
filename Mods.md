@@ -1,0 +1,137 @@
+# Mods
+
+Keeping mods current is the worst part of running a modded server. The Mods screen reads the server's own BepInEx plugins folder, checks each mod against Thunderstore, and tells you which ones have a newer version. You can update one, update all, or paste a Thunderstore link to install something new.
+
+Nothing here loads while the server is running. BepInEx reads the plugins folder once, at launch, so every change on this page takes effect at the next server start.
+
+![The Mods screen](images/screen-mods.png)
+
+## The toolbar
+
+`Add from Thunderstore` opens a box for a link. See [Installing from a link](#installing-from-a-link).
+
+`Scan Thunderstore` reads the plugins folder and checks every mod against the community index. The subtitle under the title shows the count and the time of the last scan, like `63 loaded · Thunderstore index · last scan 21:38`.
+
+`Update all (2)` updates every mod with a newer version. The number in the button is how many.
+
+## The table
+
+Four columns, all sortable by clicking the header.
+
+**Name** is the mod name in bold with the author under it, both read from the folder name in `BepInEx\plugins`.
+
+**Installed** is the version from that mod's `manifest.json`, or `unknown` if it has no manifest.
+
+**Latest** is the newest version on Thunderstore, or `-` if the mod could not be matched to a package.
+
+**Status** is `Update` in amber when a newer version exists, or `Current` in green.
+
+Right click a row for the row menu: `Open Thunderstore page` and `Remove mod…`.
+
+![The mod row menu](images/mod-menu.png)
+
+`Open Thunderstore page` is new in 1.0.1. It opens that mod's own page in your browser. The scan is what pairs a plugin folder with a page, so a hand dropped plugin or one that is not on Thunderstore has none, and the entry is greyed with the hint "Not on Thunderstore" rather than opening nothing.
+
+![The row menu for a mod that is not on Thunderstore](images/mod-menu-unmatched.png)
+
+## Before the first scan
+
+The table shows "Mods have not been scanned", with the reason "A scan reads this server's BepInEx folder and checks Thunderstore for newer versions" and a `Scan Thunderstore` button. Scanning shows "Scanning Thunderstore". A scan that finds nothing shows "No mods installed" with "Nothing was found in this server's BepInEx plugins folder. Check the server path in Settings, or add a mod from Thunderstore."
+
+![The Mods screen with nothing installed](images/empty-mods.png)
+
+## Updating
+
+`Update all (2)` asks first. The dialog is titled `Update 2 mods` and lists each one as `Therzie-Warfare  1.9.5 → 1.9.7`. If the server is running it adds:
+
+> The server is RUNNING. Updating does NOT stop or restart it. New versions only load after a restart, and locked files may fail to update. Stopping the server first is recommended.
+
+That warning is honest. BakaLoader will not stop your server behind your back, and a DLL the running server has open cannot be replaced.
+
+Per mod, an update downloads the package to a temp folder, copies the current mod folder to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{stamp}\`, empties the live folder and copies the new files in. If anything throws part way through it puts the backup back and logs "Restored previous version of {mod}." If even that fails, the error names the folder your old files are still sitting in.
+
+Config files are not touched. They live in `BepInEx\config`, and nothing in the update path goes near that folder.
+
+## Installing from a link
+
+`Add from Thunderstore` opens a single field. The body says: "Paste any Thunderstore link. The mod's page, its versions page, a direct download link, or a ror2mm:// mod manager link. If the link has no version, the latest release is installed."
+
+All of these work:
+
+```
+https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/
+https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/v/5.4.2333/
+https://old.thunderstore.io/package/bbepis/BepInExPack/
+https://thunderstore.io/package/download/denikson/BepInExPack_Valheim/5.4.2333/
+ror2mm://v1/install/thunderstore.io/denikson/BepInExPack_Valheim/5.4.2333/
+```
+
+A link without a version installs the latest. A link with one installs exactly that version.
+
+Bad links get a specific message rather than a generic failure. "Paste a Thunderstore link first." for an empty box, "That doesn't look like a link (missing https:// or ror2mm://).", "Not a thunderstore.io link.", "Download links need owner, mod name, and version - e.g. /package/download/denikson/BepInExPack_Valheim/5.4.2333/." and a few more in the same shape.
+
+**Dependencies are not installed for you.** If a mod needs another mod, paste that one's link too. There is no dependency resolver.
+
+## Removing a mod
+
+Right click the row, `Remove mod…`.
+
+![Removing a mod](images/modal-remove-mod.png)
+
+The dialog says "The plugin folder is backed up to BepInEx\.bakaloader-removed, then removed." If it found config files whose names look like this mod's, it offers a checkbox, ticked, listing them: "Also delete 2 config files:" with the names underneath. Untick it to keep them. If it found none it says so.
+
+Config matching is a heuristic. Both the file name and the mod name are reduced to lowercase letters and digits, and it matches if the file name contains the mod name. That catches `Therzie.Warfare.cfg`, `com.therzie.warfare.cfg` and plain `warfare.cfg`. It will not catch a config named after something else entirely.
+
+BakaLoader will not remove its own bundled plugins here: "This plugin is managed by BakaLoader and cannot be removed here."
+
+## Missing required mods
+
+Some player actions need a mod on the server. If BakaLoader's own Commander plugin is installed, everything works and you never see this. If it is not, and the third party mods that do the same job are also missing, a banner appears on the [Players](Players-(Vikings)) screen:
+
+> Some actions are unavailable - the server is missing required mods
+
+with a line per mod and an `Install missing mods` button. That button downloads and installs them, and the note beside it says "fetched from Thunderstore · loads on the next server start". Installing a brand new plugin folder is safe while the server runs, because nothing has that folder open yet.
+
+## The mod updates notice
+
+When a scan finds updates, a notice sits above the page:
+
+> Mod updates. 2 mods have newer versions on Thunderstore. New versions load the next time the server starts.
+
+with a `Review in Mods` button. It stays until you deal with it or dismiss it.
+
+![The mod updates notice](images/bar-mod-updates.png)
+
+## Updating on a schedule
+
+Turn on auto update in the profile and BakaLoader will do it without you. It waits until the server has been running with nobody on it for 10 minutes, re-checks for updates every 10 minutes after that, and if there are any it restarts the server with the reason "empty" and applies them.
+
+That path is the safe one by construction. The mod files are replaced after the server process has exited and before it is started again, so nothing is ever swapped under a running server.
+
+## A worked example
+
+Someone links you a mod on Discord: `https://thunderstore.io/c/valheim/p/Azumatt/AzuExtendedPlayerInventory/`.
+
+Stop the server. Open Mods, press `Add from Thunderstore`, paste the link, press `Install`. The toast reads "Installed Azumatt-AzuExtendedPlayerInventory 1.4.6" and the log records it.
+
+Press `Scan Thunderstore`. The new mod appears in the table with `Current` in the Status column.
+
+Start the server. Open [Configs](Configs-(Runes)) and the mod's `.cfg` file is now in the list, because it wrote one on first load. Edit it, save, restart.
+
+## Questions people ask
+
+**Do I have to stop the server to update mods?** Not to press the button, but yes for it to work reliably. A DLL the running server has open cannot be replaced, and nothing loads until the next start anyway.
+
+**A mod is installed but the list does not show it.** Almost always the folder shape. BakaLoader reads one level of folders inside `BepInEx\plugins`, so a loose `.dll` sitting directly in `plugins` is invisible to it. Put it in a folder.
+
+**Why does a mod show `-` in the Latest column?** The scanner could not match it to a Thunderstore package. Usually a renamed folder, sometimes a mod that is not on Thunderstore at all. See [How mods are matched and updated](Mods-matching-and-updates).
+
+**Will it update the mods my players run?** No. This is the server's plugins folder only. Your players update their own game.
+
+**Where do the backups of replaced mods go?** `BepInEx\.bakaloader-mod-backups` for updates, `BepInEx\.bakaloader-removed` for removals. Both are siblings of `plugins`, so they are never scanned as plugins. Nothing prunes them, so clear them out yourself when the folder gets big.
+
+## Next
+
+[How mods are matched and updated](Mods-matching-and-updates) covers the folder naming rules, the Thunderstore index and its cache, and what to do when a mod will not match.
+
+[For mod authors](For-mod-authors) covers what a mod needs so BakaLoader can see it, update it and list its items.

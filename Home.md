@@ -1,1 +1,69 @@
-Welcome to the ValheimBakaLoader wiki!
+# BakaLoader wiki
+
+BakaLoader is a Windows app that runs your Valheim dedicated server. Start it, keep the mods current, restart on a schedule, see who is online, and look at a map of your actual world. Free, self hosted on your own PC, no command line. Works with Valheim 1.0.
+
+[Download the latest release](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases/latest), unzip it anywhere, run `ValheimBakaLoader.exe`. A short setup wizard runs the first time. [Install and first run](Install-and-first-run) has the detail.
+
+![The Dashboard](images/screen-dashboard.png)
+
+## The nine screens
+
+Each screen has a plain name with its Norse name as a caption. A `Show Norse names` switch in Upkeep hides the captions.
+
+| Screen | What it is for |
+|---|---|
+| [Dashboard](Dashboard-(Hearth)) (Hearth) | Server status, who is online, next save, network addresses, CPU and RAM, a tail of the log, and the app's own settings. |
+| [Players](Players-(Vikings)) (Vikings) | A sortable roster with platform, session time, playtime, last seen, deaths and position. Right click for promote, allow, kick, ban, heal, teleport or spawn items. |
+| [Mods](Mods) | Scans your BepInEx folder against Thunderstore. Update one, update all, or paste a Thunderstore link to install. |
+| [Settings](Settings-(World)) (World) | Name, password, port, world and seed, crossplay, backups, world modifiers, restart rules, RCON and folders. |
+| [Map](Map-(Atlas)) (Atlas) | Your world drawn from its seed with no map mods, fog of war from cartography tables, portals and builds as layers, and a weather forecast. |
+| [Configs](Configs-(Runes)) (Runes) | Edit your mods' config files in the app. |
+| [Log](Log-(Saga)) (Saga) | The live server log with levels, search, pause on scroll, and a console line. |
+| [Discord](Discord-(Herald)) (Herald) | One status post in a Discord channel that edits itself as the server changes. |
+| [Statistics](Statistics-(Skald)) (Skald) | Uptime, sessions, deaths and mod history, counted on your machine only. |
+
+## New in 1.0.1
+
+BakaLoader can now update the Valheim server for you. When Steam has an update queued, the start prompt offers `Update and start`: it copies your worlds aside, runs the update through Steam or steamcmd depending on how the server was installed, then starts it. See [Server updates and the launch guard](Server-updates-and-the-launch-guard).
+
+Live player positions in the roster, the Ashlands drawn with the game's real terrain formula, damaged backup layers shown rather than hidden, and a pile of fixes to the launch guard. Full list on [Release notes](Release-notes).
+
+## Guides
+
+**[Install and first run](Install-and-first-run)** covers requirements, the setup wizard step by step, and where every file lives.
+
+**[Running the server](Running-the-server)** covers what start, stop and restart actually do, the countdowns, and adopting a server that is already running. **[Automatic restarts](Automatic-restarts)** covers the three that happen without you.
+
+**[Server updates and the launch guard](Server-updates-and-the-launch-guard)** covers the three prompts the guard can raise, and **[Updating the server](Updating-the-server)** covers what Update and start actually does and what happens when it fails.
+
+**[Worlds, backups and restore](Worlds-backups-and-restore)** covers every backup layer, the restore flow and what is safe to delete. **[World file formats](World-file-formats)** has the 1.0 folder format and the one way conversion.
+
+**[Multiple servers](Multiple-servers)** covers profiles, isolated installs, ports and bringing an old world back.
+
+**[Custom domain](Custom-domain)** covers giving the server a name instead of an IP.
+
+**[The condition bar](The-condition-bar)** explains every notice that can stand above the page.
+
+**[Command palette and shortcuts](Command-palette-and-shortcuts)** is `Ctrl+K` and everything it reaches.
+
+**[Privacy and network](Privacy-and-network)** lists every connection the app makes, every file it writes, and the ports you need.
+
+## Reference
+
+[Settings reference](Settings-reference) has every field, its key in `userprefs.json`, and when it takes effect.
+
+[How mods are matched and updated](Mods-matching-and-updates) has the folder naming rules and what an update actually replaces.
+
+[How the map is drawn](How-the-map-is-drawn) has the terrain generator, the caches and the save reader's limits.
+
+[The bundled plugins](Bundled-plugins) has the five plugins BakaLoader installs, what each does and what stops working without them.
+
+[For mod authors](For-mod-authors) has what a mod needs so BakaLoader lists it, updates it and shows its items.
+
+## Help
+
+[Troubleshooting](Troubleshooting) is symptoms and causes. [FAQ](FAQ) is the short answers.
+
+For anything else, open an issue on the repository with the log lines around the problem, or post in [Discussions](https://github.com/RyanDMcAfee/ValheimBakaLoader/discussions).
+
+BakaLoader is fan made and not affiliated with Iron Gate or Coffee Stain. Use at your own risk, and keep backups of worlds you care about.

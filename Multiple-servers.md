@@ -1,0 +1,131 @@
+# Multiple servers
+
+One BakaLoader window can run several servers. Each one is a profile with its own settings, its own world, its own ports and, if you want, its own copy of the install and its own mods.
+
+The chips down the left of the sidebar are your servers. Click one to switch.
+
+![Creating a new server](images/modal-add-server.png)
+
+## Creating one
+
+`+` in the sidebar opens the new server form.
+
+**Realm name** has to be unique. It is what the profile is called, not necessarily what the server advertises.
+
+**World** defaults to a safe version of the name. Leave it and a new world is created with that name.
+
+**World seed** only applies to a world that does not exist yet. A world's seed is fixed forever once it is created.
+
+Three switches, all on by default.
+
+**Separate install (own mods)** gives this server its own copy of the install so its mod set is independent. See below for what that actually means on disk.
+
+**Copy this server's mods to start** seeds the new install with the mods the current server has. It turns itself off when Separate install is off, because there would be nothing to copy into.
+
+**Separate save folder (own worlds/backups)** puts this server's worlds in `<save folder>\servers\<name>` instead of the shared one.
+
+Ports are picked for you and the field note shows what they will be. `Forge realm` creates it.
+
+A new profile never has Autostart on, so a server you just made never surprises you by starting on the next launch.
+
+## What "separate install" actually does
+
+BakaLoader does not copy the whole 2 GB game. It builds a new folder and fills it selectively.
+
+Every top level folder except `BepInEx` is a Windows directory junction pointing at the original: `valheim_server_Data`, `MonoBleedingEdge` and the rest. Those are the big read only game files and they are never duplicated.
+
+Inside `BepInEx`, `core` and `patchers` are junctions too. `plugins`, `config` and everything else are real copies. `cache` always starts empty, because it is keyed to the plugin set.
+
+The loose files in the root, including the exe itself, are hard linked if they are on the same drive, or copied if not.
+
+So two servers with separate installs share the game and share nothing that matters: installing a mod on one never touches the other, and each has its own configs.
+
+With separate install off, the profile points straight at a shared install. That does mean shared mods and shared configs, and the collision check will tell you so.
+
+## Ports
+
+Valheim uses the port you give it and the one above it. So game ports need to be at least 2 apart.
+
+BakaLoader picks free ones for you: it starts at 2456 and walks up in steps of 2 until neither that port nor the one above it is used by another profile. RCON ports start at 25575 and walk up past anything already taken.
+
+While you edit a profile, a live check warns about overlaps without blocking you:
+
+"Game port 2456 overlaps 'Final Sunset' (uses 2456-2457). Space game ports at least 2 apart."
+
+Two profiles on the same RCON port, two profiles pointing at the same install ("Shares its install... their mods and configs would collide"), and two profiles pointing the same world name at the same save folder all get their own warning.
+
+## The chip menu
+
+Right click a server chip.
+
+![The server chip menu](images/server-menu.png)
+
+`Turn helm here` switches to it. Greyed for the one you are on.
+
+`Rename…` renames the profile. Needs it stopped.
+
+`Duplicate…` opens the new server form seeded from this one.
+
+`Archive` hides it from the sidebar without deleting anything. Needs it stopped.
+
+`Delete…` opens the delete dialog. Needs it stopped.
+
+## Deleting
+
+![Deleting a server](images/modal-delete-server.png)
+
+By default it removes only the saved settings, and says so: "By default this removes only the saved settings. The realm can be re-adopted later from its world files."
+
+If the profile has isolated files, a red switch offers to take them too: "Also delete this realm's isolated worlds, backups & install", with an exact file count and size underneath.
+
+A profile that shares its install has nothing isolated to remove, and the dialog says that instead.
+
+BakaLoader refuses to delete the last remaining server. Archive it instead. It also refuses if another profile's worlds live in the same save folder, and it names the other profile.
+
+When it does delete an isolated install, junctions are unlinked rather than followed, so the shared game files behind them are never touched even though they appear to live inside the folder being deleted.
+
+## Bringing one back
+
+The arrow under `+` opens the restore dialog.
+
+![Bringing back an archived realm or an old world](images/modal-restore-realm.png)
+
+**Archived realms** can be restored with one click, or deleted from here.
+
+**Past worlds on disk** are worlds no profile currently owns. The note says what happens: "Worlds no realm currently owns. Bringing one back makes a fresh isolated server. The original files are left untouched."
+
+`Bring back` asks for a new realm name, offers to copy the current server's mods into it, and reminds you that the world files are copied and the original stays put.
+
+If there is nothing to restore you get a toast rather than an empty dialog: "Nothing to restore: no archived realms or past worlds found."
+
+## Running two at once
+
+Nothing stops you. Start one, switch chips, start the other. The header strip and the chips both show which are up.
+
+Practical notes from people who do it: give each its own ports and its own save folder, keep an eye on RAM because that is the resource Valheim actually eats, and remember that a server update is refused while a profile is running, and only one update at a time can run against one install folder.
+
+If two profiles share an install folder, only one update can touch it at a time, and that is enforced.
+
+## A worked example
+
+You have Final Sunset running on 2456 and you want a second server for a fresh world.
+
+Press `+`. Name it `Proving Grounds`. Leave the world blank so it takes the name. Leave all three switches on. The note says it will use ports 2458 and 25576. Press `Forge realm`.
+
+BakaLoader builds an isolated install, junctions the game data, copies the plugins from Final Sunset, and makes `...\Valheim\servers\proving-grounds` for its worlds.
+
+Switch to the new chip. Open [Settings](Settings-(World)), set a password, save. Press Start. Both servers are now up, on separate ports, with the same mod set and separate configs.
+
+Update a mod on one and the other keeps the version it had.
+
+## Questions people ask
+
+**Can I run servers with different exe names, like `valheim_server2.exe`?** Yes. Each profile has its own Server Executable path and it does not care what the file is called. Give each its own game port and RCON port.
+
+**How many can one machine run?** Valheim's dedicated server is light on CPU and heavy on RAM. A fresh world is around 2 GB. An old, heavily built world with ten players can be 10 to 12 GB. Count in RAM, not cores.
+
+**Do they share mods?** Only if you turn off Separate install. With it on, each has its own plugins and configs.
+
+**Can I move a world between profiles?** Copy the world files into the target profile's `worlds_local` with the server stopped, or use `Bring back` on a world no profile owns. See [Worlds, backups and restore](Worlds-backups-and-restore).
+
+**What happens to a running server when I switch chips?** Nothing. Switching changes which one the screens are showing. It does not start or stop anything.

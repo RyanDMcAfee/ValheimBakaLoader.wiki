@@ -1,0 +1,102 @@
+# Settings reference
+
+Every setting, its key in `userprefs.json`, what it actually does, and when it takes effect. The friendly version is on the [Settings](Settings-(World)) page.
+
+All of it lives in one file: `%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader\userprefs.json`. Plain JSON. App wide settings at the top, a `servers` array of profiles, a `worlds` array of per world modifier choices.
+
+Every field is optional on disk. A key that is missing falls back to the built in default, so an old file never needs migrating.
+
+## Per server settings
+
+These are read once, when the server session starts, into a snapshot the running server uses. **Every one of them needs a stop and start.** Saving while the server runs only writes the file.
+
+| Field on screen | Key | What it does |
+|---|---|---|
+| Server Name | `name` | `-name "<value>"` |
+| World | `world` | `-world "<value>"` |
+| Public | `community` | `-public 1` or `-public 0` |
+| Port | `port` | `-port <value>` |
+| Crossplay | `crossplay` | adds `-crossplay` |
+| Password | `password` | adds `-password "<value>"` when not blank |
+| Save Interval (s) | `saveInterval` | `-saveinterval <value>` |
+| Backups Kept | `backupCount` | `-backups <value>` |
+| Backup Interval - Short (s) | `backupIntervalShort` | `-backupshort <value>` |
+| Backup Interval - Long (s) | `backupIntervalLong` | `-backuplong <value>` |
+| World modifiers | on the world entry, not the server | `-preset X`, or one `-modifier key value` per dial, or `-setkey key`. A preset wins and the two are never combined. |
+| Additional Launch Args | `additionalArgs` | appended verbatim after sanitizing |
+| Server Executable | `valheimServerPath` | overrides the app wide exe path for this profile. Blank inherits. |
+| Save Data Folder | `valheimSaveDataFolder` | overrides the app wide save folder for this profile. Blank inherits. |
+| Server Logs | `writeServerLogsToFile` | writes `ServerLogs-<profile>-<stamp>.txt` for the session |
+| Autostart | `autoStart` | start this profile when BakaLoader launches. Read at app launch. |
+| Restart on Crash | `autoRestart` | relaunch after a non zero exit |
+| Crash Delay (s) | `autoRestartDelay` | wait before that relaunch. Default 10. |
+| Empty-Server Restart | `emptyServerRestart` | restart when the last player has been gone a while |
+| Empty Delay (min) | `emptyServerRestartDelayMinutes` | how long. Default 5. |
+| Scheduled Restart | `scheduledRestart` | restart on an interval with a countdown |
+| Restart Interval (h) | `scheduledRestartHours` | the interval. Default 6. |
+| RCON | `rconEnabled` | written into the Commander plugin's config at every server start |
+| RCON Port | `rconPort` | the same. Default 25575. |
+| RCON Password | `rconPassword` | the same. Plain text on disk. |
+| (no control) | `archived` | hides the profile from the sidebar. Set by the archive action. |
+| (no control) | `isolatedInstall` | whether BakaLoader provisioned this profile its own install |
+| (no control) | `modManifest` | the mod set this server was last seen running |
+| (no control) | `lastLaunchedServerBuild`, `lastLaunchedServerFingerprint`, `lastLaunchedGameVersion` | the launch guard's memory of what actually last ran |
+
+### What is checked before a start
+
+Server name must not equal the world name. Password rules apply when password validation is on. Port must be 1 to 65535. RCON port must differ from the game port. Save interval must be no larger than either backup interval. Short backup interval must be no larger than long. World preset, modifier and key names must be ones the game knows. `-logFile` in Additional Launch Args is refused.
+
+## App wide settings
+
+| Field on screen | Key | What it does | Takes effect |
+|---|---|---|---|
+| Auto-update BakaLoader (Upkeep) | `autoUpdateBakaLoader` | allows the self update to download and install | Immediately, read fresh each time |
+| Start BakaLoader with Windows (Upkeep) | `startWithWindows` | writes or removes the Windows Run entry | Immediately |
+| Share anonymous usage stats (Upkeep) | `shareAnonymousStats` | allows the heartbeat | Immediately, read fresh on every beat |
+| Show Norse names (Upkeep) | `plainTerminology`, inverted | swaps Norse labels for plain English | Immediately |
+| Logs folder (Log settings) | `logsFolderPath` | where both log kinds are written. Blank is the default. | Immediately for the app log, next session for a server log |
+| Keep BakaLoader's own log (Log settings) | `writeApplicationLogsToFile` | writes `ApplicationLogs_<date>.txt` | Immediately |
+| Discord fields and toggles | `discordSharingEnabled`, `discordShareAddress`, `discordSharePassword`, `discordEventPosts`, `discordWebhookUrl`, `discordWebhookThreadId` | see [Discord](Discord-(Herald)) | Immediately |
+| Custom domain (the DOMAIN chip) | `customJoinDomain` | shown in place of the raw public address | Immediately |
+
+### Keys with no control on screen
+
+These are real and they work. They just have no switch at the moment.
+
+`checkForUpdates` gates the daily passive update check. Defaults on.
+
+`autoUpdateMods` gates the automatic mod update on an empty server. Defaults off.
+
+`startMinimized` starts the app minimised. Read once at launch. Defaults off.
+
+`enablePasswordValidation` turns the password rules on or off. Defaults on.
+
+`darkMode` themes the native window chrome, the splash and the system dialogs. The main screen has its own dark styling and does not follow it. Defaults on. Nothing re-applies it after a change, so it would need an app restart.
+
+`setupCompleted` is the first run wizard's own flag, set by finishing or resetting setup.
+
+`windowBounds` and `windowMaximized` are window geometry, saved when you resize or close.
+
+`discordStatusMessageId` is the id of the Discord post, so it can be edited rather than re-posted.
+
+`saveProfileOnStart` is present in the file and round trips, but nothing reads it.
+
+## Where else things are written
+
+The Windows Run key, `SOFTWARE\Microsoft\Windows\CurrentVersion\Run`, holds a value named after the app when Start with Windows is on. BakaLoader tries the machine wide key first and falls back to the per user one, which is the usual outcome. If you move the app, the stale entry is replaced with the new path.
+
+`analytics.json`, beside `userprefs.json`, is the statistics journal. See [Statistics](Statistics-(Skald)).
+
+`players.json`, in the same folder, holds the player records the roster is built from.
+
+`%LocalAppData%\ValheimBakaLoader\steamcmd\steamcmd.exe` is BakaLoader's own copy of steamcmd, downloaded once.
+
+`%LocalAppData%\ValheimBakaLoader\AtlasCache` holds rendered map images. Nothing prunes it.
+
+## Questions people ask
+
+**Can I edit userprefs.json by hand?** Close BakaLoader first, or your edit will be overwritten by whatever the app writes next. Keep a copy.
+
+**Which settings apply without a restart?** All the app wide ones. None of the per server ones.
+
+**Where is the setting for X?** If it is not on the Settings screen or in Upkeep, check the list of keys with no control above. Some real behaviour has no switch yet.
