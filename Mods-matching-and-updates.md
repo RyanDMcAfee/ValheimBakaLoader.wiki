@@ -46,6 +46,16 @@ If the fetch fails, whatever was cached before is kept, even if it is stale, so 
 
 There is one fallback endpoint, `https://thunderstore.io/api/experimental/package/{owner}/{name}/`, used only for a package that is not in the Valheim community index, which happens with a link pasted from another community's page.
 
+## The possibly outdated hint
+
+New in 1.0.3, the Mods table has a `Possibly outdated` column. It is worked out from two dates, both of which BakaLoader already has.
+
+The mod's date is the publish date of its newest Thunderstore version, which comes back with the index the scan already fetches. The game's date is the last update time of this server's Valheim install, read once from the Steam app manifest and shared by every row, since it is the same game for all of them.
+
+A row reads `Yes` only when both dates are known and the mod's newest release is strictly older than the game's last update. If either date is missing, and it is missing whenever a mod is not on Thunderstore or the install has no Steam manifest to read, the row is blank rather than guessed. When the game's date cannot be read at all, the whole column is blank and its header says so.
+
+The comparison is deliberately simple, so read it as what it is. A mod flagged `Yes` has not published since the game moved, which is worth a look after a patch, but plenty of mods keep working with no new release, and right after an update almost everything reads `Yes` for a while because no author has caught up yet. Nothing here checks whether a mod actually loads, and nothing here changes what an update or a start does.
+
 ## What an update actually does
 
 Per mod, in order:
@@ -84,6 +94,8 @@ Config matching for the optional delete is a name heuristic. Both the config fil
 
 If deleting one config file fails, it is logged and skipped. The rest still go.
 
+New in 1.0.3, the remove dialog also lists the installed mods that depend on the one you are removing, read from the `dependencies` field in each installed mod's `manifest.json`. It walks the chain, so a mod that depends on a mod that depends on the target is listed too, and a visited set keeps a dependency cycle or a shared core mod from looping. The list comes back ordered so that, if you choose to remove them, the dependents go before the mod they need and none is left orphaned partway through. It is off by default and it is entirely local: no Thunderstore call, only the manifests already on disk.
+
 ## The required mods check
 
 Three third party mods used to be needed for the player actions: `AviiNL-RCON`, `JereKuusela-Server_devcommands` and `JereKuusela-Rcon_Commands`.
@@ -100,7 +112,7 @@ If it is not, each of the three is checked for a folder that exists and holds at
 
 **Can I make it scan a different folder?** No. It is always `BepInEx\plugins` under the profile's server executable. Point the profile at a different server to scan a different set.
 
-**Does it install dependencies?** No. `manifest.json` has a `dependencies` list and BakaLoader reads the file but does not act on that field. Paste each mod's link yourself.
+**Does it install dependencies?** No. `manifest.json` has a `dependencies` list and BakaLoader reads the file. As of 1.0.3 it uses that list in exactly one place, to warn you which installed mods depend on a mod you are about to remove, but it still does not install dependencies for you. Paste each mod's link yourself.
 
 **Why is the first scan slow?** It is fetching the whole community index. The next one inside 15 minutes is instant.
 

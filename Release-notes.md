@@ -1,6 +1,26 @@
 # Release notes
 
-The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the three that matter for anything written in this wiki.
+The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
+
+## 1.0.3
+
+Four changes to the Mods screen.
+
+### Progress when updating all mods
+
+`Update all` now shows a bar above the table with the mod it is on and the count, and each row moves through `Queued`, `Updating` and then a green `✓ 1.9.5 → 1.9.7` or `Failed:` with the reason, instead of one spinner and a summary at the end. A mod that fails names the reason in its own row, and the rest carry on. The bar clears and a fresh scan redraws the table when the run ends.
+
+### Update one mod
+
+`Update mod` in a row's right click menu updates just that mod, with the same in row progress. It is greyed with "This mod is already up to date." when the row has nothing newer to fetch.
+
+### The "Possibly outdated" column
+
+A new column reads `Yes` when a mod's newest Thunderstore version came out before Valheim was last updated, so it may not account for the current game version. It is blank the rest of the time, and blank when a mod is not on Thunderstore or the game's update date cannot be read. It is a hint, not proof a mod is broken: right after a game patch it can read `Yes` for most of your mods, because their authors have not published yet, and a mod can keep working with no new release. Treat it as a shortlist to check, not a verdict. It folds away below 1100 pixels of width. Full detail: [How mods are matched and updated](Mods-matching-and-updates).
+
+### Removing a mod warns about what depends on it
+
+When you remove a mod, the dialog now lists the installed mods that depend on it and may stop working, and offers to remove them too, off by default. The list follows the dependency chain and comes from the mods you already have installed, not a network lookup. If you do choose to remove them, the dependents go first so none is orphaned partway through.
 
 ## 1.0.2
 

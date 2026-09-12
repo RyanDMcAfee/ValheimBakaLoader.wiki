@@ -36,6 +36,12 @@
 
 **Does updating a mod delete my config?** No. Configs live in `BepInEx\config` and the update only touches the mod's own folder in `plugins`.
 
+**Why do all my mods say "possibly outdated"?** Almost always because Valheim updated recently. The `Possibly outdated` column reads `Yes` for any mod whose newest version on Thunderstore came out before the last game update, so in the days after a patch it flags most of your list, before the authors have had a chance to publish. It is a hint to go and check those mods, not a sign any of them is broken, and plenty of mods keep working with no new release at all. If the column is blank for everything instead, either your mods are up to date against the current game version or BakaLoader could not read when this install last updated. See [Possibly outdated](Mods#possibly-outdated).
+
+**Can I update just one mod?** Yes. Right click it and pick `Update mod`. It is greyed when that mod is already current.
+
+**What happens to the mods that depend on the one I remove?** The remove dialog lists them and can take them out with it, off by default, so nothing extra goes unless you tick the box. The list comes from the mods you already have installed, so it never names anything that is not on this server.
+
 **Can it update mods on a schedule?** Yes. Turn on `Update mods at scheduled restarts` in the Upkeep card. They are installed during a scheduled restart, and also once the server has sat empty for ten minutes, in the gap while the server is down.
 
 **Will it update the mods my players have?** No. It only manages the server.

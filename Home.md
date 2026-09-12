@@ -22,6 +22,10 @@ Each screen has a plain name with its Norse name as a caption. A `Show Norse nam
 | [Discord](Discord-(Herald)) (Herald) | One status post in a Discord channel that edits itself as the server changes. |
 | [Statistics](Statistics-(Skald)) (Skald) | Uptime, sessions, deaths and mod history, counted on your machine only. |
 
+## New in 1.0.3
+
+The Mods screen got four changes. Updating all mods shows a progress bar and a per mod status now, instead of one spinner, and you can right click a single mod to update just it. A new `Possibly outdated` column flags a mod whose newest Thunderstore version came out before Valheim last updated, as a hint to check it, not proof it is broken. Removing a mod lists the installed mods that depend on it and offers to take them too, off by default. See [Mods](Mods) and [Release notes](Release-notes).
+
 ## New in 1.0.2
 
 Three switches in the Upkeep card: update checking separated from installing, one switch for both automatic mod update paths, and start minimized. A password rule switch under the password box. `Delete world`, with a typed confirmation, in the World Saves dialog and the Barrow. `Reset statistics` on the Statistics screen. See [Release notes](Release-notes).

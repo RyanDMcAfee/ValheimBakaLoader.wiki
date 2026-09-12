@@ -16,7 +16,7 @@ Nothing here loads while the server is running. BepInEx reads the plugins folder
 
 ## The table
 
-Four columns, all sortable by clicking the header.
+Five columns. The first four sort by clicking the header.
 
 **Name** is the mod name in bold with the author under it, both read from the folder name in `BepInEx\plugins`.
 
@@ -24,15 +24,31 @@ Four columns, all sortable by clicking the header.
 
 **Latest** is the newest version on Thunderstore, or `-` if the mod could not be matched to a package.
 
-**Status** is `Update` in amber when a newer version exists, or `Current` in green.
+**Status** is `Update` in amber when a newer version exists, or `Current` in green. While an update is running this cell shows that mod's own progress instead: `Queued`, then `Updating`, then a green `✓ 1.9.5 → 1.9.7` when it lands or `Failed:` with the reason. The fresh scan that follows the run puts the plain pill back.
 
-Right click a row for the row menu: `Open Thunderstore page` and `Remove mod…`.
+**Possibly outdated** reads `Yes` when this mod's newest Thunderstore version came out before Valheim was last updated, and is blank the rest of the time. It is a hint, not proof, and [Possibly outdated](#possibly-outdated) below explains exactly what it means and does not mean. The column folds away when the window is narrower than 1100 pixels, since it is the least important one.
+
+Right click a row for the row menu: `Update mod`, `Open Thunderstore page` and `Remove mod…`.
 
 ![The mod row menu](images/mod-menu.png)
+
+`Update mod` is new in 1.0.3. It updates just that one mod, the same way `Update all` does, with the one row moving through `Queued`, `Updating` and then done or failed in place. It is greyed with "This mod is already up to date." when the row has nothing newer to fetch, so it only offers the action when there is one to take.
+
+![The row menu on a mod that is already current](images/mod-menu-current.png)
 
 `Open Thunderstore page` is new in 1.0.1. It opens that mod's own page in your browser. The scan is what pairs a plugin folder with a page, so a hand dropped plugin or one that is not on Thunderstore has none, and the entry is greyed with the hint "Not on Thunderstore" rather than opening nothing.
 
 ![The row menu for a mod that is not on Thunderstore](images/mod-menu-unmatched.png)
+
+## Possibly outdated
+
+The `Possibly outdated` column is a nudge to look, never a verdict. It reads `Yes` for a mod when the newest version on its Thunderstore page was published before the last time Valheim itself updated. The reasoning is plain: a mod that has not had a release since the game changed may not account for the current game version yet.
+
+It is a hint and only a hint, for two honest reasons. Right after a Valheim update almost every mod reads `Yes`, because no author has had time to publish since the patch, and most of those mods are completely fine. And a mod can keep working across a game update with no new release at all, so `Yes` does not mean broken, and blank does not mean safe.
+
+The column stays blank, never `Yes`, whenever it cannot tell. A mod that is not on Thunderstore has no release date to read. And if BakaLoader cannot read when this server's Valheim was last updated, which happens with a hand copied install that has no Steam manifest, the whole column is blank and the header says so when you hover it.
+
+So treat a `Yes` as a shortlist of mods worth a look after a game update, then go and check them on their pages. The column updates nothing on its own and never stands between you and starting the server.
 
 ## Before the first scan
 
@@ -47,6 +63,16 @@ The table shows "Mods have not been scanned", with the reason "A scan reads this
 > The server is RUNNING. Updating does NOT stop or restart it. New versions only load after a restart, and locked files may fail to update. Stopping the server first is recommended.
 
 That warning is honest. BakaLoader will not stop your server behind your back, and a DLL the running server has open cannot be replaced.
+
+While the run goes, a bar appears above the table with the mod it is on and the count, like `Updating Therzie-Warfare (1 of 2)`, and each row moves through `Queued`, then `Updating`, then a green `✓ 1.9.5 → 1.9.7` when it lands. When the run ends the bar clears and a fresh scan redraws the resting table.
+
+![Updating all mods, with the progress bar and the per mod status](images/mod-update-progress.png)
+
+A mod that fails says so in its own row, with the reason, and the others carry on. Nothing about one mod failing stops the rest.
+
+![One mod done, one failed](images/mod-update-failed.png)
+
+To update a single mod, right click it and pick `Update mod`. It runs the same way, with that one row moving through the same states, and it is greyed when the mod is already current.
 
 Per mod, an update downloads the package to a temp folder, copies the current mod folder to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{stamp}\`, empties the live folder and copies the new files in. If anything throws part way through it puts the backup back and logs "Restored previous version of {mod}." If even that fails, the error names the folder your old files are still sitting in.
 
@@ -81,6 +107,12 @@ Right click the row, `Remove mod…`.
 The dialog says "The plugin folder is backed up to BepInEx\.bakaloader-removed, then removed." If it found config files whose names look like this mod's, it offers a checkbox, ticked, listing them: "Also delete 2 config files:" with the names underneath. Untick it to keep them. If it found none it says so.
 
 Config matching is a heuristic. Both the file name and the mod name are reduced to lowercase letters and digits, and it matches if the file name contains the mod name. That catches `Therzie.Warfare.cfg`, `com.therzie.warfare.cfg` and plain `warfare.cfg`. It will not catch a config named after something else entirely.
+
+New in 1.0.3: if other installed mods list this one as a dependency, the dialog names them under "These installed mods depend on {mod} and may stop working:" with a checkbox, "Also remove these N mods", off by default. Leave it unticked and only this mod goes. Tick it and BakaLoader removes the dependents first, in an order that never leaves one of them orphaned midway, then the mod itself, each with its own backup kept.
+
+![Removing a mod that others depend on](images/modal-remove-dependents.png)
+
+That list is read from the mods you already have installed, from the `dependencies` each one records in its own `manifest.json`, and it follows the chain, so a mod two steps down the line is caught too. It is never a Thunderstore lookup, so it only ever names mods that are actually on this server. A mod nothing depends on shows no such list.
 
 BakaLoader will not remove its own bundled plugins here: "This plugin is managed by BakaLoader and cannot be removed here."
 
@@ -121,6 +153,10 @@ Start the server. Open [Configs](Configs-(Runes)) and the mod's `.cfg` file is n
 ## Questions people ask
 
 **Do I have to stop the server to update mods?** Not to press the button, but yes for it to work reliably. A DLL the running server has open cannot be replaced, and nothing loads until the next start anyway.
+
+**Why do so many mods say "possibly outdated"?** Usually because Valheim updated recently and their authors have not published a new release yet. The column reads `Yes` for any mod whose newest Thunderstore version predates the last game update, so right after a patch it can flag most of your list even though most of those mods are fine. It is a hint to go and check, not a sign anything is broken. See [Possibly outdated](#possibly-outdated).
+
+**Can I update one mod instead of all of them?** Yes. Right click the mod and pick `Update mod`. It is greyed when that mod is already current.
 
 **A mod is installed but the list does not show it.** Almost always the folder shape. BakaLoader reads one level of folders inside `BepInEx\plugins`, so a loose `.dll` sitting directly in `plugins` is invisible to it. Put it in a folder.
 
