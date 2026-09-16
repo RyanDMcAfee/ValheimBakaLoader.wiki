@@ -6,7 +6,7 @@ So anything that is still true and still wants an answer goes into a bar above t
 
 ![A condition standing above the page](images/bar-mod-updates.png)
 
-The order it picks from, worst first: a held start, then the three errors, a failed world save, a failed backup and a crash, then the two warnings, an update running and a plugin that did not install, then the two notices, a BakaLoader update and mods with updates.
+The order it picks from, worst first: a held start, then the three errors, a failed world save, a failed backup and a crash, then the two warnings, an update running and a plugin that did not install, then the three notices, a BakaLoader update, mods with updates and a restart pending.
 
 A held start comes first because nothing else matters while the server is refusing to come up. The errors outrank the update row on purpose: a world that failed to save is worth more of your attention than a download you can watch later.
 
@@ -92,17 +92,35 @@ or, with Restart on Crash off:
 
 ## BakaLoader update
 
-Title `BakaLoader update`. New in 1.0.1: this appears when a newer release exists.
+Title `BakaLoader update`. Severity information. New in 1.0.1: this appears when a newer release exists.
 
-> BakaLoader 1.0.2 is available. It installs the next time you close the app.
+The row names the version and then says what will actually happen. Rewritten in 1.0.7, because what can happen turns on whether a world is up as much as on the two Upkeep switches, and the old wording promised an install that could not run.
 
-With auto update off it says the truth instead:
+With both switches on:
 
-> BakaLoader 1.0.2 is available. Auto-update is off, so it waits until you turn that on in Upkeep.
+> BakaLoader 1.0.9 is available. It installs the next time you close the app.
 
-![A BakaLoader update available](images/bar-app-update.png)
+With update checking on, installing off, and a server up:
 
-`See what changed` opens the releases page in your browser. If the app cannot reach a browser it opens the Upkeep card instead and says so, rather than showing an error. `Upkeep settings` goes straight to the switch.
+> BakaLoader 1.0.9 is available. It will not install while a world is up. Open Update BakaLoader to set it for the next restart, or turn auto-update on in Upkeep.
+
+With update checking on, installing off, and nothing running:
+
+> BakaLoader 1.0.9 is available. It will not install on its own. Install it now with Update BakaLoader, or turn auto-update on in Upkeep and it goes in the next time you close the app.
+
+With update checking off:
+
+> BakaLoader 1.0.9 is available. Update checking is off in Upkeep, so nothing installs itself until you turn it back on.
+
+![The row in the second of those states, with both Upkeep switches in frame](images/condition-app-update-running.png)
+
+`Update BakaLoader` opens the update dialog, which says what installing would cost before it does anything, offers the release notes, and offers the one thing you can safely do about the release from where you are standing. Before 1.0.7 this button read `See what changed` and went straight to a browser, which skipped the part where you find out that installing closes the app and takes the server with it.
+
+`Upkeep settings` goes straight to the switches. `Dismiss` hides the row.
+
+The row is redrawn whenever the answer behind it changes: on every server start and stop, when either Upkeep switch is flipped, and after the dialog's own actions. When a later check finds nothing newer, it is cleared outright.
+
+The whole of it, including what the dialog offers in each state, is on [Updating BakaLoader](Updating-BakaLoader).
 
 ## Mod updates
 
@@ -112,11 +130,45 @@ Title `Mod updates`. Severity information.
 
 `Review in Mods` goes to the [Mods](Mods) screen.
 
+## Restart pending
+
+Title `Restart pending`. Severity information. New in 1.0.8, and the lowest priority row of them all, so it never stands in front of anything that matters more.
+
+> Saved settings differ from what the running server started with. They apply at the next restart.
+
+![Settings saved while the world was up](images/restart-pending-row.png)
+
+Valheim reads its whole configuration off the command line when it launches, so a running server keeps what it started with no matter what is on disk. The change you saved is real, it is written, and it is simply not in force yet. This row is where you find that out, instead of wondering why the world plays the same as it did before you saved.
+
+`Restart` is the same warned restart the Hearth button runs, not a bare stop. It refuses while a server update is running, asks the [launch guard](Server-updates-and-the-launch-guard), and then counts down with warnings to the players in game. An empty server restarts straight away.
+
+### What it compares
+
+BakaLoader builds the command line the profile would launch with right now, from the settings saved on disk, and compares it flag by flag with the one the live server is actually running. Order does not count, because two sets of modifiers in a different order launch the same server and saying otherwise would ask you to restart for nothing. The comparison is made for each server against its own profile, so a background realm is judged on its own settings rather than on whichever one you happen to be looking at.
+
+Anything it cannot read or cannot compare is answered as no difference. A restart you did not need turns everyone on the server out for nothing, so the doubt falls that way.
+
+The command line carries your server password, so what travels to the page is a short fingerprint of it and never the line itself.
+
+**It covers** the server name, port, world name, visibility, save folder, save interval, the three backup values, the password, crossplay, the world preset or the five modifier dials, world keys, and any extra launch arguments.
+
+**It does not cover** anything that never reaches the command line: RCON and its port and password, Restart on Crash and its delay, Empty-Server Restart and its delay, Scheduled Restart and its interval, writing server logs to file, the server executable path, and the password validation switch. Change one of those while the server is up and no row appears. The restart still picks them up, because a relaunch reads the whole profile again. It is only the noticing that is limited to the command line.
+
+A stopped server is never pending. Its next start reads the profile anyway.
+
+### Dismissing this one
+
+Dismissal is keyed to the settings themselves, not to the row. Wave it away and that exact saved set stays quiet. Save a different change and the row comes back, because it is news again. It also comes back on a page reload, and it clears itself when the server stops, when a restart takes the settings in, or when you put the settings back the way they were. Switching to another server clears it too, because the settings you waved away belonged to that realm.
+
+See [Settings (World)](Settings-(World)) and [Running the server](Running-the-server).
+
 ## Dismissing
 
 Every condition has a dismiss button, usually labelled `Dismiss`, sometimes something more specific like `Hide` or `Not now`.
 
 Dismissing hides the row. It does not fix anything and it does not cancel anything. A held start that you dismiss leaves the server down. An update that you hide keeps updating. A plugin failure you dismiss comes back as news if the same plugin fails again with a different error.
+
+Two rows remember what you waved away rather than simply hiding. A dismissed `BakaLoader update` is not raised again by the checks that keep running every few hours, because a version is announced once per run: only a newer release asks again. A dismissed `Restart pending` is keyed to that exact set of saved settings, so the next change you save raises it again. Both come back on a page reload, because nothing about a dismissal is written to disk.
 
 ## Questions people ask
 

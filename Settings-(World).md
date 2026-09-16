@@ -2,11 +2,55 @@
 
 Everything the server is started with, in one form. Name, password, port, world, difficulty dials, restart rules, RCON and folders.
 
-These are per server. Each profile has its own copy. Nothing here reaches a running server: the settings are read once when the server starts, so a change needs a stop and start to take effect.
+These are per server. Each profile has its own copy. Nothing here reaches a running server: Valheim is handed its whole configuration on the command line when it launches, and it keeps that until it launches again. A restart is what puts a change in force, and since 1.0.8 any restart will do.
 
 ![The Settings screen](images/screen-settings.png)
 
-`Save Config` is top right. Save before you restart, or the restart uses the old values.
+`Save Config` is top right. It writes the file straight away, and the next restart is what reads it.
+
+## Saving while the server is running
+
+You do not have to stop the server to change something. Save it, and the next restart comes back up on it.
+
+![The note above Save Config while the server is running](images/settings-running-note.png)
+
+While the server is up, a line sits directly above `Save Config`:
+
+> The server is running. Saved changes apply the next time it starts.
+
+Press the button and the confirmation says the same thing, instead of a plain "saved" that reads as though the change were already in force:
+
+> Saved. The running server keeps its current settings until it restarts.
+
+The change is on disk from that moment. What reads it is the next restart, and that means every kind: the `Restart` button, the scheduled one, the empty server one, the relaunch after a crash, the restart that carries mod updates in with it, and a held launch that gets retried later.
+
+Before 1.0.8 none of those helped. A relaunch reused the settings the session had been started with, so a change sat on disk doing nothing until somebody pressed Stop and then Start, or closed and reopened BakaLoader. World difficulty was the one that hurt: a new set of dials could be ignored for a whole day of restarts, and nothing on screen said why.
+
+If what you saved differs from what the live server started with, a `Restart pending` row appears on the [condition bar](The-condition-bar) with a `Restart` button on it. That button runs the same warned restart the Dashboard one does, never a bare stop.
+
+### How it works
+
+The note follows the server's status. It is there while the server is Running or Starting and gone the rest of the time, so the header keeps its height either way.
+
+A relaunch asks this profile for its saved settings in the moment before it launches, and builds the command line from those rather than from the ones the old session started with. The profile it reads is the session's own, so a second realm relaunching in the background comes back on its own settings and not on whichever ones are on screen.
+
+It is best effort on purpose. If the saved settings cannot be read at all, the relaunch keeps the ones the server is already running and writes a line to the [log](Log-(Saga)) rather than refusing to restart:
+
+> The saved settings for this profile could not be read, so the relaunch uses the ones the server is already running.
+
+When the refresh does change the command line, the log says so once:
+
+> Relaunch uses the settings saved on disk
+
+The `Restart pending` row sees less than the relaunch does. It works by comparing command lines, so it covers the settings that reach one: server name, port, world, visibility, save folder, save interval, the three backup values, password, crossplay, the world preset or the five difficulty dials, world keys, and additional launch arguments. RCON and its port and password, the three restart rules and their delays, the server log switch and the executable path raise nothing, because none of them appear on the command line. A relaunch still picks those up. It is only the row that cannot see them.
+
+### A world difficulty that did not get saved
+
+`Save Config` writes the world dials only when the dials on screen belong to the world being saved, which is right: one world's difficulty must never be stamped onto another. When they do not belong to it, the save used to skip them in silence under a success toast, and a difficulty you had just set looked saved and was not. Now it says so:
+
+> World difficulty was not saved for this world. Reopen Settings and save again.
+
+The rest of the save still goes through. Reopen Settings so the dials load for the world named in the **World** box, check them, and save again. See [[World-modifiers]].
 
 ## Server
 
@@ -116,7 +160,9 @@ Press `Save Config`, then `Restart` on the Dashboard.
 
 ## Questions people ask
 
-**I changed a setting and nothing happened.** The server reads its settings once at start. Save, then restart.
+**I changed a setting and nothing happened.** The server reads its settings when it starts. Save, then restart, and any restart will do, including the automatic ones. While the server is up, the line above `Save Config` says so, and the condition bar raises `Restart pending` once what is saved differs from what the server started with.
+
+**I saved a difficulty and it was not saved.** If the toast said the world difficulty was not saved for this world, the dials on screen belonged to another world, or to no world yet. Reopen Settings, check the dials, and save again. The rest of that save went through.
 
 **Can I change the seed of an existing world?** No. That is Valheim's rule, not BakaLoader's. Create a new world if you want a different seed.
 

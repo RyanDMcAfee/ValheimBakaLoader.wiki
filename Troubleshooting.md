@@ -108,11 +108,21 @@ Symptoms, likely causes and what to check. If none of this covers it, the log us
 
 **SmartScreen warns on first run.** The release is not code signed. Check the download against the release page and decide.
 
-**It will not update itself.** `Auto-update BakaLoader` in the Upkeep card. With it off, the notice tells you and waits.
+**It will not update itself.** `Auto-update BakaLoader` in the Upkeep card has to be on, and so does `Check for BakaLoader updates` above it, since checking is the switch that decides whether the app may reach GitHub at all. With installing off, the notice tells you a new version exists and waits for you. You can still install one yourself from the update dialog, as long as checking is on and nothing is running. See [Updating BakaLoader](Updating-BakaLoader).
 
 **Where are the settings kept?** `%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader\userprefs.json`.
 
 **It says another BakaLoader is already running.** Only one instance can own the server, because closing one would kill it. The dialog offers to close the new window.
+
+## Updating BakaLoader itself
+
+**The app closed for an update and came back on the old version.** The part that swaps the files waits up to two minutes for BakaLoader to close, allows it one more second, and then checks whether the process has really gone. If it is still there it stops and writes nothing at all, which is why you are back on the version you had rather than on half of each. Nothing is damaged and there is nothing to clean up. Check that no BakaLoader window is still open, including one behind another window and one opened by a profile set to start with the app, then open the update dialog again from the pill or the sidebar version and take it again. With `Auto-update BakaLoader` on, it stages the same update again by itself the next time it looks.
+
+**It says a server is still running and I only have one.** It counts every server in every window, not the one in front of you, and it counts more than Running: a server that is stopping, one sitting between a restart's stop and its relaunch, a start the launch guard has not answered yet, and a held automatic start with its retry armed. A Valheim server update rewriting any install counts too. Stop what is up, answer whatever the condition bar is asking, then try again.
+
+**It says BakaLoader just checked.** An update you ask for goes out without waiting for the six hours the automatic checks keep, and there is a sixty second floor under that so it cannot be asked over and over. Wait a minute and press it again. The minute is shared by every window.
+
+**It says it could not reach GitHub.** The request went out and did not come back. Check the connection and whether anything on the machine blocks the app from reaching GitHub. A failed check stages nothing and changes nothing. [Privacy and network](Privacy-and-network) lists every address the app uses.
 
 ## Reading the app log
 

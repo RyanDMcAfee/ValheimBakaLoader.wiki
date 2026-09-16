@@ -22,6 +22,7 @@
 [Automatic restarts](Automatic-restarts)
 [Server updates and the launch guard](Server-updates-and-the-launch-guard)
 [Updating the server](Updating-the-server)
+[Updating BakaLoader](Updating-BakaLoader)
 [Worlds, backups and restore](Worlds-backups-and-restore)
 [Deleting a world](Deleting-a-world)
 [Multiple servers](Multiple-servers)

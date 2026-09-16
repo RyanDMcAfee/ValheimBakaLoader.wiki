@@ -8,7 +8,7 @@ Every field is optional on disk. A key that is missing falls back to the built i
 
 ## Per server settings
 
-These are read once, when the server session starts, into a snapshot the running server uses. **Every one of them needs a stop and start.** Saving while the server runs only writes the file.
+These are read when the server session starts and handed to the server on its command line, so a running server keeps what it launched with. **Every one of them takes effect at the next restart.** Saving while the server runs writes the file at once and leaves the live server alone.
 
 | Field on screen | Key | What it does |
 |---|---|---|
@@ -42,6 +42,16 @@ These are read once, when the server session starts, into a snapshot the running
 | (no control) | `modManifest` | the mod set this server was last seen running |
 | (no control) | `lastLaunchedServerBuild`, `lastLaunchedServerFingerprint`, `lastLaunchedGameVersion` | the launch guard's memory of what actually last ran |
 
+### When they take effect
+
+Every row above takes effect at the next restart of that server, and it does not matter what caused the restart. Since 1.0.8 a relaunch reads the profile again in the moment before it launches, so the scheduled restart, the empty server restart, crash recovery, the restart that carries mod updates and the `Restart` button all come back up on what is saved. Before that they reused the settings the session had been started with, and only a stop and a start would do.
+
+If the file cannot be read, the relaunch keeps the settings it is already running and writes a line to the log rather than refusing to restart.
+
+`autoStart` is the one that works the other way round. It is read when BakaLoader launches, so it matters the next time the app starts rather than the next time this server does.
+
+The `Restart pending` row on the [condition bar](The-condition-bar) is narrower than that. It works by comparing command lines, so it only notices a change to something that reaches one: `name`, `world`, `community`, `port`, `crossplay`, `password`, `saveInterval`, `backupCount`, `backupIntervalShort`, `backupIntervalLong`, `valheimSaveDataFolder`, the world modifiers and keys, and `additionalArgs`. `rconEnabled`, `rconPort`, `rconPassword`, `autoRestart`, `autoRestartDelay`, `emptyServerRestart`, `emptyServerRestartDelayMinutes`, `scheduledRestart`, `scheduledRestartHours`, `writeServerLogsToFile` and `valheimServerPath` never appear on the command line, so saving one of them while the server is up raises no row. The next restart still picks them up.
+
 ### What is checked before a start
 
 Server name must not equal the world name. Password rules apply when password validation is on. Port must be 1 to 65535. RCON port must differ from the game port. Save interval must be no larger than either backup interval. Short backup interval must be no larger than long. World preset, modifier and key names must be ones the game knows. `-logFile` in Additional Launch Args turns the start down outright. Three more are taken back out of the command line as it is built, each with its reason written to the log: `-demomode`, `-joinserverwithcharacter` and `-resetmodifiers`, the last because BakaLoader already sends a reset ahead of the world settings and a second one, appended last, would clear them.
@@ -50,8 +60,8 @@ Server name must not equal the world name. Password rules apply when password va
 
 | Field on screen | Key | What it does | Takes effect |
 |---|---|---|---|
-| Check for BakaLoader updates (Upkeep) | `checkForUpdates` | asks GitHub for a newer release, at launch and before a scheduled restart | Immediately |
-| Auto-update BakaLoader (Upkeep) | `autoUpdateBakaLoader` | allows the self update to download and install. Both this and `checkForUpdates` have to be on before anything installs itself | Immediately, read fresh each time |
+| Check for BakaLoader updates (Upkeep) | `checkForUpdates` | asks GitHub for a newer release, at launch and again every six hours while the app is open. A restart asks as well when `autoUpdateBakaLoader` is on, because that is the path that installs one | Immediately, read fresh on every check |
+| Auto-update BakaLoader (Upkeep) | `autoUpdateBakaLoader` | allows the self update to download and install on its own. Both this and `checkForUpdates` have to be on before anything installs itself unasked. An update you ask for in the update dialog only needs `checkForUpdates`, since you have answered the question the switch is there to answer | Immediately, read fresh each time |
 | Update mods at scheduled restarts (Upkeep) | `autoUpdateMods` | installs waiting Thunderstore updates during a scheduled restart, and once the server has been empty for ten minutes | Immediately, read fresh each time |
 | Start minimized (Upkeep) | `startMinimized` | the window opens minimized to the taskbar | Next app launch |
 | Require a 5 character password (Settings) | `enablePasswordValidation` | stops a start whose password breaks Valheim's own rule, rather than letting the game turn it down | Next server start |
@@ -93,6 +103,6 @@ The Windows Run key, `SOFTWARE\Microsoft\Windows\CurrentVersion\Run`, holds a va
 
 **Can I edit userprefs.json by hand?** Close BakaLoader first, or your edit will be overwritten by whatever the app writes next. Keep a copy.
 
-**Which settings apply without a restart?** All the app wide ones. None of the per server ones.
+**Which settings apply without a restart?** All the app wide ones. None of the per server ones, because the running server was handed those on its command line when it launched. Every one of them is picked up by the next restart though, automatic ones included, so a stop and a start is no longer the only way in.
 
 **Where is the setting for X?** If it is not on the Settings screen or in Upkeep, check the list of keys with no control above. Some real behaviour has no switch yet.

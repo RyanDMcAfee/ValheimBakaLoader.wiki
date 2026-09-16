@@ -19,7 +19,7 @@ One environment variable is set, `SteamAppId=892970`, which is the Steam app id 
 
 Two launch flags are stripped out of Additional Launch Args if you type them, and it is worth knowing why. `-demomode` turns off all world saving, so every minute played would be thrown away when the server stops. `-joinserverwithcharacter` makes the game try to join a server instead of hosting one, which a dedicated server cannot do. `-logFile` is also refused, because it would take away the output stream BakaLoader reads to know what the server is doing.
 
-The settings snapshot is taken once, when the session starts. Saving a setting while the server is running writes the file but does not reach the live server. Everything on the Settings screen needs a restart.
+That whole line is built when the session starts, and the running server keeps what it was launched with. Saving a setting while the server is running writes the file and leaves the live server alone. Everything on the Settings screen takes effect at the next restart instead, and since 1.0.8 any restart will do, because the relaunch reads the profile again on its way back up. See [Settings](Settings-(World)).
 
 ## Starting is refused while an update runs
 
@@ -59,7 +59,11 @@ There is no timeout after that request on this path. The process exits when it h
 
 `Restart` stops the server and starts it again when it has fully exited. The launch guard runs again on the way back up, so a build that changed while it was down is still caught. See [Server updates and the launch guard](Server-updates-and-the-launch-guard).
 
-Every restart first checks whether a newer BakaLoader has been staged. If one has, the restart is abandoned and the app closes so the updated one can come up and start the server itself.
+In the moment before the relaunch, the profile is read again. A setting saved while the server was running is in force when it comes back, and that holds for the automatic restarts as well as this button. If the saved settings cannot be read at all, the relaunch keeps the ones the server is already running and writes a line to the log rather than refusing to restart. While what is saved differs from what the live server started with, the [condition bar](The-condition-bar) carries a `Restart pending` row whose own `Restart` button runs this same countdown.
+
+Every restart also checks whether a newer BakaLoader is waiting, and stages it when `Auto-update BakaLoader` is on. If one is staged, the restart is abandoned and every BakaLoader window closes, so the file swap starts from a stopped app and the new version comes up and starts the server itself.
+
+That check refuses in two cases. Another window's server counts: nothing is staged while any server anywhere in the app is running, restarting or about to launch, not just the one in this window. A Valheim server update counts too, so while steamcmd is rewriting any profile's install the app will not replace itself either. See [Multiple servers](Multiple-servers) and [Updating the server](Updating-the-server).
 
 ### The countdown
 
@@ -128,6 +132,8 @@ RCON, which is how every command reaches a running server. How that works, and t
 **Does Stop save the world?** It asks the server to close rather than killing it, and Valheim writes a final save on the way down. A hard kill, including the job object firing after a BakaLoader crash, does not.
 
 **Can I run two servers at once?** Yes, with separate profiles on separate ports. See [Multiple servers](Multiple-servers).
+
+**Does a restart pick up a setting I saved while the server was up?** Yes. The relaunch reads the profile again just before it launches, so the `Restart` button and the automatic restarts all come back on what is saved.
 
 **The restart countdown never appears in game.** RCON is off, or the port or password do not match what the plugin is using. Check the Network card on the Dashboard for whether RCON is bound.
 

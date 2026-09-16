@@ -22,7 +22,15 @@ Three things are on screen for every dial.
 
 The panel marks the option you currently have selected, so you can see where you sit in the range without closing it.
 
-Pick your options, press `Save Config`, then restart the server. Saving while the server runs only writes the file. The server reads its settings once, when it starts.
+Pick your options, press `Save Config`, then restart the server. Saving while the server runs writes the file and leaves the live world alone, because the server was handed its modifiers on the command line when it launched. The next restart is what reads the file, and since 1.0.8 that is a restart of any kind: the `Restart` button, the scheduled one, the empty server one and the relaunch after a crash all read the profile again before they launch. A difficulty saved in the evening is in force after the nightly restart, with nobody having to stop and start anything.
+
+### If the dials on screen belong to another world
+
+`Save Config` writes the dials only when they belong to the world being saved, which is what stops one world's difficulty being stamped onto another. When they do not, the save says so:
+
+> World difficulty was not saved for this world. Reopen Settings and save again.
+
+The rest of the save still goes through, so the server settings are written and the difficulty is not. Reopen [Settings](Settings-(World)), let the dials load for the world named in the **World** box, check them, and save again. Before 1.0.8 this was skipped in silence under a success toast, so a difficulty you had just set looked saved and was not.
 
 ### The same dials when you found a new realm
 
@@ -159,7 +167,9 @@ Additional launch arguments are appended last, after the modifier flags. A secon
 
 ## Questions people ask
 
-**I changed a dial and nothing changed in game.** The server reads its settings once, when it starts. Press `Save Config`, then restart.
+**I changed a dial and nothing changed in game.** The server reads its settings when it starts. Press `Save Config`, then restart. Any restart does it, the scheduled and empty server ones included, so you can also just let the next one come round.
+
+**It said the world difficulty was not saved for this world.** The dials on screen belonged to another world, or to no world yet, so writing them would have stamped the wrong difficulty onto the world you were saving. Reopen Settings, check the dials, and save again. Everything else in that save went through.
 
 **I set a modifier with the in game console and it went away.** It did, at the next start. BakaLoader clears the leftover keys and writes your dials every time the server comes up. Set the dial instead.
 

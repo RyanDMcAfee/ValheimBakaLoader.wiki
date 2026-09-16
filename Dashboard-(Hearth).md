@@ -32,6 +32,10 @@ Under it: the state and uptime, the process id and executable name, and the game
 
 An `Update available` pill appears here when Steam has a server update waiting. It is disabled while the server is running, with the tooltip "Stop the server to update". See [Server updates and the launch guard](Server-updates-and-the-launch-guard).
 
+New in 1.0.7, a second pill can appear beside it when BakaLoader itself has a newer release, reading `BakaLoader 1.0.9 ready`. It is ember rather than amber and it names the version, so the two are never mistaken for each other. Unlike the Valheim one it is never disabled: clicking it always opens the update dialog, and the dialog decides what it may offer. With a world up the only offer is the next restart. See [Updating BakaLoader](Updating-BakaLoader).
+
+![The BakaLoader update pill on the Hearth](images/update-pill-hearth.png)
+
 ## The Players card
 
 The four most recent players with a dot for online or offline, and a pill in the corner reading `2 / 10 online`. Click the card to go to the [Players](Players-(Vikings)) screen.
@@ -80,13 +84,15 @@ Click the header to expand it. Seven switches, in reading order.
 
 ![The Upkeep card expanded](images/dashboard-upkeep.png)
 
-`Check for BakaLoader updates` asks GitHub for a newer release. It runs at launch and again before a scheduled restart, so a machine that never closes the app still finds out. Nothing is installed by this switch alone.
+`Check for BakaLoader updates` asks GitHub for a newer release. It runs at launch, and, new in 1.0.7, every six hours while the app is open, so a machine that never closes the app finds out the same day rather than at its next launch. Nothing is installed by this switch alone.
 
 `Auto-update BakaLoader` is what installs one. It is dimmed while checking is off, because there would be nothing to install from: the row carries the reason as its tooltip, "turn on update checking above to let BakaLoader install a new version", and clicking it says "update checking is off. Turn it on to let BakaLoader install a new version".
 
 ![The Upkeep card with update checking off](images/dashboard-upkeep-checking-off.png)
 
-The standing update notice reads both switches, so it tells you the truth rather than promising an install that cannot happen. With both on, "It installs the next time you close the app." With checking on and installing off, "Auto-update is off, so it waits until you turn that on in Upkeep." With checking off, "Update checking is off in Upkeep, so nothing installs itself until you turn it back on."
+The standing update notice reads both switches, and since 1.0.7 it reads the server as well, so it tells you the truth rather than promising an install that cannot happen. With both on, "It installs the next time you close the app." With checking on and installing off it depends on the hearth: with a world up, "It will not install while a world is up. Open Update BakaLoader to set it for the next restart, or turn auto-update on in Upkeep."; with nothing running, "It will not install on its own. Install it now with Update BakaLoader, or turn auto-update on in Upkeep and it goes in the next time you close the app." With checking off, "Update checking is off in Upkeep, so nothing installs itself until you turn it back on."
+
+An update you ask for yourself in the update dialog needs only `Check for BakaLoader updates`, because pressing the button answers the question the second switch exists to answer. The whole of it is on [Updating BakaLoader](Updating-BakaLoader).
 
 `Update mods at scheduled restarts` installs waiting Thunderstore updates during a scheduled restart, and once the server has sat empty for ten minutes. See [Automatic restarts](Automatic-restarts).
 
@@ -106,7 +112,7 @@ A live tail of the server log. `Open log` goes to the [Log](Log-(Saga)) screen f
 
 ## The condition bar
 
-Anything that is still true and still wants an answer sits in a bar above the page until you deal with it: a held start, an update downloading, a failed save, a crash waiting to relaunch, a plugin that did not install, mods with updates, a new BakaLoader version.
+Anything that is still true and still wants an answer sits in a bar above the page until you deal with it: a held start, an update downloading, a failed save, a crash waiting to relaunch, a plugin that did not install, mods with updates, a new BakaLoader version, settings you saved while the world was up.
 
 Toasts are only used to confirm what you just did. Anything that outlives that moment goes in the bar.
 
@@ -119,6 +125,10 @@ See [The condition bar](The-condition-bar) for every kind it can show and what e
 The chips at the top are your servers. Click one to switch. `+` adds a new one, and the arrow below it restores an archived server or brings back a world no profile owns. Right click a chip for rename, duplicate, archive and delete.
 
 Below that are the nine screens. At the bottom, the app version.
+
+That version line is also a control since 1.0.7. When a newer BakaLoader release has been found it names that one as well, ends with `ready`, and smoulders, and clicking it opens the update dialog. The rest of the time it is a plain version string and does nothing. See [Updating BakaLoader](Updating-BakaLoader).
+
+![The sidebar version with a release waiting](images/sidebar-version-glow.png)
 
 See [Multiple servers](Multiple-servers).
 

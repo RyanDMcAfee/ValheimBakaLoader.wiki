@@ -50,13 +50,21 @@
 
 **Does it update Valheim itself?** New in 1.0.1, yes, in two of three cases. A standalone install is updated with steamcmd. A Steam library install is handed to Steam, which BakaLoader then watches. An install it cannot identify is not updated, and it says so and offers to open Steam.
 
-**Does it update itself?** Yes, if `Auto-update BakaLoader` is on. It installs the next time you close the app.
+**Does it update itself?** Yes, if `Auto-update BakaLoader` is on: it installs the next time you close the app. You can also install one yourself from the update dialog, which needs `Check for BakaLoader updates` on and every server in every window stopped. A running server is never taken down for it. With a world up the dialog's only offer is to set the update for the next restart. See [Updating BakaLoader](Updating-BakaLoader).
+
+**How do I know a new BakaLoader is out?** Three places tell you, all of them reading the same check. A pill in the Server card on the [Dashboard](Dashboard-(Hearth)) names the new version and glows beside the Valheim `Update available` pill, the version at the foot of the sidebar glows and names it too, and a `BakaLoader update` row stands on the condition bar. The pill and the version line open the update dialog, and so does `Update BakaLoader` on the row. The check runs at launch and then every six hours while the app is open, so a release published while you are hosting turns up the same day. `Check for BakaLoader updates` in the Upkeep card switches all of it off. See [Updating BakaLoader](Updating-BakaLoader).
 
 **Why does it ask before starting after an update?** Because starting on a new build upgrades your worlds, and an older server cannot read an upgraded world. It offers to copy them aside first.
 
 **Can I start the server while an update is running?** No. Every start is refused with "An update is running for this install. Wait for it to finish.", including the scheduled and crash restarts. Starting out of a folder that is being rewritten gives you a broken server.
 
 **Can I stop an update part way?** Only while it is waiting on the Steam client. Once steamcmd is writing files, or a backup or verify is running, the stop is refused, because a half written install is worse than a slow one. Stopping the wait is quiet: Steam keeps downloading on its own.
+
+## Settings and restarts
+
+**I changed a setting while the server was running and it did not apply.** Nothing on the Settings screen reaches a server that is already up. From 1.0.8, every restart comes back on what is saved on disk, so saving and then restarting is enough, and that covers the scheduled restart, the empty server restart, crash recovery, the one that applies mod updates, and the `Restart` button. Before 1.0.8 only a Stop and then a Start read the file again, so a saved change could sit there through a whole day of restarts doing nothing.
+
+If you are not sure whether the running server is behind what you saved, look for the `Restart pending` row on the condition bar. It appears when the two differ, and its button runs a restart with the usual warning in game. A few settings never reach the server's command line, which is what the row compares: RCON, the restart rules, writing server logs to file and the server executable path raise no row, though a restart does pick them up. See [Running the server](Running-the-server) and [The condition bar](The-condition-bar).
 
 ## World difficulty
 

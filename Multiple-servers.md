@@ -2,6 +2,8 @@
 
 One BakaLoader window can run several servers. Each one is a profile with its own settings, its own world, its own ports and, if you want, its own copy of the install and its own mods.
 
+There is one wrinkle worth knowing before anything else on this page. At launch BakaLoader opens a window for every profile with Autostart on, so two auto-starting realms means two windows, each sitting on one of them. It is still one application behind both, which is why an update waits for every server in every window rather than only the one in front of you.
+
 The chips down the left of the sidebar are your servers. Click one to switch.
 
 ![Creating a new server](images/modal-add-server.png)
@@ -108,6 +110,28 @@ Practical notes from people who do it: give each its own ports and its own save 
 
 If two profiles share an install folder, only one update can touch it at a time, and that is enforced.
 
+## A BakaLoader update waits for all of them
+
+Updating BakaLoader means closing BakaLoader, and every Valheim server it started is a child of that
+process, so an update while a world is up would take the world down with it.
+
+Since 1.0.7 the question the update asks is whether any server anywhere in the app is busy, not just
+the server in the window you clicked from. Busy means more than Running: a server that is stopped
+with a relaunch already scheduled, a crash recovery waiting out its delay, a launch the guard has not
+answered yet and a held launch with a retry armed all count. A Valheim server update counts too, so a
+steamcmd run against any profile's install holds the app update as well.
+
+Before 1.0.7 that check read only the sessions belonging to the window it was asked in. A second
+window whose own profile was stopped answered "nothing is running" while the first window had a live
+world, and the update went ahead on that answer.
+
+When an update does run, every window is asked to close and the app exits fully, so the file swap
+starts from a stopped install. Each window shuts its own servers down the graceful way on its way
+out, world saved first, rather than leaving them to be killed when the process ends. Before 1.0.7
+only the window you clicked in closed, the app stayed up because another window was still open, and
+the swap ran against files the app was still holding: the unlocked files were replaced, the locked
+exe was not, and what was left on disk was half one version and half the other.
+
 ## A worked example
 
 You have Final Sunset running on 2456 and you want a second server for a fresh world.
@@ -131,3 +155,7 @@ Update a mod on one and the other keeps the version it had.
 **Can I move a world between profiles?** Copy the world files into the target profile's `worlds_local` with the server stopped, or use `Bring back` on a world no profile owns. See [Worlds, backups and restore](Worlds-backups-and-restore).
 
 **What happens to a running server when I switch chips?** Nothing. Switching changes which one the screens are showing. It does not start or stop anything.
+
+**Why did BakaLoader open two windows?** One per profile with Autostart on. Turn Autostart off in Advanced on the [Settings](Settings-(World)) screen for any realm you would rather start by hand.
+
+**The update says a server is still running and the one I am looking at is stopped.** Check the other window. The update waits for every server in the app, and it also waits for a Valheim server update and for a relaunch that is scheduled but has not fired yet.

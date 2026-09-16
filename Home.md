@@ -22,6 +22,14 @@ Each screen has a plain name with its Norse name as a caption. A `Show Norse nam
 | [Discord](Discord-(Herald)) (Herald) | One status post in a Discord channel that edits itself as the server changes. |
 | [Statistics](Statistics-(Skald)) (Skald) | Uptime, sessions, deaths and mod history, counted on your machine only. |
 
+## New in 1.0.8
+
+Settings you save while the server is up now go in at the next restart. Every automatic restart and the `Restart` button read the profile off disk again immediately before they launch, where before a saved change waited for a stop and then a start. The [Settings](Settings-(World)) screen says as much above `Save Config` while the server runs, the save confirmation now tells you the running server keeps its current settings until it restarts, and a `Restart pending` row on [the condition bar](The-condition-bar) appears when what is saved differs from what the live server started with, with a warned restart attached to it. Saving a world difficulty while the dials on screen belong to another world now says so instead of passing in silence. See [Release notes](Release-notes).
+
+## New in 1.0.7
+
+BakaLoader tells you when a newer BakaLoader is ready and can install it for you. A glowing pill in the Server card and the version at the foot of the sidebar both open an update dialog that says what installing would do before it does anything: with every server stopped it downloads the release, closes, swaps itself and opens again; with a world up the only offer is the next restart, and nothing in the dialog stops a server. It looks for a release every six hours while it is open rather than once a day. The update now waits for every server in every window instead of the one in front of you, and closes every window before the files are swapped. See [Updating BakaLoader](Updating-BakaLoader) and [Release notes](Release-notes).
+
 ## New in 1.0.6
 
 Every World Modifier dial explains itself now. The option you have picked is described in a line under the dial, and the `?` beside its label opens the full list of options with what each one does and the game settings it applies, on the Settings screen and in the new server dialog. Death penalty `Hard` says that unequipped items are deleted, because that is what it does. BakaLoader also clears the world's difficulty keys and reapplies your dials on every start, so lowering a setting really lowers it instead of leaving the old one behind in the world. On the Mods side, removing a mod takes its `BepInEx\patchers` folder too, so a patcher type mod stops loading instead of surviving its own removal, and patcher mods are listed with a `patcher` tag. See [World modifiers](World-modifiers), [Mods](Mods) and [Release notes](Release-notes).
@@ -47,6 +55,8 @@ Live player positions in the roster, the Ashlands drawn with the game's real ter
 **[Running the server](Running-the-server)** covers what start, stop and restart actually do, the countdowns, and adopting a server that is already running. **[Automatic restarts](Automatic-restarts)** covers the three that happen without you.
 
 **[Server updates and the launch guard](Server-updates-and-the-launch-guard)** covers the three prompts the guard can raise, and **[Updating the server](Updating-the-server)** covers what Update and start actually does and what happens when it fails.
+
+**[Updating BakaLoader](Updating-BakaLoader)** covers the app's own updates: where the notice turns up, what the dialog offers with a world up and with nothing running, and why it sometimes refuses.
 
 **[Worlds, backups and restore](Worlds-backups-and-restore)** covers every backup layer, the restore flow and what is safe to delete. **[Deleting a world](Deleting-a-world)** covers taking one off the disk for good. **[World file formats](World-file-formats)** has the 1.0 folder format and the one way conversion.
 

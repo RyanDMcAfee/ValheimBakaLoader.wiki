@@ -8,6 +8,38 @@ None of them can run while a Valheim server update is rewriting the install. The
 the same sentence every other start gets: "An update is running for this install. Wait for it to
 finish." See [Updating the server](Updating-the-server).
 
+## What a restart comes back up on
+
+Whatever you last saved. A relaunch reads the profile again in the moment before it launches, so a
+setting changed while the world was up is in force the moment the server is back. That covers all
+three restarts on this page, the restart that carries mod updates in with it, the `Restart` button,
+and a held launch that gets retried later.
+
+Before 1.0.8 it did not. A relaunch reused the settings the session had been started with, so a
+change saved while the server was up did nothing until somebody pressed Stop and then Start, or
+closed and reopened BakaLoader. World difficulty was the worst of it: a new set of dials could be
+ignored through a whole day of scheduled restarts, with nothing on screen to explain why.
+
+### How it works
+
+The relaunch asks the profile for its saved settings and builds the command line from those instead
+of reusing the ones in hand. It is the session's own profile that is read, so a realm restarting in
+the background comes back on its own settings rather than on whichever ones are on screen.
+
+It never refuses over this. If the settings cannot be read, the relaunch keeps the ones the server is
+already running and writes a line to the [Log](Log-(Saga)):
+
+> The saved settings for this profile could not be read, so the relaunch uses the ones the server is already running.
+
+When the refresh does change the command line, that is logged as well, and only then, so a nightly
+restart of an untouched profile does not say the same thing forever:
+
+> Relaunch uses the settings saved on disk
+
+While the server is up and what is saved differs from what it started with, the
+[condition bar](The-condition-bar) carries a `Restart pending` row with a `Restart` button on it. You
+do not have to use it. The next scheduled or empty server restart takes the change in by itself.
+
 ## Restart when empty
 
 Turn on Empty-Server Restart and set a delay, 5 minutes by default. When the last player leaves, a timer starts. When it fires, BakaLoader checks the server is still running and still empty, asks the launch guard, and restarts with no countdown because there is nobody to warn.
@@ -36,6 +68,9 @@ It is not dropped. The question is asked again later, and the gap follows whatev
 scheduled restart waits its own interval, an empty server restart waits its own delay, a crash
 relaunch waits its own delay. Every one of them is floored at ten minutes, so a server crashing in
 a loop cannot turn into a stream of prompts.
+
+A retry can fire hours after the launch it is retrying, so it asks for the saved settings again the
+same way any other relaunch does rather than carrying an old command line back up with it.
 
 ## Restarts and mod updates
 
@@ -67,3 +102,7 @@ scheduled restart, not the empty one. They are separate switches.
 
 **A crash loop keeps restarting it.** Turn off Restart on Crash and read the [Log](Log-(Saga)). A
 mod is the usual cause.
+
+**I saved a setting while people were online. Will the nightly restart use it?** Yes. Every restart
+reads the profile again before it launches, so the change is in force when the server comes back.
+You can watch for the `Restart pending` row on the condition bar if you want to take it in sooner.

@@ -2,6 +2,76 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.0.8
+
+Settings you save while a server is up now go in at the next restart, and the app says so in three places instead of leaving you to guess.
+
+### A restart is enough
+
+Every automatic restart, meaning the scheduled one, the empty server one, crash recovery and the one that applies mod updates, used to come back up on the settings the session was started with. So did the `Restart` button. A change saved while the world was up sat in the file doing nothing until somebody pressed Stop and then Start, or closed and reopened the app. World difficulty was the painful one: a new set of modifiers could be ignored for a whole day of restarts.
+
+A relaunch now reads the profile off disk again in the moment before it launches, so what you saved is what comes back up. It reads the profile belonging to the server being relaunched rather than whichever one you happen to be looking at, so a background realm restarting while you work on another one still gets its own settings. An armed retry refreshes the same way, since a held launch can fire hours after the one it is retrying.
+
+If the settings cannot be read, the relaunch keeps the ones the server is already running and writes a line to the log rather than refusing to restart. A restart that was handed its own settings, which is how a few paths inside the app work, keeps those for that one relaunch and no longer.
+
+Full detail: [Running the server](Running-the-server) and [Automatic restarts](Automatic-restarts).
+
+### The app says when the running server is behind what you saved
+
+A line sits directly above `Save Config` on the [Settings](Settings-(World)) screen while the server is up: "The server is running. Saved changes apply the next time it starts." The rest of the time it is not there at all.
+
+Saving while a world is up now confirms with "Saved. The running server keeps its current settings until it restarts." rather than a plain "saved", which read as though the change were already in force.
+
+A `Restart pending` row appears on the condition bar when what is saved differs from what the live server started with. It reads "Saved settings differ from what the running server started with. They apply at the next restart." and its `Restart` button runs the same warned restart the Hearth button runs, with the countdown that warns players in game, never a bare stop. It sits below every other notice, it can be waved away, and a later change raises it again because the dismissal is keyed to the settings themselves rather than to the row.
+
+The row watches what reaches the server's command line: name, port, world, visibility, save folder, save interval, the three backup values, password, crossplay, the preset or the five modifier dials, world keys and additional launch arguments. The same modifiers saved in a different order are not a difference, because they launch the same server. RCON, the restart rules, writing server logs to file and the server executable path never reach the command line, so changing one of those raises no row, even though the next relaunch does pick it up. What travels from the app to the page is a short hash of the command line and never the line itself, because the line carries your password.
+
+Full detail: [The condition bar](The-condition-bar).
+
+### A world difficulty that did not get saved
+
+`Save Config` only writes the World Modifier dials when the dials on screen belong to the world being saved, which is right: one world's difficulty should never be pushed onto another. When they do not match it used to skip them quietly under a success toast, so a difficulty you had just set looked saved and was not. It now says "World difficulty was not saved for this world. Reopen Settings and save again.", and the rest of the save still goes through.
+
+Full detail: [World modifiers](World-modifiers).
+
+## 1.0.7
+
+BakaLoader can tell you a newer BakaLoader is ready, show you what installing it would cost before it does anything, and install it on the spot when no server is running.
+
+### You can see when a newer release is ready
+
+Two places light up when a check finds a newer release. A pill in the Server card's button row names the version and ends in `ready`, beside the Valheim server's own `Update available` pill and in its own colour so the two are never confused. The version at the foot of the left rail names it as well and glows the same way. Clicking either opens the update dialog, and the sidebar line answers Enter and Space too. With nothing waiting, the version line is plain text and does nothing.
+
+### The update dialog says what it will do first
+
+With every server stopped, `Update and relaunch now` downloads the release, closes BakaLoader, swaps the files and opens the new version. Your profiles, worlds and mods are left alone.
+
+With a world up the only offer is `Update on the next restart`, which turns on `Auto-update BakaLoader` so the new version goes in the next time BakaLoader closes. No button in the dialog stops a server. Taking a world down stays your call, on the server controls.
+
+`View release notes` opens that release's own page on GitHub. `Later` closes the dialog.
+
+The dialog asks the app for a fresh answer every time it opens, so what it offers is never a stale reading, and when it cannot do what you asked it writes the reason under the body rather than failing in silence: a server or a Steam update still running, update checking switched off in Upkeep, a check less than a minute ago, nothing newer on the other end, or GitHub out of reach. With checking off the button is dimmed from the start, with the reason on it, instead of after a press that could not work.
+
+### It checks every six hours while it is open
+
+Update checking used to run at launch and then once a day. It now looks again every six hours while the app is open, on an hourly tick that mostly costs nothing, so a release published while you are hosting turns up the same day. `Check for BakaLoader updates` in the Upkeep card stops the next one.
+
+An update you ask for in the dialog goes out without waiting for the six hours, with a sixty second floor under that so it cannot be asked over and over. The floor belongs to the whole app, not to one window.
+
+### Safer with more than one window open
+
+BakaLoader opens a window for every profile set to start with the app, and both halves of its own update used to think in terms of one window.
+
+The "is a server running" check read only the sessions in the window you clicked in. A second window whose own profile was stopped answered "nothing is running" while the first window had a live world, and the update went ahead on that answer. The check now covers every server in the app, and it counts more than Running: a server that is stopping, one sitting between a restart's stop and its relaunch, a start the launch guard has not answered yet, and a held automatic start with its retry armed. A Valheim server update rewriting any install counts too.
+
+Closing one window is not the same as exiting, either. The app stays up while any window remains, so the window you clicked in closed, the process carried on, and the part that swaps the files wrote the new release over a running install and then failed on the locked executable. Half old, half new, no relaunch. An update now closes every window, stopping each window's server the graceful way with a final save, and ends the application once the last window has gone. The file swap also checks one last time after its two minute wait: if the process is somehow still there it leaves the install completely alone, because a staged update costs nothing to do again and a half written folder costs you the app.
+
+### The condition bar row
+
+The `BakaLoader update` row now reads differently depending on the two Upkeep switches and on whether a world is up. It either installs the next time you close the app, or will not install while a world is up, or will not install on its own, or is waiting for update checking to be turned back on. Its button is `Update BakaLoader` and it opens the dialog rather than sending you to a browser, which used to skip the part where you find out what updating would cost you. A row you dismiss is not raised again every few hours for the same version: only a newer release asks again.
+
+Full detail: [Updating BakaLoader](Updating-BakaLoader).
+
 ## 1.0.6
 
 World difficulty, explained where you set it and applied fresh on every start. 1.0.5 was never released on its own and everything in it is here.

@@ -2,6 +2,8 @@
 
 Two things go wrong around a Valheim update. You start the server on the old build and nobody can join, or you start it on a new build and it upgrades your world before you have a copy of it. The launch guard exists for both. New in 1.0.1, BakaLoader can also run the update for you.
 
+Everything on this page is about the Valheim dedicated server. BakaLoader updating itself is a separate thing with its own pill, its own dialog and its own page: [Updating BakaLoader](Updating-BakaLoader). The two do stay out of each other's way. While an update is running for any install, BakaLoader refuses to update itself, for the same reason it refuses to call the server update off: a half written install is worse than a slow one.
+
 ![The start prompt when Steam has an update waiting](images/guard-update-standalone.png)
 
 ## What the guard checks
@@ -71,6 +73,8 @@ The install is re-checked whenever the server changes state and whenever you swi
 ## Questions people ask
 
 **Does BakaLoader update Valheim itself?** For a standalone install, yes, with steamcmd. For a Steam library install it asks Steam to do it and waits. For anything else, no, and it says so.
+
+**There are two update pills on the Hearth. Which is which?** The amber `Update available` is Valheim and is what this page covers. The ember one names a BakaLoader version and belongs to [Updating BakaLoader](Updating-BakaLoader).
 
 **Can I skip the backup?** For a build change, yes, with `Start without backup`. For `Update and start` the copy aside always happens first.
 
