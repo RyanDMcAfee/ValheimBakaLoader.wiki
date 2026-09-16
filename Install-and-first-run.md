@@ -92,9 +92,13 @@ If you have been starting the server with a batch file, the cleaner path is to s
 
 ## Updating BakaLoader
 
-`Auto-update BakaLoader` in the Upkeep card on the Dashboard. On, it checks at launch and on server restarts, and installs a new version the next time you close the app. Off, a notice tells you a new version exists and waits for you.
+Two switches in the Upkeep card on the Dashboard, and they do different jobs. `Check for BakaLoader updates` asks GitHub whether a newer release exists, at launch and then every six hours while the app is open. `Auto-update BakaLoader` is the one that installs, the next time you close the app. Checking on its own never installs anything.
 
-The update downloads the release zip, waits for the app to exit, copies the new files over the folder and starts it again. Any profile with Autostart on comes back up as usual.
+When a release turns up, a pill appears on the Server card, the version at the foot of the sidebar glows, and a row on the condition bar says what will happen next. Any of them opens a dialog that tells you what installing would cost before it does anything. With every server stopped it offers to install and relaunch there and then. With a world up the only offer is the next restart, because installing means closing the app, and that would take the server down with it.
+
+The update downloads the release zip, waits for the app to exit, copies the new files over the folder and starts it again. Any profile with Autostart on comes back up as usual. If the app is somehow still running when the copy is due, the install is abandoned rather than written over a live process.
+
+Full detail, including every refusal it can give you: [Updating BakaLoader](Updating-BakaLoader).
 
 ## Uninstalling
 
