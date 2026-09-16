@@ -22,7 +22,7 @@ These are read once, when the server session starts, into a snapshot the running
 | Backups Kept | `backupCount` | `-backups <value>` |
 | Backup Interval: Short (s) | `backupIntervalShort` | `-backupshort <value>` |
 | Backup Interval: Long (s) | `backupIntervalLong` | `-backuplong <value>` |
-| World modifiers | on the world entry, not the server | `-preset X`, or one `-modifier key value` per dial, or `-setkey key`. A preset wins and the two are never combined. |
+| World modifiers | on the world entry, not the server | `-resetmodifiers` first, every start, then `-preset X` or one `-modifier key value` per dial, then `-setkey key`. A preset wins and the two are never combined. The dials read Combat, Death Penalty, Resources, Raids and Portals, each option labelled by what it does, and Death Penalty Hard deletes unequipped items while Hardcore deletes everything and resets skills. Full list in [[World-modifiers]]. |
 | Additional Launch Args | `additionalArgs` | appended verbatim after sanitizing |
 | Server Executable | `valheimServerPath` | overrides the app wide exe path for this profile. Blank inherits. |
 | Save Data Folder | `valheimSaveDataFolder` | overrides the app wide save folder for this profile. Blank inherits. |
@@ -44,7 +44,7 @@ These are read once, when the server session starts, into a snapshot the running
 
 ### What is checked before a start
 
-Server name must not equal the world name. Password rules apply when password validation is on. Port must be 1 to 65535. RCON port must differ from the game port. Save interval must be no larger than either backup interval. Short backup interval must be no larger than long. World preset, modifier and key names must be ones the game knows. `-logFile` in Additional Launch Args is refused.
+Server name must not equal the world name. Password rules apply when password validation is on. Port must be 1 to 65535. RCON port must differ from the game port. Save interval must be no larger than either backup interval. Short backup interval must be no larger than long. World preset, modifier and key names must be ones the game knows. `-logFile` in Additional Launch Args turns the start down outright. Three more are taken back out of the command line as it is built, each with its reason written to the log: `-demomode`, `-joinserverwithcharacter` and `-resetmodifiers`, the last because BakaLoader already sends a reset ahead of the world settings and a second one, appended last, would clear them.
 
 ## App wide settings
 

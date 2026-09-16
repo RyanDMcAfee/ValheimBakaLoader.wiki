@@ -9,6 +9,7 @@
 [Players (Vikings)](Players-(Vikings))
 [Mods](Mods)
 [Settings (World)](Settings-(World))
+[World modifiers](World-modifiers)
 [Map (Atlas)](Map-(Atlas))
 [Configs (Runes)](Configs-(Runes))
 [Log (Saga)](Log-(Saga))

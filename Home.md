@@ -22,6 +22,10 @@ Each screen has a plain name with its Norse name as a caption. A `Show Norse nam
 | [Discord](Discord-(Herald)) (Herald) | One status post in a Discord channel that edits itself as the server changes. |
 | [Statistics](Statistics-(Skald)) (Skald) | Uptime, sessions, deaths and mod history, counted on your machine only. |
 
+## New in 1.0.6
+
+Every World Modifier dial explains itself now. The option you have picked is described in a line under the dial, and the `?` beside its label opens the full list of options with what each one does and the game settings it applies, on the Settings screen and in the new server dialog. Death penalty `Hard` says that unequipped items are deleted, because that is what it does. BakaLoader also clears the world's difficulty keys and reapplies your dials on every start, so lowering a setting really lowers it instead of leaving the old one behind in the world. On the Mods side, removing a mod takes its `BepInEx\patchers` folder too, so a patcher type mod stops loading instead of surviving its own removal, and patcher mods are listed with a `patcher` tag. See [World modifiers](World-modifiers), [Mods](Mods) and [Release notes](Release-notes).
+
 ## New in 1.0.3
 
 The Mods screen got four changes. Updating all mods shows a progress bar and a per mod status now, instead of one spinner, and you can right click a single mod to update just it. A new `Possibly outdated` column flags a mod whose newest Thunderstore version came out before Valheim last updated, as a hint to check it, not proof it is broken. Removing a mod lists the installed mods that depend on it and offers to take them too, off by default. See [Mods](Mods) and [Release notes](Release-notes).

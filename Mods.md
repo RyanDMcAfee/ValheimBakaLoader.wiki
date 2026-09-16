@@ -1,6 +1,6 @@
 # Mods
 
-Keeping mods current is the worst part of running a modded server. The Mods screen reads the server's own BepInEx plugins folder, checks each mod against Thunderstore, and tells you which ones have a newer version. You can update one, update all, or paste a Thunderstore link to install something new.
+Keeping mods current is the worst part of running a modded server. The Mods screen reads the server's own BepInEx plugins folder, and from 1.0.6 the patchers folder beside it, checks each mod against Thunderstore, and tells you which ones have a newer version. You can update one, update all, or paste a Thunderstore link to install something new.
 
 Nothing here loads while the server is running. BepInEx reads the plugins folder once, at launch, so every change on this page takes effect at the next server start.
 
@@ -18,7 +18,7 @@ Nothing here loads while the server is running. BepInEx reads the plugins folder
 
 Five columns. The first four sort by clicking the header.
 
-**Name** is the mod name in bold with the author under it, both read from the folder name in `BepInEx\plugins`.
+**Name** is the mod name in bold with the author under it, both read from the folder name in `BepInEx\plugins`, or in `BepInEx\patchers` for a patcher mod. See [Patcher mods](#patcher-mods).
 
 **Installed** is the version from that mod's `manifest.json`, or `unknown` if it has no manifest.
 
@@ -39,6 +39,22 @@ Right click a row for the row menu: `Update mod`, `Open Thunderstore page` and `
 `Open Thunderstore page` is new in 1.0.1. It opens that mod's own page in your browser. The scan is what pairs a plugin folder with a page, so a hand dropped plugin or one that is not on Thunderstore has none, and the entry is greyed with the hint "Not on Thunderstore" rather than opening nothing.
 
 ![The row menu for a mod that is not on Thunderstore](images/mod-menu-unmatched.png)
+
+## Patcher mods
+
+Most mods are plugins. The DLL sits in `BepInEx\plugins` and BepInEx loads it once the game's own code is already in memory. A patcher mod is the other kind. Its DLL sits in `BepInEx\patchers` and loads earlier, before the game code does, which is the only way some mods can do what they do.
+
+New in 1.0.6, the scan reads that folder as well, so patcher mods show up in the table instead of being invisible.
+
+A mod that ships both halves, a plugin and a patcher, is still one row. The two folders are paired by name and the single row carries both, rather than the mod appearing twice.
+
+A mod that is only a patcher gets its own row, with a small `patcher` tag after the author, so you can tell the two kinds apart at a glance.
+
+![A patcher mod in the table, with its row menu open](images/mod-patcher-row.png)
+
+Installed and Latest still fill in for a patcher row when the folder name matches a Thunderstore package, so you can see when a newer version exists. What the row menu does not offer is the update itself. `Update mod` is always greyed on a patcher-only row, with the tip "Patcher mods are not updated here.", because the update path replaces a folder in `plugins` and a patcher-only mod has nothing there. `Open Thunderstore page` and `Remove mod…` both work exactly as they do on any other row. The `Possibly outdated` column stays blank on these rows for the same reason.
+
+Two folders in `patchers` are never listed and cannot be removed here: `denikson-BepInExPack_Valheim`, which is BepInEx itself, and `ValheimModding-HookGenPatcher`, which regenerates the MMHOOK assemblies at every launch. Removing either would break the framework, and it would break it for every server at once, because `patchers` is shared between your servers. See [Multiple servers](Multiple-servers).
 
 ## Possibly outdated
 
@@ -106,6 +122,8 @@ Right click the row, `Remove mod…`.
 
 The dialog says "The plugin folder is backed up to BepInEx\.bakaloader-removed, then removed." If it found config files whose names look like this mod's, it offers a checkbox, ticked, listing them: "Also delete 2 config files:" with the names underneath. Untick it to keep them. If it found none it says so.
 
+New in 1.0.6, a removal takes both halves of the mod. If `BepInEx\patchers` holds a folder with the same name as the one being removed, it is backed up next to the plugin folder and deleted with it. The dialog line only names the plugin folder, so this is worth knowing on its own: before 1.0.6, removing a mod that had a patcher part left that part behind, and it kept loading at every start. Only the named folder inside `patchers` is ever touched, never `patchers` itself. See [How mods are matched and updated](Mods-matching-and-updates) for the exact backup path.
+
 Config matching is a heuristic. Both the file name and the mod name are reduced to lowercase letters and digits, and it matches if the file name contains the mod name. That catches `Therzie.Warfare.cfg`, `com.therzie.warfare.cfg` and plain `warfare.cfg`. It will not catch a config named after something else entirely.
 
 New in 1.0.3: if other installed mods list this one as a dependency, the dialog names them under "These installed mods depend on {mod} and may stop working:" with a checkbox, "Also remove these N mods", off by default. Leave it unticked and only this mod goes. Tick it and BakaLoader removes the dependents first, in an order that never leaves one of them orphaned midway, then the mod itself, each with its own backup kept.
@@ -114,7 +132,7 @@ New in 1.0.3: if other installed mods list this one as a dependency, the dialog 
 
 That list is read from the mods you already have installed, from the `dependencies` each one records in its own `manifest.json`, and it follows the chain, so a mod two steps down the line is caught too. It is never a Thunderstore lookup, so it only ever names mods that are actually on this server. A mod nothing depends on shows no such list.
 
-BakaLoader will not remove its own bundled plugins here: "This plugin is managed by BakaLoader and cannot be removed here."
+BakaLoader will not remove its own bundled plugins, or the two protected patchers, here: "This plugin is managed by BakaLoader and cannot be removed here."
 
 ## Missing required mods
 
@@ -159,6 +177,8 @@ Start the server. Open [Configs](Configs-(Runes)) and the mod's `.cfg` file is n
 **Can I update one mod instead of all of them?** Yes. Right click the mod and pick `Update mod`. It is greyed when that mod is already current.
 
 **A mod is installed but the list does not show it.** Almost always the folder shape. BakaLoader reads one level of folders inside `BepInEx\plugins`, so a loose `.dll` sitting directly in `plugins` is invisible to it. Put it in a folder.
+
+**I removed a mod and it kept loading.** It had a patcher part. Before 1.0.6, removing a mod only took its folder in `BepInEx\plugins`, so a mod that also had a folder in `BepInEx\patchers`, like `Smoothbrain-StartupAccelerator`, left that half sitting there and it loaded at every start. From 1.0.6 both halves go together, and patcher mods are listed in the table so you can see they are there in the first place. See [Patcher mods](#patcher-mods).
 
 **Why does a mod show `-` in the Latest column?** The scanner could not match it to a Thunderstore package. Usually a renamed folder, sometimes a mod that is not on Thunderstore at all. See [How mods are matched and updated](Mods-matching-and-updates).
 

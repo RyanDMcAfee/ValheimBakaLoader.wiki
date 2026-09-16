@@ -40,6 +40,8 @@ The loose files in the root, including the exe itself, are hard linked if they a
 
 So two servers with separate installs share the game and share nothing that matters: installing a mod on one never touches the other, and each has its own configs.
 
+One honest exception, worth knowing before you remove anything. Because `patchers` is a junction and not a copy, there is only one of it behind all of your separate installs. A patcher mod sitting in there is there for every server, and removing a patcher mod on one server removes it for all of them. Plugins, configs and cache are real per server copies and behave the way you would expect. See [Patcher mods](Mods#patcher-mods).
+
 With separate install off, the profile points straight at a shared install. That does mean shared mods and shared configs, and the collision check will tell you so.
 
 ## Ports
@@ -124,7 +126,7 @@ Update a mod on one and the other keeps the version it had.
 
 **How many can one machine run?** Valheim's dedicated server is light on CPU and heavy on RAM. A fresh world is around 2 GB. An old, heavily built world with ten players can be 10 to 12 GB. Count in RAM, not cores.
 
-**Do they share mods?** Only if you turn off Separate install. With it on, each has its own plugins and configs.
+**Do they share mods?** Only if you turn off Separate install. With it on, each has its own plugins and configs. Patcher mods are the exception, because `BepInEx\patchers` is shared by junction.
 
 **Can I move a world between profiles?** Copy the world files into the target profile's `worlds_local` with the server stopped, or use `Bring back` on a world no profile owns. See [Worlds, backups and restore](Worlds-backups-and-restore).
 

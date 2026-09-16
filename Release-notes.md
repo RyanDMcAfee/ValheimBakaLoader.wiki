@@ -2,6 +2,40 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.0.6
+
+World difficulty, explained where you set it and applied fresh on every start. 1.0.5 was never released on its own and everything in it is here.
+
+### Every modifier dial explains itself
+
+The five World Modifier dials on the [Settings](Settings-(World)) screen, Combat, Death Penalty, Resources, Raids and Portals, now carry a line under them saying what the selected option does. The `?` beside a dial's label opens a panel listing every option that dial has, what each one does in plain words, and the game settings it applies in grey under each line. The same dials and the same panel are in the "Found a new realm" dialog, so you can read them while you are making the server rather than after.
+
+All of that wording comes from one table in the app, so the label on the dial, the line under it and the panel cannot drift apart. [World modifiers](World-modifiers) has the full text of every option.
+
+### Labels that say what really happens
+
+Death penalty `Hard` now reads "Hard, unequipped items are deleted", which is what it does: what you are wearing goes into a tombstone you can recover, everything else in your inventory is deleted for good and never reaches the tombstone, and skill loss is one and a half times normal. `Hardcore` reads "Hardcore, items and skills lost": every item you were carrying is deleted and all of your skills reset to zero, and your character itself is not deleted. The old label called that one permadeath, which was wrong, and it is gone.
+
+### BakaLoader applies the difficulty on every start
+
+Valheim keeps these settings in the world rather than in the launch command, so a setting you turned off used to stay behind in the world. Lowering Death penalty from Hard back to Normal left the hidden `deathdeleteunequipped` key in there, and players went on losing their inventory on a setting that no longer said they would.
+
+Every start now clears the world's difficulty keys and writes back exactly what the dials say. `-resetmodifiers` goes on the command line first, ahead of the flags that set your choices, because the game reads the reset and those flags in one pass in the order they appear, so a reset sitting after them would wipe what they had just set. One start on 1.0.6 is enough to clear an old key out of a world.
+
+The other side of that: a difficulty change made with the in-game console does not survive a restart, since the next start applies the dials again. Change these settings in BakaLoader. The note under the dials says as much. Only the server option keys are reset, so boss and progression keys are out of its range and stay untouched.
+
+A `-resetmodifiers` typed into Additional launch arguments is taken back out, with the reason written to the log. Extra arguments go last on the command line, so a second reset down there would clear the settings BakaLoader had just applied.
+
+### Removing a mod removes its patcher folder too
+
+A removal now takes the mod's folder under `BepInEx\patchers` as well as the one under `plugins`. Before this, a patcher type mod kept loading after it was removed because only half of it was gone. Smoothbrain's StartupAccelerator is the one most people ran into. The patcher folder is backed up under `BepInEx\.bakaloader-removed` first, the same as the plugin folder.
+
+Patcher mods are in the list now. A mod that ships both parts is one row with its patcher folder attached to it, not two rows. A mod that is only a patcher gets its own row with a `patcher` tag beside its name. `Update mod` is greyed on those rows with "Patcher mods are not updated here.", and Remove and Open Thunderstore page work as they do everywhere else. The BepInEx pack and HookGenPatcher are never listed and cannot be removed here, because they are the framework itself.
+
+Worth knowing if you run more than one server: `BepInEx\patchers` is shared between isolated installs through a junction, while `plugins`, `config` and `cache` are real copies per server. Removing a patcher mod takes it out for every server at once. See [Multiple servers](Multiple-servers).
+
+Full detail: [World modifiers](World-modifiers) and [Mods](Mods).
+
 ## 1.0.3
 
 Four changes to the Mods screen.

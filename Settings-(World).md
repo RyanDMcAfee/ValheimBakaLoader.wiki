@@ -40,6 +40,14 @@ Click the heading to open it.
 
 **Combat**, **Death Penalty**, **Resources**, **Raids** and **Portals** are Valheim's own world modifier dials, the same ones the game offers when you create a world. They are saved per world, not per server.
 
+Every dial carries a line underneath describing the option you have selected, and a `?` beside its name. Put the pointer on the `?` and a panel opens with the whole category: every option, what each one does, and the game settings each one applies. The same dials, lines and panels are in the "Found a new realm" dialog, so a world can be created the way you want it from the start.
+
+Two options are worth knowing before you pick them. Death Penalty **Hard** deletes everything you were not wearing when you died: equipped gear still goes to the tombstone, the rest of the inventory is gone for good. **Hardcore** deletes every item and resets all of your skills, though your character itself is not deleted. The old permadeath wording is gone, because that is not what the setting does.
+
+Under the dials: "BakaLoader applies these settings every time the server starts, and clears any leftover difficulty keys first. A difficulty change made with the in-game console does not survive a restart." That reset is why lowering a dial now actually takes, instead of leaving the old setting's key behind in the world.
+
+Every option, what it sets, and what BakaLoader does with it at start: [[World-modifiers]].
+
 **Max Players** defaults to 10, which is the game's own cap. Setting it higher installs a small bundled plugin that raises the cap. The note under the dials says so: "modifiers saved per world · max players above 10 installs a small bundled server plugin · applies the next time the server starts".
 
 A count you saved while an older third party max players mod was still locked by the running server is kept and migrated at the next start rather than lost. That was a real bug in 1.0.0, and so was the order of the swap: the bundled plugin is now installed before the old mod is removed, so a failure leaves you with the working old one rather than neither.
@@ -78,7 +86,7 @@ Click `ADVANCED` to open it. Everything here is about how the server behaves on 
 
 **Save Data Folder** is where worlds live for this profile. Blank uses the Valheim default, `%USERPROFILE%\AppData\LocalLow\IronGate\Valheim`.
 
-**Additional Launch Args** are appended to the command line verbatim. Three are refused and it is worth knowing why. `-logFile` would take away the output stream BakaLoader reads to know what the server is doing. `-demomode` turns off all world saving. `-joinserverwithcharacter` makes the game try to join a server instead of hosting one.
+**Additional Launch Args** are appended to the command line verbatim, last of everything. Four of them never reach the server and it is worth knowing why. `-logFile` would take away the output stream BakaLoader reads to know what the server is doing, so a start with it in the box is turned down. The other three are taken back out as the command line is built, with the reason written to the log: `-demomode` turns off all world saving, `-joinserverwithcharacter` makes the game try to join a server instead of hosting one, and `-resetmodifiers` is already sent by BakaLoader ahead of your world settings, so a second one down here would land after them and clear what they had just written, leaving the world with no modifiers at all. See [[World-modifiers]].
 
 ## Run first-time setup again
 

@@ -4,13 +4,15 @@ This is the detail behind the [Mods](Mods) screen. Read it when a mod shows `-` 
 
 ## What gets scanned
 
-One folder: `<server folder>\BepInEx\plugins`. Each profile has its own server folder, so each profile has its own plugin list.
+Two folders, both under `<server folder>\BepInEx`: `plugins`, and from 1.0.6 `patchers` beside it. Each profile has its own server folder, so each profile has its own plugin list. Its `patchers` folder may be shared with your other servers, which [Multiple servers](Multiple-servers) explains.
 
 BakaLoader enumerates the directories one level inside `plugins`. It does not go deeper, and it does not look at files in `plugins` itself. A loose `.dll` dropped straight into `plugins` is invisible to the scan. It will still load, because BepInEx finds it, but the Mods table will never show it.
 
 Inside each folder it reads one file, `manifest.json`, sitting directly in that folder. It never opens a `.dll`.
 
 Its own bundled plugins are skipped before any of this runs: `BakaLoaderKillAll`, `BakaLoaderSpawnHelper`, `BakaLoaderItemIndexer`, `BakaLoaderCommander` and `BakaLoaderMaxPlayers`, plus BepInEx's own generated `MMHOOK` folder.
+
+New in 1.0.6 there is a second pass, over `BepInEx\patchers`, run straight after the plugins one and working the same way: one level of folders, folder name plus `manifest.json`, no DLL opened. A patchers folder whose name matches one already found in `plugins` is attached to that mod's entry instead of adding a row, so a mod with both halves stays a single line in the table. A patchers folder with no counterpart in `plugins` becomes its own row, marked as a patcher. Two names are skipped there and never listed: `denikson-BepInExPack_Valheim`, the BepInEx framework itself, and `ValheimModding-HookGenPatcher`, which generates the MMHOOK assemblies each launch.
 
 ## How a folder becomes a Thunderstore package
 
@@ -90,6 +92,10 @@ The one path that is safe by construction is the automatic update: it runs insid
 
 The plugin folder is copied to `BepInEx\.bakaloader-removed\{Author-ModName}\{stamp}\plugin\` and then deleted.
 
+New in 1.0.6, the patcher half goes with it. A mod can ship a folder in `BepInEx\patchers` as well as one in `plugins`, and the removal looks for a patchers folder carrying the same name as the mod's folder. If one is there it is copied to `BepInEx\.bakaloader-removed\{Author-ModName}\{stamp}\patcher\{folder}\` and then deleted, so the removal leaves nothing behind that still loads. For a mod that is only a patcher, with no folder in `plugins` at all, that patcher folder is the one the backup path is named after and the only thing removed.
+
+Only the named folder inside `patchers` is ever deleted. `patchers` itself is never deleted or moved, and that matters more than it sounds: on a server with a separate install it is a junction pointing at the base install rather than a folder of its own, so deleting it would reach through to the shared files. See [Multiple servers](Multiple-servers).
+
 Config matching for the optional delete is a name heuristic. Both the config file name and the mod name are reduced to lowercase letters and digits, and a config matches if its reduced name contains the reduced mod name. That covers `Therzie.Warfare.cfg`, `com.therzie.warfare.cfg` and `warfare.cfg` for a mod named Warfare. A config named after something unrelated will not be found, and you can always delete it yourself in [Configs](Configs-(Runes)).
 
 If deleting one config file fails, it is logged and skipped. The rest still go.
@@ -110,7 +116,7 @@ If it is not, each of the three is checked for a folder that exists and holds at
 
 ## Questions people ask
 
-**Can I make it scan a different folder?** No. It is always `BepInEx\plugins` under the profile's server executable. Point the profile at a different server to scan a different set.
+**Can I make it scan a different folder?** No. It is always `BepInEx\plugins`, plus the `patchers` folder beside it, under the profile's server executable. Point the profile at a different server to scan a different set.
 
 **Does it install dependencies?** No. `manifest.json` has a `dependencies` list and BakaLoader reads the file. As of 1.0.3 it uses that list in exactly one place, to warn you which installed mods depend on a mod you are about to remove, but it still does not install dependencies for you. Paste each mod's link yourself.
 

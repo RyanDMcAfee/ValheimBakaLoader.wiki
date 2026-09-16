@@ -50,6 +50,8 @@ Symptoms, likely causes and what to check. If none of this covers it, the log us
 
 **The mod updated but nothing changed in game.** BepInEx loads plugins once, at server start. Restart the server.
 
+**A mod keeps loading after I removed it.** It is probably a patcher type mod. Some mods ship a second folder under `BepInEx\patchers` that loads before the plugins do, and a removal before 1.0.6 only took the `plugins` half, so the patcher stayed behind and went on working. Smoothbrain's StartupAccelerator is the one most people meet. On 1.0.6 a removal takes both folders, and patcher mods appear on the [Mods](Mods) screen with a `patcher` tag so you can remove them there. For a folder left behind by an older removal, stop the server, open `BepInEx\patchers` beside this profile's server executable and delete the mod's folder yourself. Leave `denikson-BepInExPack_Valheim` and `ValheimModding-HookGenPatcher` where they are: they are the framework itself. On a machine running more than one server, `patchers` is shared between the isolated installs, so anything taken out of it goes for every server at once.
+
 **A mod needs another mod.** Dependencies are not installed for you. Paste each one's Thunderstore link.
 
 **Some player actions are greyed out.** Either the player is not online, in which case the tooltip says so, or the banner on the Players screen names a missing mod. Press `Install missing mods`, then restart. Kick stays available for a player who is still joining, since it only needs them connected.

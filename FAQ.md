@@ -58,6 +58,16 @@
 
 **Can I stop an update part way?** Only while it is waiting on the Steam client. Once steamcmd is writing files, or a backup or verify is running, the stop is refused, because a half written install is worse than a slow one. Stopping the wait is quiet: Steam keeps downloading on its own.
 
+## World difficulty
+
+**I died on Hard and lost my food and arrows but kept my armor, is that a bug?** No, that is exactly what Death penalty `Hard` does. What you were wearing goes into a tombstone you can recover, and everything else in your inventory is deleted on the spot and never reaches the tombstone. Skill loss is one and a half times normal on top of that. `Normal` is the option that puts your whole inventory in the tombstone. Hover the `?` beside the dial before you pick an option and it tells you this in advance. See [World modifiers](World-modifiers).
+
+**I switched Death penalty back to Normal but people still lose their inventory.** Valheim keeps the difficulty in the world rather than in the launch command, so before 1.0.6 turning a setting down did not remove what the old setting had written. Hard had put `deathdeleteunequipped` into the world and it stayed there, still deleting inventories, whatever the dial said afterwards. On 1.0.6 every start clears those keys and reapplies your dials, so one start puts it right. On an older version nothing removes the key, so the fix is to update and start the server once.
+
+**What does each difficulty option actually do?** Hover the `?` next to any World Modifier dial. The panel lists every option that dial has, what it does in plain words, and the game settings it applies underneath each one. The same panel is in the "Found a new realm" dialog when you make a server. Every option is written out on [World modifiers](World-modifiers) as well.
+
+**Do difficulty changes made in the game console stick?** No. BakaLoader clears the difficulty keys and writes your dials back on every start, so a console change lasts until the next restart and then it is gone. Change it on the [Settings](Settings-(World)) screen instead and it holds.
+
 ## Worlds and backups
 
 **Where are my worlds?** `%USERPROFILE%\AppData\LocalLow\IronGate\Valheim\worlds_local` unless you pointed the profile elsewhere.
