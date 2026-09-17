@@ -82,7 +82,7 @@ Start, Stop and Restart follow whether the server can currently be started or st
 
 `kick <player | hostId>` removes someone.
 
-`baka_spawn <prefab> <x,z,y> [amount] [level]` spawns an object into the world.
+`baka_spawn <prefab> <x,z,y> [amount] [level or quality]` spawns an object into the world. From 1.0.9 the dialog spells the fourth number out, because it carries two meanings: it is a star level on a creature and a quality on an item. See [The bundled plugins](Bundled-plugins).
 
 `skiptime <seconds>` advances world time.
 
@@ -94,7 +94,11 @@ Anything the plugin does not recognise is passed to the game's own console, so t
 
 ## Other keys
 
-`Escape` closes any dialog, the palette or the context menu.
+`Escape` closes any dialog, the palette or the context menu. New in 1.1.0, in a search box it empties the box instead, and in the find bar on [Configs](Configs-(Runes)) it empties that and clears the mark it had painted.
+
+`/` is new in 1.1.0. On the two screens that carry a search box, [Mods](Mods) and [Configs](Configs-(Runes)), pressing `/` anywhere on the screen puts the cursor in that box and selects whatever is already in it, so a second search is one key and then typing. On Configs it reaches the file list box, not the find bar.
+
+It stands down while a dialog or the palette is open, and while you are already typing into anything at all, so a slash typed into a field stays a slash.
 
 `Enter` in a text prompt confirms it.
 
@@ -111,6 +115,8 @@ Or you want to check something quickly: `Ctrl+K`, type `playerlist`, no match, s
 ## Questions people ask
 
 **Ctrl+K does nothing.** A text field has focus and is swallowing it. Click elsewhere first.
+
+**`/` does nothing.** Either you are on a screen with no search box, which is every screen but [Mods](Mods) and [Configs](Configs-(Runes)), or something already has the keyboard. A slash typed into a box stays a slash on purpose.
 
 **Everything is greyed out.** The server is not running. Most of the palette talks to a live server.
 

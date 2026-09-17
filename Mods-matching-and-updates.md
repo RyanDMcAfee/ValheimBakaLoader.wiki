@@ -32,13 +32,13 @@ The lookup key is then `{author}-{name}`, matched case insensitively against the
 
 **An author name containing a hyphen.** The split would put half the author in the name. Rare, but it would break.
 
-**A missing manifest.** The mod is still listed, with `unknown` in the Installed column. Because `unknown` parses as version 0, any real latest version reads as newer, so it shows an update available. Updating it works and gives it a manifest.
+**A missing manifest.** The mod is still listed, with `unknown` in the Installed column. A version nobody can read sorts lowest, so any readable Thunderstore release ranks above it and the row offers the update. Updating it works and gives it a manifest. See [How versions are compared](#how-versions-are-compared).
 
 **A malformed manifest.** The mod is dropped from the list entirely and a warning goes in the log.
 
 ## The Thunderstore index
 
-BakaLoader fetches one thing: the whole Valheim community package list, from `https://valheim.thunderstore.io/api/v1/package/`. It is a large JSON payload, streamed and parsed as it arrives, keeping only the newest version of each package.
+From Thunderstore, BakaLoader fetches one thing: the whole Valheim community package list, from `https://valheim.thunderstore.io/api/v1/package/`. It is a large JSON payload, streamed and parsed as it arrives, keeping only the newest version of each package.
 
 One bulk fetch, not one call per mod. Sixty-odd per mod calls would be rate limited, and the per package endpoint has a history of returning server errors.
 
@@ -47,6 +47,8 @@ The result is cached in memory for 15 minutes, shared between concurrent scans s
 If the fetch fails, whatever was cached before is kept, even if it is stale, so a blip does not wipe your results. If nothing was ever cached, every mod comes back with no latest version and the table shows `-` for all of them. No update is offered in that state, which is the right answer: it does not know.
 
 There is one fallback endpoint, `https://thunderstore.io/api/experimental/package/{owner}/{name}/`, used only for a package that is not in the Valheim community index, which happens with a link pasted from another community's page.
+
+From 1.1.0 there can be a second index, fetched the same way and held the same way, but only if you have turned the second mod site on. It has its own cache window, its own back off after a failure and its own size limits. [Hexium](Hexium) covers it.
 
 ## The possibly outdated hint
 
@@ -58,6 +60,22 @@ A row reads `Yes` only when both dates are known and the mod's newest release is
 
 The comparison is deliberately simple, so read it as what it is. A mod flagged `Yes` has not published since the game moved, which is worth a look after a patch, but plenty of mods keep working with no new release, and right after an update almost everything reads `Yes` for a while because no author has caught up yet. Nothing here checks whether a mod actually loads, and nothing here changes what an update or a start does.
 
+## How versions are compared
+
+Whether a row offers an update comes down to one question: is the latest version strictly higher than the installed one. In 1.1.0 the comparison behind that question was rewritten to follow semantic versioning properly.
+
+The part that matters to a host is one rule: a pre-release now ranks below its own release. `2.0.13-beta.1` is older than `2.0.13`. Before 1.1.0 the comparer cut a version string at the first hyphen and threw away the rest, so those two looked identical and the release was never offered as an update to the beta.
+
+That is the whole of what changed for anyone running mods from Thunderstore. If none of your installed versions carries a suffix, and almost nobody's does, nothing about your table is different today from what it was in 1.0.8. The one case that changes is a mod folder sitting on something like `2.0.13-beta.1`, where the plain `2.0.13` release is now correctly offered.
+
+The rest of the rules, for when a number looks odd:
+
+A leading `v` is tolerated. Missing pieces read as zero, so `1.2` is `1.2.0`. A fourth number is kept and used as a tie break, so `1.0.0.1` sorts above `1.0.0`. Each piece is read as a whole number rather than as digits, so `1.0.666` is correctly higher than `1.0.7`. Anything after a `+` is build metadata, carries no weight, and is dropped.
+
+Pre-release suffixes are compared piece by piece, left to right. A piece that is all digits compares as a number, so `beta.2` comes before `beta.10`, and pieces like that rank below pieces that are not all digits, which compare as plain text. When everything else ties, the version with more pieces is the higher one.
+
+A version that cannot be read at all sorts lowest and is never newer than anything, so no folder is ever offered a download on the strength of a version nobody could parse. Nothing in here throws, whatever it is handed.
+
 ## What an update actually does
 
 Per mod, in order:
@@ -68,6 +86,8 @@ Download the package zip to `%TEMP%\bakaloader-{guid}.zip` and extract it to `%T
 
 Check the extracted folder is not empty. An empty one fails with "Downloaded package was empty."
 
+New in 1.1.0, delete any `.bakaloader-source.json` found anywhere under the extracted folder, before the files go near the live one. That file is BakaLoader's own note about where a mod came from, and a package must never be able to ship one and claim a history it does not have. If a strip removed anything, a warning goes in the log.
+
 Copy the current mod folder to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{yyyyMMdd-HHmmss}\`.
 
 Empty the live mod folder and copy the extracted files in.
@@ -77,6 +97,24 @@ Delete the temp zip and the temp folder, whether it worked or not.
 If anything throws between the backup and the end, the backup goes back and the log says "Restored previous version of {mod}." If the restore itself fails too, the error names the backup folder so you can put it back by hand.
 
 The direct download URL for a pinned version is built without an API call: `https://thunderstore.io/package/download/{owner}/{name}/{version}/`.
+
+## Mods installed from the second site
+
+New in 1.1.0, BakaLoader can install a mod from Hexium, if you have turned that on and accepted what it is. [Hexium](Hexium) covers the switch, the site and the install itself. What belongs on this page is the effect on everything above: a mod BakaLoader installed from Hexium is never in the automatic set.
+
+One flag decides it. A mod counts as having an update available only when it was not installed from Hexium and the latest version is higher than the installed one. That flag is what `Update all` reads, what the waiting updates count reads, what the condition bar row reads, and what the scheduled restart and the empty server restart read. So a copy taken from the second site sits out every one of them, whatever Thunderstore holds. The update service checks the same thing again on its own account and answers `Skipped`, with a line in the log, as a second guard behind the flag.
+
+None of this is guessed. BakaLoader treats a folder as a Hexium install only when it put the files there itself and left a note saying so.
+
+### The note
+
+The note is a file called `.bakaloader-source.json`, written inside the mod's own folder. It records which site the files came from, the owner and name as that site spells them, the version, the address it fetched, the size and the time. Its writer line names the version of BakaLoader that wrote it.
+
+It is believed only when all four of these hold: BakaLoader wrote it, its shape is one this build knows, it names a source, and the version it names is the version the folder's own `manifest.json` names. Anything else is read as though there were no note at all.
+
+That last condition is the one doing the work. A file dropped in by hand cannot talk BakaLoader into leaving a mod out of its updates. And a folder that has been replaced since, whether by installing the Thunderstore build or by unpacking a zip over it yourself, stops matching its own manifest, so it goes back to being an ordinary Thunderstore install. The row loses its chip and its `held` pill on the next scan and rejoins `Update all`.
+
+A mod you installed by hand is untouched by all of this. No note, no special treatment, exactly as before.
 
 ## Why configs survive
 

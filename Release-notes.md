@@ -2,6 +2,106 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.1.0
+
+A second mod site you can turn on, a search box on two halls, and text in any alphabet over RCON.
+
+### Also check Hexium
+
+Some mods turn up on Hexium before they turn up on Thunderstore, and a few only ever turn up there. The Upkeep card on the [Dashboard](Dashboard-(Hearth)) has a switch for it now, `Also check Hexium`, sitting between `Update mods at scheduled restarts` and `Start BakaLoader with Windows`. It is off on a fresh install and off after an upgrade, and while it is off BakaLoader does not open a connection to hexium.gg at all: not for the index, not for a download, not to open a page in your browser.
+
+The switch says the whole of what it means, because turning it on is the agreement and there is no second notice to click through. The words under it: Hexium is a second mod site. Whoever runs it is not named on the site, and its accounts are Discord sign-ins, so BakaLoader cannot tell you that an author there is the same person as the author of the same name on Thunderstore. With this on, your machine contacts hexium.gg about four times an hour while BakaLoader is open, and that site says it keeps request logs for up to ninety days. Nothing is installed from Hexium unless you ask for it and accept what it is.
+
+With it on, a scan asks Hexium after Thunderstore and never instead of it. A row whose package Hexium holds at a higher version than both what you have installed and what Thunderstore carries picks up a blue mark on the Latest cell naming that version, and the row menu gains `Open on Hexium`. Nothing else about the row changes.
+
+Full detail: [Hexium](Hexium).
+
+### Nothing is installed from Hexium on its own
+
+There is no automatic Hexium update of any kind. A mod installed from Hexium sits out `Update all`, is not in the waiting updates count, and is never touched by the scheduled restart or the empty server restart. The mark is an offer and it waits for you.
+
+Choosing to install one opens a dialog that names the owner as Hexium spells it, the package, the version, the size of the download when the site gives one, whether a folder is about to be replaced, and what the package says it needs. It says plainly that this is not Thunderstore and that BakaLoader cannot tell you who published it. Nothing is fetched until you press `I accept the risk, install`. That answer is good for ten minutes, only for the exact package and version you were shown, and it is spent the moment it is used.
+
+A mod that came from Hexium wears a `Hexium` chip beside its author. Its Status reads `held` in amber rather than `Current` once either site has moved past it, because `Current` beside a Latest cell showing a higher number read as though the row were level with the world when BakaLoader is deliberately leaving it alone. If Thunderstore moves past it the row says so, and the menu offers `Install the Thunderstore build`, which asks first and hands the mod back to the ordinary update path.
+
+A download has to come from an address on hexium.gg before the first request, at every redirect and again at the end, and it stops at 600 MiB. When the site named a size and what arrives is not that size, nothing is installed and the copy you already had is left exactly as it was. An existing folder is backed up before it is replaced, and put back if anything fails.
+
+Mods you installed by hand are untouched by all of this. BakaLoader treats a folder as a Hexium install only when it put the files there itself and left its own note inside the folder saying so, and it stops believing that note the moment the folder's version stops matching it.
+
+Full detail: [Hexium](Hexium) and [How mods are matched and updated](Mods-matching-and-updates).
+
+### Pasted links
+
+`Add from Thunderstore` takes a hexium.gg mod page address as well, once the switch is on. It never installs from the paste: it looks the package up and shows you the same dialog to answer. With the switch off, a pasted hexium.gg address says so and tells you where the switch is. If you never turn it on, nothing anywhere in BakaLoader names Hexium except the switch itself.
+
+### Version numbers are compared properly
+
+BakaLoader used to cut a version at the first `-` and throw the rest away, so `2.0.13-beta.1` and `2.0.13` looked equal. Versions are now compared the way semantic versioning says they should be: a beta ranks below its own release, `beta.2` comes before `beta.10` rather than after it, `1.0.666` is higher than `1.0.7`, anything after a `+` counts for nothing, and a version that cannot be read at all sorts lowest and is never treated as newer than what you have.
+
+For nearly every mod this changes nothing. The one case it does change is a mod folder sitting on a suffixed version such as `2.0.13-beta.1`, where the plain `2.0.13` release is now correctly offered as an update. Before this the two looked equal and the update was never offered.
+
+### A search box on the Mods hall
+
+[Mods](Mods) carries a search box in its header, beside the line that counts them. Type and the table narrows as you go. It looks at everything the row shows: the mod's name, its author, the folder it sits in, every version number on the row, and every tag and chip, so `patcher`, `bundled`, `hexium` and `update` all find what you would expect them to. Capitals do not matter, and every word you type has to match somewhere, so `jere world` finds JereKuusela's WorldEditCommands whichever order you type the two words in.
+
+`showing 2 of 10` stands beside the box while anything is typed, so the table never quietly understates how much is there. Escape empties it. `/` anywhere on the hall puts the cursor in it, unless you are already typing into something else, in which case a slash is just a slash.
+
+The search narrows what is on screen and nothing else. The loaded count, `Update all`, the badge in the sidebar, the waiting updates notice and every unattended path all read the whole list. With a search on, `Update all` says on hover that it updates every mod with an update, not only the ones shown. A row action finds its mod by name rather than by where the row happens to sit, so every action lands on the row you clicked. The box empties itself when you turn the helm to another realm, because a search you typed about one server's mods is not about the next one's.
+
+The waiting updates notice on [the condition bar](The-condition-bar) now stays dismissed, keyed to the count. It used to come back on the next redraw of the hall, which meant it came back on every letter typed into the search. A mod that picks up an update afterwards changes the count and raises it again.
+
+### A search box on the Configs hall, and a find bar in the file
+
+The file list on [Configs](Configs-(Runes)) has its own search box over it, working the same way: live, several words, `showing 1 of 3` beside it, Escape to empty, `/` to reach it. It matches the file name, the pieces of the file name on their own, so `extraslots` finds `shudnal.ExtraSlots.cfg`, and the mod a scan matched to that file, so an author's name finds their config even when the file is named after the plugin.
+
+The open file gained a find bar above the editor. Type and it marks the first match and brings it into view, Enter walks to the one after it, Shift and Enter walks back, the `next` chip does what Enter does, and the count beside it reads `3 of 12`, or `no match`. The keyboard stays in the find bar the whole way through. It never puts the cursor into the config text, never selects any of it and never writes a letter to it, so nothing you type while you are searching can land in the file. The match is painted on a layer behind the text rather than selected, and editing the file clears the mark, because it no longer stands over the words it was found in. Save, Reload and everything else act on the whole file exactly as it stands, whatever either box happens to be showing.
+
+### Configs moved up the sidebar
+
+Configs now sits directly under Mods, so the two halls you move between while fitting a mod out are next to each other. Settings and Map each moved down one. Nothing was renamed and no link changed. The entry simply moved.
+
+### Names and messages in any alphabet
+
+BakaLoader and its Commander plugin used to send text to and from the server in a form with no room for anything but the basic Latin letters, so every other letter turned into a question mark on the way. A player named in Cyrillic, Japanese or Chinese came back into the roster as `???`, and the name BakaLoader then sent back for a spawn, a teleport or a kick was the question marks, which match nobody, so the action failed. A broadcast or a restart warning written in any of those alphabets reached the world unreadable, and accented Latin letters were losing their accents the same way.
+
+Both ends now speak UTF-8. Long replies are still split across packets, and a split never cuts a letter in half any more. Plain English is byte for byte what it always was, so nothing that worked before changes. The bundled Commander plugin goes from 1.3.0 to 1.3.1 for this, and it is replaced the next time the server starts, the way the other bundled plugins are.
+
+Full detail: [The bundled plugins](Bundled-plugins).
+
+## 1.0.9
+
+Spawning works again on Valheim 1.0.12, item quality and stacks reach the world, and a spawn the server turned down now says so.
+
+### Spawning works again on Valheim 1.0.12
+
+Valheim 1.0.12 changed one line inside the game that BakaLoader's two spawn plugins were built to read. They were built before that line moved, so the first thing the server did with them was fail. What a host saw was a spawn that half happened: you asked for six meads and one mead appeared, you asked for a two star boar and a plain boar appeared, every item arrived at base quality, and nothing in the app said anything was wrong. The server log had the reason in it, a "Field not found" error, once per spawn.
+
+Both plugins now ask the running game what that line looks like rather than carrying a reference to it, so this shape of game change cannot take spawning down again. There is nothing to install by hand: the plugins are rebuilt against the current game and go into each server the next time it starts.
+
+Full detail: [The bundled plugins](Bundled-plugins) and [Troubleshooting](Troubleshooting).
+
+### A check that would have caught it
+
+The build now reads the shipped plugin files against the installed game and refuses to pass when one of them names something the game no longer has. A name that still exists but is no longer the same kind of thing fails it too, because that is exactly what happened here. A machine with no dedicated server installed has nothing to read against, so the check says it was skipped rather than passing quietly, since a check that looked at nothing must never look like a check that passed.
+
+### Item quality now actually arrives
+
+The spawn window has always offered a Quality box for tools, weapons and armour, and the number you typed into it was thrown away on the way to the server. Every item arrived at quality 1, whatever you asked for.
+
+The quality now goes through and is applied the way the game's own spawn command applies it, and the item arrives at the full durability for that quality rather than the base one, so a quality 4 axe no longer turns up visibly worn. A modded item that goes past quality 4 keeps its own ceiling instead of being cut down to 4, and asking for more than an item allows says so in the reply: `at quality 4 (the most this item allows)`. An item that has no quality at all, a mead or a pile of wood or a trophy, is not given one and the reply does not mention it.
+
+Star levels for creatures were never affected by this and behave as before. The fourth number carries both meanings, the way the game's own spawn command does: a star level on a creature, counted from 0, and a quality on an item, counted from 1. The console help says as much now.
+
+### Stackable items arrive as stacks
+
+Asking for six meads used to drop six separate meads on the ground, and 150 wood used to drop 150 separate pieces of wood, which is a pile of individual objects for the server to keep track of and a long walk of pickups for the player. Stackable items now arrive stacked: six meads is one pile of six, and 150 wood is three stacks of fifty. Anything that does not stack, and every creature, is spawned one at a time exactly as before.
+
+### The app reads what the server actually said
+
+Any reply at all used to count as a success, refusals included. The app now takes the first line the server spoke and counts it as a success only when it opens with `Spawned` or `Queued spawn`, which is how both plugins open their success line and nothing else the console can say does. That line is what you see in the toast, so the confirmation names the stack count and the quality it settled on rather than repeating the count you typed. A failure writes a line to the log as well, and the two failures that happen before the command is even sent carry their own sentences, `nothing was chosen to spawn` and `could not find that viking's position, so nothing was spawned`. An empty answer reads as `no reply from the server`.
+
+Full detail: [Players (Vikings)](Players-(Vikings)).
+
 ## 1.0.8
 
 Settings you save while a server is up now go in at the next restart, and the app says so in three places instead of leaving you to guess.

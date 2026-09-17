@@ -26,6 +26,10 @@
 
 **Can I play on the same machine that runs the server?** Yes. Valheim is light on CPU on the server side. RAM is the thing to watch.
 
+**Why did spawning items stop working after the Valheim update?** Because Valheim 1.0.12 moved a line that BakaLoader's two spawn plugins were built to read, and they had been built before it moved. What you saw was a spawn that half happened: you asked for six meads and one mead appeared, you asked for a two star boar and a plain boar appeared, every item arrived at base quality, and the app said it had worked. The reason was in the server log, a "Field not found" error, once per spawn. 1.0.9 fixes it, and there is nothing to install by hand: the plugins are rebuilt and go into your server the next time it starts. The same release stopped the app counting any reply at all as a success, so a spawn the server turns down now tells you in the server's own words. See [Players (Vikings)](Players-(Vikings)) and [Troubleshooting](Troubleshooting).
+
+**A player's name shows as `???`, and kicking or teleporting them does nothing.** Before 1.1.0 both ends of the RCON channel spoke a form with no room for anything but the basic Latin letters, so a name written in Cyrillic, Japanese or Chinese came into the roster as question marks, and the name BakaLoader then sent back for a kick, a teleport or a spawn was those question marks, which match nobody. Accented Latin letters lost their accents the same way, and a broadcast or restart warning written in one of those alphabets reached the world unreadable. Both ends speak UTF-8 from 1.1.0. Update, then start the server once so the rebuilt Commander plugin goes in, and names arrive as they were written.
+
 ## Mods
 
 **Where does it look for mods?** `BepInEx\plugins` under this profile's server executable, one level of folders deep.
@@ -45,6 +49,12 @@
 **Can it update mods on a schedule?** Yes. Turn on `Update mods at scheduled restarts` in the Upkeep card. They are installed during a scheduled restart, and also once the server has sat empty for ten minutes, in the gap while the server is down.
 
 **Will it update the mods my players have?** No. It only manages the server.
+
+**What is Hexium, and should I turn it on?** Hexium is a second mod site. Some Valheim mods turn up there before they turn up on Thunderstore and a few only ever turn up there, which is the whole reason the switch exists. What BakaLoader can honestly tell you about it is short: whoever runs the site is not named on it, and its accounts are Discord sign-ins, so an author's name there is not proof of the same person on Thunderstore. With the switch on, your machine contacts hexium.gg about four times an hour while BakaLoader is open, and the site says it keeps request logs for up to ninety days. It is off when you install BakaLoader and off after an upgrade, and while it is off nothing in the app reaches that site at all. If none of the mods you run are on it, leave it off. If you want the ones that are, turn on `Also check Hexium` in the Upkeep card and read the dialog before you install anything. [Hexium](Hexium) has the rest.
+
+**Will BakaLoader replace my mods with Hexium versions on its own?** No, never. There is no automatic Hexium update of any kind. The blue mark that says Hexium holds a newer version is an offer and it waits for you. A mod you did install from there wears a `Hexium` chip, sits out `Update all`, is not counted in the waiting updates, and is never touched by the scheduled restart or the empty server restart. Going back the other way is just as deliberate: if Thunderstore later moves past that copy the row says so, and the menu offers `Install the Thunderstore build`, which asks before it replaces anything. Mods you installed by hand are outside all of this, because BakaLoader only treats a folder as a Hexium install when it put the files there itself and left its own note inside saying so. See [Hexium](Hexium).
+
+**Can I search the mod list?** Yes, from 1.1.0. The box is in the Mods header, and `/` puts the cursor in it from anywhere on that hall. It reads everything the row shows, the name, the author, the folder, the version numbers and the tags, every word you type has to match somewhere, capitals do not matter, and `showing 2 of 10` beside the box says how much is out of sight. Escape empties it. It narrows what is on screen and nothing else, so `Update all` still updates every mod that has an update, not only the ones shown. The config file list has the same box, and the open config file has a find bar of its own that never puts the cursor into the text.
 
 ## Updates
 
@@ -106,7 +116,7 @@ If you are not sure whether the running server is behind what you saved, look fo
 
 ## Safety and privacy
 
-**What does it send, and to whom?** Thunderstore for mods, GitHub for its own updates, ipify for your public address, Steam or Valve for a server update, your own Discord webhook if you set one up, DNS for the domain check, and a three field anonymous heartbeat you can turn off. Full detail on [Privacy and network](Privacy-and-network).
+**What does it send, and to whom?** Thunderstore for mods, GitHub for its own updates, ipify for your public address, Steam or Valve for a server update, your own Discord webhook if you set one up, DNS for the domain check, and a three field anonymous heartbeat you can turn off. From 1.1.0, hexium.gg joins that list while `Also check Hexium` is on, and only while it is on: the switch is off until you move it. Full detail on [Privacy and network](Privacy-and-network).
 
 **Are my passwords stored safely?** They are in plain text in `userprefs.json`. There is no encryption. That is worth knowing before you decide where to install it.
 
@@ -121,6 +131,8 @@ If you are not sure whether the running server is behind what you saved, look fo
 **Can I change the theme?** The main screen is dark and has no light mode.
 
 **Is there a keyboard shortcut for anything?** `Ctrl+K` opens the command palette, which reaches almost everything. See [Command palette and shortcuts](Command-palette-and-shortcuts).
+
+**Why did Configs move in the sidebar?** Because it belongs beside Mods. Fitting a mod out means installing it, starting the server once so it writes its config, then editing that config, and the two halls that go with those steps had Settings and Map sitting between them. Somebody asked for this on the [Discussions board](https://github.com/RyanDMcAfee/ValheimBakaLoader/discussions/6). From 1.1.0 Configs sits directly under Mods, and Settings and Map each moved down one. Nothing was renamed and no link changed. The entry simply moved.
 
 **Where do I report a bug?** An issue on the repository with the relevant log lines, or the Discussions board.
 

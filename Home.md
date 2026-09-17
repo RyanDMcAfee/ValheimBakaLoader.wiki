@@ -14,13 +14,23 @@ Each screen has a plain name with its Norse name as a caption. A `Show Norse nam
 |---|---|
 | [Dashboard](Dashboard-(Hearth)) (Hearth) | Server status, who is online, next save, network addresses, CPU and RAM, a tail of the log, and the app's own settings. |
 | [Players](Players-(Vikings)) (Vikings) | A sortable roster with platform, session time, playtime, last seen, deaths and position. Right click for promote, allow, kick, ban, heal, teleport or spawn items. |
-| [Mods](Mods) | Scans your BepInEx folder against Thunderstore. Update one, update all, or paste a Thunderstore link to install. |
+| [Mods](Mods) | Scans your BepInEx folder against Thunderstore, and against [Hexium](Hexium) when you turn that on. Update one, update all, search the table, or paste a mod link to install. |
+| [Configs](Configs-(Runes)) (Runes) | Edit your mods' config files in the app. The list has a search box and the open file has a find bar. |
 | [Settings](Settings-(World)) (World) | Name, password, port, world and seed, crossplay, backups, world modifiers, restart rules, RCON and folders. |
 | [Map](Map-(Atlas)) (Atlas) | Your world drawn from its seed with no map mods, fog of war from cartography tables, portals and builds as layers, and a weather forecast. |
-| [Configs](Configs-(Runes)) (Runes) | Edit your mods' config files in the app. |
 | [Log](Log-(Saga)) (Saga) | The live server log with levels, search, pause on scroll, and a console line. |
 | [Discord](Discord-(Herald)) (Herald) | One status post in a Discord channel that edits itself as the server changes. |
 | [Statistics](Statistics-(Skald)) (Skald) | Uptime, sessions, deaths and mod history, counted on your machine only. |
+
+## New in 1.1.0
+
+BakaLoader can look at a second mod site, Hexium, once you tell it to. The `Also check Hexium` switch in the Upkeep card is off until you move it, and while it is off the app does not contact hexium.gg at all. With it on, a scan marks any mod the site holds a newer version of, and installing one is something you do on purpose, in a dialog that says what the site is and what BakaLoader cannot tell you about it. Nothing is ever installed or updated from Hexium on its own, and a mod that came from there is left alone by `Update all`, by the waiting updates count and by every unattended restart. [Hexium](Hexium) is the whole of it.
+
+The Mods hall and the Configs file list both have a search box now, and the open config file has a find bar that never touches the text it is searching. `Configs` moved up the sidebar to sit beside `Mods`, so the two halls you move between while fitting a mod out are next to each other, and `Settings` and `Map` each moved down one. Names and messages in alphabets other than the basic Latin one now survive the trip to the server and back, where they used to arrive as question marks. Version numbers with a suffix, such as `2.0.13-beta.1`, are compared properly at last. See [Release notes](Release-notes).
+
+## New in 1.0.9
+
+Spawning works again after Valheim 1.0.12 broke it. The two spawn plugins read a line inside the game that had moved, so a spawn half happened while the app said it had worked: six meads arrived as one mead, a two star boar arrived plain, and every item arrived at base quality. Item quality now reaches the world, at the full durability for that quality, stackable items arrive as stacks rather than as a heap of separate objects, and a spawn the server turned down now says so in the server's own words instead of confirming cheerfully. See [Players (Vikings)](Players-(Vikings)) and [Release notes](Release-notes).
 
 ## New in 1.0.8
 
@@ -75,6 +85,8 @@ Live player positions in the roster, the Ashlands drawn with the game's real ter
 [Settings reference](Settings-reference) has every field, its key in `userprefs.json`, and when it takes effect.
 
 [How mods are matched and updated](Mods-matching-and-updates) has the folder naming rules and what an update actually replaces.
+
+[Hexium](Hexium) is the second mod site: what the switch turns on, what BakaLoader will never do with it on its own, and what a mod installed from there means for your updates.
 
 [How the map is drawn](How-the-map-is-drawn) has the terrain generator, the caches and the save reader's limits.
 

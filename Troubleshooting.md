@@ -58,6 +58,38 @@ Symptoms, likely causes and what to check. If none of this covers it, the log us
 
 **Max Players is set above 10 but the server still caps at 10.** The plugin refused to patch this build of the game, and BakaLoader raises that as a warning. Filter the [Log](Log-(Saga)) screen to `Warn` after a start, or search it for "vanilla limit". The warning reads "Max Players could not be raised on this build of the game, so this server keeps the vanilla limit of 10 players. The number saved in the World hall is not in force for this session." The number on the Settings screen is what you asked for, not what is in force.
 
+## Spawning and player actions
+
+**Spawning gives one item, or the wrong quality, after a game update.** Valheim 1.0.12 moved something the spawn plugins read, and every BakaLoader before 1.0.9 shipped plugins built against where it used to be. The spawn stopped after its first object, so six meads arrived as one mead and a two star boar arrived plain, and everything landed at base quality. The app said it had worked, because it used to take any reply as a success. The real reason is in the server log, a `Field not found` line, once per spawn. Update BakaLoader and start the server once: the rebuilt plugins are copied in at that start and spawning works again. There is nothing to install by hand. From 1.0.9 the plugins ask the running game rather than assuming, so this shape of game change cannot break them the same way again. See [The bundled plugins](Bundled-plugins).
+
+**The quality I asked for is not the quality that arrived.** Until 1.0.9 the number was thrown away on the way to the server and every item landed at quality 1. Update and it goes through. If it arrives lower than you asked for and the confirmation reads `at quality 4 (the most this item allows)`, that is the item's own ceiling and not a failure. Vanilla equipment stops at 4.
+
+**A spawn toast says `spawn failed` and names a reason.** That reason is the server's own first line, printed as it stands. Before 1.0.9 every reply counted as a success, so refusals were silent, which is how a spawn that never worked went on looking cheerful. A prefab the server does not know, a command that threw and the usage line all come back this way. `no reply from the server` means nothing answered at all: the server is down, RCON is off, or nothing is listening on the port. `nothing was chosen to spawn` and `could not find that viking's position, so nothing was spawned` are BakaLoader's own words from before the command went out.
+
+**Names with accents show as question marks, and kicking or teleporting those players fails.** Both ends of the RCON channel spoke ASCII until 1.1.0, so every letter past the first 128 became a question mark. A player named in Cyrillic, Japanese or Chinese came into the roster as `???`, accented Latin names lost their accents, and broadcasts written in those alphabets reached the world unreadable. The actions failed for the same reason: the name BakaLoader sent back was the question marks, and they match nobody. It is fixed in 1.1.0. Update BakaLoader and start the server once, so the Commander plugin 1.3.1 goes in with it, since both ends have to change for it to work. Plain English text was never affected. See [Players](Players-(Vikings)).
+
+## The second mod site
+
+**I turned on `Also check Hexium` and nothing changed.** Turning the switch on does not go and look by itself. Scan the mods again, which is what the toast says when you turn it on, and the marks appear on that scan.
+
+Then there is a second reason for an empty looking table, and it is the intended one: a mark only appears where there is something to say. The blue `newer on Hexium` mark wants Hexium to hold a version higher than both what you have installed and what Thunderstore has, so a site carrying the same version, or an older one, puts nothing on the row. The `Hexium` chip only appears on a mod BakaLoader itself installed from Hexium. If your mods are current on Thunderstore and you have never installed anything from the second site, a table with no marks on it is the right answer.
+
+**Installing from Hexium refuses.** The message says which of these it was.
+
+`Turn on Also check Hexium in Upkeep to install from Hexium.` and `Turn on Also check Hexium in Upkeep to open Hexium pages.` are the switch being off. Nothing reaches that site while it is off, including opening one of its pages in your browser.
+
+`BepInEx plugins folder not found. Set a valid server .exe path first.` is the Server Executable path on the [Settings](Settings-(World)) screen not pointing at a real server yet. This is checked before your acceptance is spent, so fix the path and the offer is still there to take.
+
+`That install was not accepted, or the question has gone stale. Open it again.` means the acceptance behind it is gone. One acceptance is good for the exact owner, name and version you were shown, for ten minutes, and for one install. Asking a second question drops the first. Open the offer again and answer it again.
+
+`Hexium did not answer. Try again in a little while.` is the site being unreachable or slow. Nothing is changed and nothing is lost: a scan that cannot reach Hexium still finishes, and the rows simply keep the marks they already had.
+
+`The download did not match the size Hexium listed` means the bytes that arrived were not the number the site listed for that file, so the install was abandoned. Nothing was replaced and the copy you already had is exactly as it was.
+
+`That download redirected off hexium.gg, so it was stopped.` and `That download ended up off hexium.gg, so it was stopped.` mean the download tried to leave the site partway through. BakaLoader checks the address before the first request, at every redirect and again at the end, and it will not follow one off hexium.gg.
+
+**A mod I installed from Hexium is not being updated.** That is deliberate and there is nothing to fix. A Hexium install sits out `Update all`, the waiting updates count, the scheduled restart and the empty server restart. If Thunderstore later moves past it, the row says `newer on Thunderstore` and the row menu offers `Install the Thunderstore build`, which asks before it replaces anything and hands the mod back to the ordinary update path.
+
 ## Backups and worlds
 
 **A world vanished from the list.** Its name may match the backup naming test, so it is being shown as a layer under another world. Or a legacy `.fwl` and `.db` pair is being shadowed by a 1.0 folder of the same name. Open the save folder and look. See [World file formats](World-file-formats).

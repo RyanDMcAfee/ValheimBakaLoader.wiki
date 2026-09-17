@@ -32,7 +32,7 @@ Under it: the state and uptime, the process id and executable name, and the game
 
 An `Update available` pill appears here when Steam has a server update waiting. It is disabled while the server is running, with the tooltip "Stop the server to update". See [Server updates and the launch guard](Server-updates-and-the-launch-guard).
 
-New in 1.0.7, a second pill can appear beside it when BakaLoader itself has a newer release, reading `BakaLoader 1.0.9 ready`. It is ember rather than amber and it names the version, so the two are never mistaken for each other. Unlike the Valheim one it is never disabled: clicking it always opens the update dialog, and the dialog decides what it may offer. With a world up the only offer is the next restart. See [Updating BakaLoader](Updating-BakaLoader).
+New in 1.0.7, a second pill can appear beside it when BakaLoader itself has a newer release, reading `BakaLoader 1.1.0 ready`. It is ember rather than amber and it names the version, so the two are never mistaken for each other. Unlike the Valheim one it is never disabled: clicking it always opens the update dialog, and the dialog decides what it may offer. With a world up the only offer is the next restart. See [Updating BakaLoader](Updating-BakaLoader).
 
 ![The BakaLoader update pill on the Hearth](images/update-pill-hearth.png)
 
@@ -74,13 +74,15 @@ Here is the same screen on a real server, running, with the header strip showing
 
 The number of mods loaded through BepInEx, with an amber pill when some have updates. Click it to go to [Mods](Mods).
 
+That count is Thunderstore updates. A mod installed from [Hexium](Hexium) is deliberately left out of it, because BakaLoader will not replace that one on its own and a number promising otherwise would be a lie.
+
 ## The CPU and RAM card
 
 Two sparklines, sampled from the server process itself, not the whole machine. A modded Valheim server on a fresh world sits around 2 GB. An old world with a lot built on it and ten players can reach 10 to 12 GB. CPU is usually the quiet one.
 
 ## The Upkeep card
 
-Click the header to expand it. Seven switches, in reading order.
+Click the header to expand it. Eight switches, in reading order, since 1.1.0 added one.
 
 ![The Upkeep card expanded](images/dashboard-upkeep.png)
 
@@ -94,7 +96,17 @@ The standing update notice reads both switches, and since 1.0.7 it reads the ser
 
 An update you ask for yourself in the update dialog needs only `Check for BakaLoader updates`, because pressing the button answers the question the second switch exists to answer. The whole of it is on [Updating BakaLoader](Updating-BakaLoader).
 
-`Update mods at scheduled restarts` installs waiting Thunderstore updates during a scheduled restart, and once the server has sat empty for ten minutes. See [Automatic restarts](Automatic-restarts).
+`Update mods at scheduled restarts` installs waiting Thunderstore updates during a scheduled restart, and once the server has sat empty for ten minutes. Thunderstore only: a mod you took from Hexium is never in that path. See [Automatic restarts](Automatic-restarts).
+
+`Also check Hexium` is new in 1.1.0 and off until you move it. Hexium is a second mod site, and with this on a mod scan looks at it as well as Thunderstore. The paragraph under the switch is the whole of the disclosure, word for word:
+
+> Hexium is a second mod site. Whoever runs it is not named on the site, and its accounts are Discord sign-ins, so BakaLoader cannot tell you that an author there is the same person as the author of the same name on Thunderstore. With this on, your machine contacts hexium.gg about four times an hour while BakaLoader is open, and that site says it keeps request logs for up to ninety days. Nothing is installed from Hexium unless you ask for it and accept what it is.
+
+Turning that switch on is the agreement. There is no second notice anywhere, no page of terms and no box to tick later, which is why the text beside it carries so much. With it off, BakaLoader does not contact that site on any path, and its name appears nowhere else in the app. Flipping it says so either way: "Hexium is on. Scan again to see what it holds." or "Hexium is off. BakaLoader will not contact it."
+
+Nothing is ever installed from there on its own, and a mod you did install from there sits out `Update all`, the waiting updates count and every unattended restart. The whole of it is on [Hexium](Hexium).
+
+![The Also check Hexium switch, between scheduled mod updates and Start with Windows](images/hexium-upkeep-switch.png)
 
 `Start BakaLoader with Windows` adds an entry under the Windows Run key. It is applied the moment you flip it, and it moves itself if you move the app.
 
@@ -124,7 +136,9 @@ See [The condition bar](The-condition-bar) for every kind it can show and what e
 
 The chips at the top are your servers. Click one to switch. `+` adds a new one, and the arrow below it restores an archived server or brings back a world no profile owns. Right click a chip for rename, duplicate, archive and delete.
 
-Below that are the nine screens. At the bottom, the app version.
+Below that are the nine screens. Since 1.1.0, Configs sits directly under Mods rather than further down, so the two halls you move between while fitting a mod out are next to each other. Nothing was renamed and no link changed. At the bottom, the app version.
+
+![The nine screens in the order they sit in from 1.1.0](images/sidebar-order.png)
 
 That version line is also a control since 1.0.7. When a newer BakaLoader release has been found it names that one as well, ends with `ready`, and smoulders, and clicking it opens the update dialog. The rest of the time it is a plain version string and does nothing. See [Updating BakaLoader](Updating-BakaLoader).
 
