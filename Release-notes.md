@@ -2,6 +2,230 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.0
+
+BakaLoader in your own language, BepInEx looked after for you, worlds you can name and copy, a settings form that says when it has something to save, and a title bar that behaves like one.
+
+1.1.1 and 1.1.2 were never published on their own, so what they fixed is in here as well: the interface always showing the version you installed, and the whole Thunderstore freshness problem.
+
+### Your language
+
+**A globe in the title bar.** It sits just left of the Command chip. Press it and you get every language BakaLoader knows about, each written in its own name, with a line under it saying where it stands: the one you are reading, one already on your machine, one that would cost a download and what it weighs, or one there is no pack for yet. Pick a row and the window is in that language.
+
+**Nothing reloads.** The [Log](Log-(Saga)) keeps its scrollback, both search boxes keep what you typed, and anything unsaved in the config editor is still unsaved afterwards. Every other window on the machine follows, as it should. The one you pressed in no longer redraws twice for one press.
+
+**A language other than English arrives as a pack**, downloaded once from the release it belongs to and kept beside your settings rather than in the install folder, so an update or a reinstall cannot take it with it. The row turns into a progress bar while it comes down, sweeping rather than sitting at zero for the second or two before anything knows the size, with a Cancel on it.
+
+**Cancel leaves nothing behind.** The half a file goes, and a pack you already had is exactly where it was. There is one moment it cannot help, which is the couple of seconds the finished pack is being put into place, because stopping halfway there would leave you with half a language. The button goes grey for those seconds with the reason on it, and if you press it in the instant before that and the install had already begun, BakaLoader says so rather than telling you it stopped something it did not.
+
+**Every pack is checked before a word of it is used**, against the checksum and the byte count published with it. If either is out the download is thrown away and nothing on your machine changes. A download that fails leaves the reason on the row in a sentence, with a `Try again` beside it, rather than a pop up you have to catch.
+
+**BakaLoader asks the release page what is published when you open something drawn from that answer**: the globe, or the Upkeep card, whose `Messages to players` list comes from the same place. A window that merely started asks for nothing, and neither does one sitting on the Dashboard with Upkeep shut. There is one exception, and it only exists once there is a version after this one: if you are reading a language other than English and BakaLoader updates itself, the pack for the new version is fetched quietly in the background on the next start, and `Check for BakaLoader updates` in Upkeep is the switch that governs that one.
+
+**A pack carries the sentences that existed when it was cut**, so after a BakaLoader update anything new is still English until a matching pack arrives. You are told how many lines that is, twice: a note at the bottom of the menu, and a small amber dot beside the version in the corner with the same sentence on its tooltip. It is never a pop up, because it is a standing fact about the words on your screen rather than something that just happened.
+
+**A sentence a pack left blank reads in English**, whichever way it was left blank: no key, an empty one, a translator tool's placeholder sitting where the sentence should be, or a plural filled in for some counts and not others. What none of those can do any more is put the name a sentence is filed under on your screen, the dotted `hearth.head.title` sort of thing. Two halls were photographed that way before anyone noticed, and a pack being half finished is the normal state of one while it is being translated.
+
+**The window is never written in English on its way to your language.** The page used to go up before its words were read, so for about a tenth of a second it was the English written into the page that you saw, with your own language landing four painted frames later. BakaLoader now hands the window your language before the page exists and keeps the contents hidden until they have been written in it, laid out at full size the whole time so nothing jumps when they appear. If a pack cannot be read, or never arrives at all, the window comes back anyway after a second and a half, in English. An English window has no hiding and no delay and comes up exactly as fast as it always did.
+
+**The globe's line for the language you are reading now says which pack it is drawing from** when that pack was cut for an older BakaLoader: `Current, using the pack from 1.1.9`. It used to say only `Current`, so the one host who most needed to know their window was running on an older pack was the only one it did not tell.
+
+**A pack a machine produced and no native speaker has read through says so on its row.** Corrections are welcome on GitHub.
+
+Full detail: [Languages](Languages).
+
+#### Messages to players
+
+The globe changes your interface. Your players never see it. What they see is the restart countdown in the game chat, and what your Discord channel sees is the status post and the event posts, and those now have a setting of their own: **Messages to players**, in Upkeep, right under **Show Norse names**.
+
+It offers `Same as the interface`, which is the default and what everyone has today, `English`, and every language you have a pack for. English is in the list without a pack because it is built into the app. Set it to Japanese and the countdown your players read is Japanese while your own window stays in English, or the other way round. They are two different audiences and they are two independent choices. Your players install nothing; Valheim draws the chat itself.
+
+The countdown chip on BakaLoader's own window is deliberately not part of this. That one is yours and follows the interface, so a restart counting down says the same thing twice at once: once in the chat in your players' language, once on your window in yours.
+
+### Mods and BepInEx
+
+**Updating to 1.2.0 changes nothing about the BepInEx you already have.** Nothing is written and nothing is replaced until you answer one question with a yes. Say no, or close the question without answering it, and BakaLoader never writes to your loader at all. One request does go out whatever you answered: inside a restart window BakaLoader asks Thunderstore which BepInEx pack is current. It names the package and nothing about you or your install, and nothing is downloaded. That is a leftover in 1.2.0, and the next release asks only after a yes. Everything below happens after that yes.
+
+**BepInEx is the loader every Valheim mod runs under, and until now BakaLoader said nothing about it at all.** There is a row above the mod table now that says whether it is installed, which version you have, whether anything is wrong with it, and whether BakaLoader is keeping it current. It is the same row on every server, because it is the same BepInEx: servers set up from one install share one copy of it through links on disk, so there is only ever one answer to give.
+
+**If BepInEx is missing, the row has an Install button**, and the [Mods](Mods) hall stops saying you have no mods. What it says instead is that you have no mod loader yet, which is the thing actually standing between you and a mod.
+
+**Paste a Thunderstore link with no BepInEx installed and BakaLoader no longer just refuses.** With the new switch on it fetches BepInEx first, shows you how far along it is, and then carries on and installs the mod you pasted. You do not paste the link again. With the switch off it asks first, shows you the address it would fetch from so you can change it, and only then continues.
+
+**The new switch is in Upkeep, right under Update mods at scheduled restarts:** `BepInEx kept up to date by BakaLoader`. The question is put in two places, because a host who never presses Start would otherwise never see it: as a dialog on the first server start, and as a row on the [Dashboard](Dashboard-(Hearth)) that stands there until it is answered. Both carry the same two answers, and moving the switch by hand answers it too. Escape, a click outside the dialog and dismissing the row are **not** answers: nothing is written and the question comes back. Until you answer, the switch reads off and nothing runs unattended.
+
+**The question tells you the truth about what you actually have.** With nothing installed it reads as it always did. With a BepInEx already there it names the version on disk, says a yes replaces the core and the loader files with the current Thunderstore pack at the next scheduled restart, and lists what is kept: your BepInEx.cfg, every mod, every mod config, the patchers folder and your own doorstop_config.ini, unless the new pack needs a different one, and then yours goes into the backup with everything else and a line says so when the write is over. With an install another mod manager drives it says BakaLoader leaves it alone whichever way you answer.
+
+**With it on, a newer BepInEx goes in during a scheduled restart**, and now at every restart that has a window rather than only when a mod update happened to be pending. Nothing is ever written while a server on that install is up, because they all load the same files: if one is running you get a note saying the update is waiting and which server it is waiting for. A server BakaLoader did not start counts too. Every button that would write BepInEx says the same thing on hover rather than failing when you press it.
+
+**A pack has to have been listed for three days before a restart takes it.** Somebody else finds the bad upload first. Pre-releases and packages Thunderstore has flagged as ones to move away from are never taken unwatched either, and neither is a download whose size the site never published. All four say so on the row, with the date the wait is up, and none of them holds back the button.
+
+**BepInEx installed by Gale, r2modman or by hand is recognised for what it is,** and from 1.2.0 that means more than one thing. BakaLoader reads your `doorstop_config.ini` now. If it points into another mod manager's profile folder, that install is **never** written to at a restart, whatever the switch says, because writing there would swap the whole mod set that tool looks after and it would not know. The same goes for a core that is not a BepInEx 5 at all, a folder of files BakaLoader does not recognise, and an install somebody else has written to since BakaLoader put it there. A plain hand install with the switch on is brought into BakaLoader's care at the next scheduled restart, and the row says so with the switch one press away so you can stop it first.
+
+**Every manual write over an install BakaLoader did not put down asks before it writes.** The question names the version on disk, the pack that would go in, what is kept, and where a copy of everything replaced goes. It is not a manner: those answers travel with the write and BakaLoader refuses the write without them.
+
+**An install that is already on the current pack is adopted without a single file being written.** BakaLoader compares what the pack would put down against what is on disk by content first, and when they match it writes only its note. That is the common case and it costs the install nothing.
+
+**Nothing goes backwards without you saying so.** If what you have is newer than what Thunderstore is offering, a restart writes nothing and the button refuses until you answer a second question that names both versions.
+
+**Nothing is written if a file is locked.** Every file the write is about to touch is opened and closed first, the ones the pack replaces and the ones it moves aside, and if anything has one of them open the write stops there and names the file. The old code found this out the hard way: with a core file held open it removed eight files and could not put them back. Nothing is emptied and refilled any more either. The new core is unpacked beside the old one, the old one is moved into the backup, and the new one is moved into its place.
+
+**Everything a write replaces is kept**, in `BepInEx\.bakaloader-bepinex-backups\` under a folder named for the date and time, with the core and the loose loader files side by side. The three most recent are kept, and the copy of the BepInEx you had before BakaLoader is kept for good beside them. A broken or unrecognised install with a saved copy gets a **Put the saved copy back** button on the row, and putting one back saves what is there now first, so you can go forwards again.
+
+**A write that did not finish heals itself.** BakaLoader marks the folder before the swap and holds that mark open for the whole write, so a machine that lost power part way is put back at the next status read, start or restart window, and a mark left over a core that is perfectly whole puts nothing back. You are told once, in its own words: a write stopped part way, the copy from before it went back, and the loader you have is the one you had.
+
+**A loader file taken by antivirus is named.** `winhttp.dll` beside the executable is the whole loading mechanism on Windows and it is quarantined more often than anything else in this list. An install missing it now says exactly which file went and that antivirus is the usual cause, on the row and on [the condition bar](The-condition-bar), with a button that puts it back. On an install BakaLoader looks after, the next start or restart window puts it back on its own as well, out of the pack that install already runs rather than out of whatever the site is offering that day.
+
+**If a BepInEx pack ever ended up unpacked in the plugins folder**, where it does nothing, the row says so and offers to remove it. The real install is left alone.
+
+**And if a server comes up and BepInEx never writes its log, you are told.** That used to be silent: the server ran, no mod loaded, and nothing anywhere said why. The notice carries a button that opens the [wiki page](BepInEx) listing what to check. A world that is up with its loader missing or broken gets a plainer one: the mods on it are doing nothing and the people playing are on plain Valheim.
+
+Full detail: [BepInEx](BepInEx).
+
+#### A mod updated on Thunderstore and BakaLoader would not admit it
+
+This one came in as a report and was fixed in 1.1.2, which was never published. A host watched XPortalNetworks put out three releases in one afternoon. The mod's own page showed each new version within minutes. BakaLoader went on reporting the older one for hours, `Scan Thunderstore` changed nothing, and deleting the mod and adding it again from the same link installed the old version right back.
+
+Two things were behind it, and they stacked. Thunderstore's full package listing, the one BakaLoader read, is not the live site: it is a snapshot the site rebuilds on a timer and then serves from a cache, so it can sit hours behind what the package page shows. On top of that BakaLoader kept its own copy of that snapshot for fifteen minutes, and pressing Scan inside those fifteen minutes read the copy instead of asking again. So a host could press Scan, watch it finish, and be no closer to the truth than before.
+
+**Where the version list comes from now.** BakaLoader reads Thunderstore's listing index instead. That hands back a short list of files, each one named after a hash of what is inside it, so a file that changed is a different name and a stale one is not something the site can serve. It is rebuilt far more often than the full listing, so it catches up with the package pages in minutes rather than hours. The old full listing is still there as the fallback for when the new path or any of its pieces does not answer, and the line under the Mods heading says which one answered if you hover it. Only Thunderstore's own domain is ever contacted: every address in that list is checked before anything is fetched from it, and anything that comes back from anywhere else is dropped unread.
+
+**Scan really scans now.** The button asks the site again rather than reading whatever BakaLoader was holding. If [Hexium](Hexium) is switched on it is asked again as well, and if it is switched off nothing is sent there, the same as before. Pressing it twice in a row is still one trip out to each site, because the second press inside a minute reuses what the first one just read. The line under the Mods heading now reads when the version list was actually read, not when you pressed the button. Those used to be the same thing, and now they are not.
+
+**Check this mod now.** Right click any mod and there is a new action on the menu. It asks Thunderstore about that one package directly, which is the same answer the package page shows, and it says what it found in plain words: either the newest version number, or that you already have the newest, or that Thunderstore is not listing it at the moment. A copy you installed from Hexium is told apart from both of those, because BakaLoader leaves those files alone whatever Thunderstore has. It updates that one row and downloads nothing. One question per click, and the same mod cannot be asked about twice inside ten seconds.
+
+**Add from Thunderstore asks Thunderstore.** A link with no version on it now asks the package's own address for the newest build before it falls back to any list. This is the part that made the whole thing so confusing: removing the mod and adding it again looked like the most thorough thing you could do, and it quietly put the old version back. A link that names a version is fetched exactly as named, with no lookup at all, which is why pasting the versioned link worked all along and still does.
+
+**A mod Thunderstore has stopped listing.** If a package is not in a version list that did come back, the row says so on hover of the Latest column, its status reads `not listed` rather than `Current`, and it offers no update. A row whose latest version nobody knows is not up to date and does not claim to be. Nothing is removed, nothing is rolled back, and the next scan that finds the package clears the note. A list that never came back, or one that has been sitting unread long enough to be out of date, is a different thing, and the row says nothing rather than something wrong.
+
+**With Hexium checking switched on, the two buttons in the Mods header say what they actually do:** `Scan mod sites` and `Add from link`, because with that switch on they reach both sites and not only Thunderstore.
+
+Full detail: [Mods](Mods).
+
+### Worlds
+
+**A world you can name yourself.** The World box on [Settings](Settings-(World)) was a list and nothing else: you could pick a world that already existed, and that was the whole of it. Its last entry now reads `New world…`, and picking it opens a box to type a name into. Press `Save Config` and the name is written with the rest of the settings; the server makes the world itself the first time it starts, with a seed of its own. Founding a whole new realm in the Forge was the only road to a new world before this.
+
+**The box says what is wrong with a name while you are still typing it:** a character Windows will not put in a folder name, a name already taken in that save folder, or one past 64 characters. The Forge's own world box now says the same things, which it never did. A name that could not be used used to get as far as the first start and fail there instead.
+
+**And a copy of one.** There is a `COPY AS` chip beside the World box, and one on every world's row in the Barrow. Press it, give the copy a name, and the world is duplicated beside itself under that name. It is a world of its own from that moment: it is in the list, any server can be pointed at it, and deleting one of the two leaves the other where it is. The world you copied is not touched, and its backups stay with it, because they belong to the world that is staying. This is the thing to reach for before you try something you might regret.
+
+**Copying a world is not a plain file copy**, because a world's name is written down twice: once as the file or the folder it sits in, and once inside the world's own header, which is what the game carries while it runs and what it names the biome cache after. So the name inside the copy is rewritten as well, in both save formats, and in every generation of a 1.0 world folder rather than only the newest one. Everything else in the header is left exactly where it was, the seed above all, because the seed is what makes the copy the same world. The biome cache comes along under the new name too, so the copy does not start with the long first boot that builds one.
+
+**Nothing takes the new name until the whole copy is finished.** Every file lands under a temporary name, the header is rewritten on that, and only then is the copy moved into place. A world whose header cannot be read is turned down before anything moves, and so is a name already in that save folder, and so is a world a server is playing right now: a copy taken from under a running server would be half of one save and half of another.
+
+Full detail: [Settings (World)](Settings-(World)) and [Worlds, backups and restore](Worlds-backups-and-restore).
+
+### Settings
+
+**The two Directories boxes say what they are actually using.** Finish the first time setup, open Settings and fold out Directories, and both boxes were empty. Nothing was lost: the setup writes its two answers to the app wide settings, and those boxes are an override for one server, which nobody had filled in. But there was nothing on screen saying so, and an empty box under a heading you just answered a wizard about reads as a setting that went missing.
+
+Above each box there is now a line beginning `Currently`, showing the path BakaLoader will really use for that server, with any `%VARIABLES%` filled in, and one word at the end saying where it came from: `default`, meaning the app wide setting every server falls back to, or `set for this server`. `Open` moved onto that line, because that line is the folder Open opens, and its tooltip names the folder rather than leaving you to guess which one. If you have typed a new path into the box and not saved it yet, Open's tooltip says so: it names the folder it is about to open and tells you the path below has not been saved. That was the other half of the report. A path typed, Open pressed, the old folder opened, and no word said anywhere.
+
+Both boxes now have a placeholder showing the default they fall back to, and a line under the section saying in words what an empty box means. The boxes are still an override and an empty one is still the normal, correct state. There is a `Browse` button beside each one, which opens Windows' own picker: the file picker filtered to `valheim_server.exe` for the first, the folder picker for the second. What it finds goes into the box and waits for `Save Config` like anything you typed by hand.
+
+And while there is something in a box, a line underneath says what is actually at that path: a real server install, the game's own launcher rather than the server's, no file there at all, a program copied out of its install with nothing beside it to load, a folder that will not take a write, a folder that is not there yet and will be made on first start, or a path Windows will not take. It never stops you saving. It is there so you find out now instead of at the next start. The section unfolds itself when a box inside it has something unsaved or something to say, because a warning folded away is a warning nobody reads. Fold it back and it stays folded.
+
+**Settings tells you when something is unsaved.** Saving on the Settings hall is manual and stays manual. What was missing was any sign that there was something to save. The glow on the box you were typing in reads as "stored" if you are not looking for it, and you could leave the hall with a form full of edits believing the opposite.
+
+Change anything now and the field keeps a small ember dot beside its label and a rule down its left edge, and both stay there after you click away. A notice appears in the bottom left corner of the hall, diagonally opposite `Save Config`, saying there are unsaved changes and that `Save Config` writes them. The button itself breathes. And the Settings entry on the rail grows a dot, so the state is readable from any other hall.
+
+Nothing stops you leaving. There is no dialog, walking to another hall and back leaves everything exactly as you typed it, and the dot on the rail is there so you know it is waiting. Everything clears the moment a save lands, and the moment the form is filled again from what is saved. If you have asked Windows for less animation, the breathing button is a steady outline instead.
+
+### Players
+
+**Spawning something for a player no longer costs them their achievements.** Valheim stamps anything its own spawn command conjures as summoned through cheating. An item carrying that stamp says so in its tooltip, and while it sits in somebody's inventory their achievement progress is paused. Both of BakaLoader's spawn plugins copied that behaviour, so handing a player a replacement axe quietly cost them their achievements. Nothing BakaLoader spawns is stamped now.
+
+If you want the stamp, it is one setting, `MarkSpawnedAsCheated` under `[Spawning]`, in each plugin's own file in `BepInEx\config`: `com.baka.commander.cfg` for spawns issued through BakaLoader's own window, and `com.baka.spawnhelper.cfg` for the ones the Spawn Helper's console command serves. BakaLoader rewrites `com.baka.commander.cfg` from your server settings every time a server starts, and it now carries that whole section across with every line in it as you wrote it, comments and all, the same way it has always carried your bind address. It used to be deleted before the plugin ever read it, so there was no way to put the mark back on a spawn issued through the app at all.
+
+**A player whose name is not written in English can be kicked again, and the roster spells them properly.** BakaLoader learns every player from the server's console output, and it was reading that output with whatever code page Windows is set to rather than as UTF-8. A player named with two Greek letters arrived as four accented Latin characters, and that is what the roster showed, what the statistics counted and what the kick was sent as, so the kick matched nobody and the player stayed exactly where they were while the window said they had been thrown off.
+
+The output is read as UTF-8 now. Names already stored in `players-cache.json` and in the statistics journal are repaired the first time this version starts, and a player who was seen under both spellings becomes one row again rather than two. A name that was never broken is left alone: an accented French or Norse name is not touched. The repair is made only where it can be proved rather than guessed, and which code page did the damage is your machine's: a Russian or a Japanese Windows broke its names differently, and on a Japanese or Chinese one the page loses a byte on the way in, so those names cannot honestly be put back. They are left exactly as they are rather than turned into somebody else's name, and they come right the moment that player joins again, when BakaLoader has the real name to match the stored row against.
+
+A kick now goes out as the platform id the roster learned from the connection line, written the way the server knows it (Steam_76561198..., or the same shape for a console player), and falls back to the name only when the server says nobody has that id. The toast is what the server said rather than what the button hoped: it names the player who was disconnected, or it tells you nobody of that name is on the server. Banning somebody who is online reads the same answer before it writes "kicked" into the log. The server half is the bundled Commander plugin, which goes to 1.7.0 for this and is replaced at your next server start like [the other bundled plugins](Bundled-plugins).
+
+**Kill all monsters asks first, and tells you what happened.** `Kill all monsters` in the [command palette](Command-palette-and-shortcuts) sent the command the moment you pressed it. That command really does strike every hostile in every zone the server has loaded, for every player online at that moment, which is a great deal more than most people mean when they clear a raid off their own base.
+
+It asks now, and the question says exactly that. You pick one of three: everywhere, everything hostile inside a radius around one player who is online (100 metres by default), or every one of a single creature you name. Players, tamed animals, passive wildlife, dvergr, player summoned allies and training dummies are spared whichever you pick, as they always were, and so is any creature faction a future game update adds that this plugin has not met.
+
+And the message afterwards is what the server actually said rather than what the button hoped. It used to say `KillAll unleashed` the instant the command was carried over RCON, which it said just as cheerfully when the sweep was refused, when it was already running, when it fell over part way, and when you named a creature the game has never heard of. You now get the three counts when it finished, a line saying it is still walking and its result will land in the log when the world was too big to finish inside the answer, and a plain refusal when it was refused. The server's own words go into the log either way.
+
+The three counts are slain, out of reach and spared. **Out of reach** is its own number rather than folded into either of the others, because a creature nobody has loaded cannot be damaged by anybody, and counting it as slain is the lie that hid the bug this command was rewritten for. A large world with two players in one corner of it reports a lot of these, and that is correct.
+
+The sweep is asked about wherever it is started from. `baka_killall` also sits in the list inside `Send console command…`, where a command with no arguments is sent on the click, and that row was one tap and the whole world. It opens the same question now. A line you type into that box yourself is still your own line and goes straight out. `Save world now` reads its reply the same way for the same reason.
+
+Full detail: [Players (Vikings)](Players-(Vikings)).
+
+### The window
+
+**The title bar behaves like a title bar.** Double click it to maximize the window, and double click it again to put it back the size it was. BakaLoader draws its own title bar rather than using the one Windows draws, which is why this never worked; it now counts the two presses itself, using the double click speed and the slack you set in Mouse properties rather than a number picked here.
+
+Drag the title bar of a maximized window and the window comes back down to its old size under your pointer and keeps following it, so you can move it to another screen without going near the small button in the corner first. That was the one that hurt on an ultra wide monitor, where dragging a maximized window did nothing at all.
+
+The maximize button now shows which of the two things it is about to do. It drew the same empty square whether the window was maximized or not, and it now swaps to the overlapping pair while maximized, with `Restore` on the tooltip. Clicking a maximized title bar once still does nothing, and the Command chip and the three window buttons are left alone by all of it, exactly as before.
+
+**The interface always shows the version you installed.** Fixed in 1.1.1, which was never published on its own. The halls you look at are ordinary web files, and the browser built into Windows that draws them keeps a copy of its own on disk. Nothing about those files' addresses changed when you updated, so the window could come up drawing last week's interface out of that copy: a fix you had just installed was simply not there, and the version line in the corner was the only hint anything was off.
+
+Both files now carry the version they shipped with in their address, so every release is something the browser has never fetched before. On top of that, the first time a version you have not run before starts up, BakaLoader throws away what the browser had kept. It does that once per version and then leaves the copy alone, so ordinary launches are as quick as they ever were. Nothing about this is something you do. There is no button, no setting and nothing to clear by hand.
+
+**Show Norse names works properly now.** The switch in Upkeep that turns the Norse names off used to work by rewriting the screen: a list of phrases, run over whatever text happened to be showing. It got most of them, and it got some of them wrong, and it missed a few outright. Every sentence in BakaLoader now simply carries both wordings, and the switch picks one.
+
+Nine places that still said realm or realms with the switch off now say world, which is what the rest of the window has always said: renaming, archiving, deleting and restoring a server, the name box when you found a new one, and the note under the server strip. The tooltip on `Copy join info`, the Log settings button, the search box on the Log hall, the placeholder in the config editor, the command box, the note under the password rule, the tooltip on Event posts, the line that says how many log lines you copied, and the players line on Statistics all kept their Norse wording with the switch off, and all of them read plainly now.
+
+Three places read as nonsense with the switch off and no longer do. The horn of mead tooltip offered to pour the analytics a drink. The note under the switch itself said it keeps Dashboard, Players and Console beside their plain names, which is not what it does. And the layer bar on the Map hall was renamed Backups, after a feature on a different hall entirely. Three placeholders that never followed the switch at all now do: the two search boxes on Mods and Configs, and the find box inside a config file.
+
+**The status bar clock reads in your own time zone.** The clock in the bottom right had the letters JST written into it, which was correct on one machine in the world and wrong everywhere else. It now reads the time the way your own machine writes it, and names your own zone after it.
+
+**English messages everywhere.** Some messages in BakaLoader do not come from BakaLoader. When Windows refuses to open a file, or a download fails, or a settings file will not read, the sentence comes from .NET, and .NET writes it in whatever language Windows is set to. So if your Windows is Japanese, you were already being shown the occasional Japanese sentence in the middle of an English interface, with nothing to say where it had come from. Those sentences are now always English, to match the rest of the window. This changes nothing about how your machine writes numbers, dates, money or the order things sort in: that stays exactly as your Windows has it.
+
+**Clearer refusals.** When something BakaLoader will not do comes back as a message on screen, that message now carries a name of its own alongside the words. Nothing looks different: you read the same sentence you always did. But a sentence is not something a program can look up, and a name is, so this is what lets the same refusal be written in another language later without every one of them having to be rewritten again. The messages you meet most often are the ones done first: creating, renaming, archiving and deleting a server, deleting a world, scanning and updating mods, spawning an item, and rendering the map.
+
+A held start now says the same sentence in the toast that the banner beside it says. The toast used to print whatever the update service had reported, or a single fixed line about the build having changed when it had reported nothing, while the banner worked its wording out from the facts of the hold. The server update bar now uses its own wording for every step it recognises, and falls back to whatever the update itself reported only when something went wrong in a way the bar has no wording for; several sentences that were already written had never actually been shown.
+
+**Two fixes to the pop up messages.** One whose first word was an ordinary word, rather than one of the little rune marks, used to print that word in ember as if it were the mark; the mark is now recognised for what it is, so a message with no mark simply reads as a sentence. And they now escape everything they show. Nothing in BakaLoader ever put anything dangerous through there, but a message assembled from a mod name or a world name went through unchecked, and that is not a thing to leave standing.
+
+**Layout that no translation could have fixed.** The player table on [Statistics](Statistics-(Skald)) gave three of its five columns less room than their own English headers needed at the smallest window BakaLoader opens at, and since an English header is one unbreakable word it simply ran over the column beside it. The five columns are now sized from the longest each header gets in any language BakaLoader can be read in, measured in a browser: at the 480 pixel floor they give 115, 96, 91, 79 and 98 pixels against needs of 84, 96, 91, 77 and 97. If the card is ever narrower than that the table scrolls sideways inside it rather than being crushed again.
+
+The left rail clips a label too long for it rather than painting it over the hall beside it. While measuring that, the ember bar that marks the hall you are on turned out to be sitting two and a half of its three pixels outside the window; it is inside the rail now and visible for the first time. A status pill, a filter pill and a button on the condition bar all size to their own words on one line, whatever those words are: `Update available` needed 101 pixels of the 92 it was budgeted for and `Update BakaLoader` needed 137 of 120, both in English, so these were never going to survive a language that runs a third longer. The title on the condition bar was the last label of its size with no per language rule at all, drawing a twelve character Japanese title at 9 pixels with letter spacing on it, and it follows the same floor every other small label does now. Russian labels on the rail hold at 10 pixels at every window height: they used to drop to 9 on a short window on the assumption the longest would not otherwise fit, and measured in the real rail at the smallest window, the longest of the nine needs 68.5 of its 76 pixels.
+
+**How long the server has been up is written by one piece of code now** instead of four, and the `h` and the `m` in `4h 32m` are sentences a translator can reach. Nothing changes in English: it reads exactly as it did. The Upkeep card's `Messages to players` box reads `Same as the interface` from the first frame, where it used to show the internal name of that line until the words arrived.
+
+### Needs a server restart to take effect
+
+The two plugin side changes in this release, the cheat mark and the kill sweep, arrive with the plugins, and the plugins are written into your server the next time it starts. So:
+
+- **Start the server once after updating.** The rebuilt Commander, Spawn Helper and KillAll plugins go in at that start, like every other bundled plugin. Until then, spawns still carry the cheat mark and `Kill all monsters` still behaves the old way on the server side.
+- **A change to `MarkSpawnedAsCheated` takes effect at the next server start**, not when you save the file. BepInEx parses a plugin's config once, while the plugin is loading, and keeps no watcher on it.
+- **A BepInEx update waits for every server on that install to stop.** They all load the same files, so nothing is written while one of them is up, and the condition bar names the ones it is waiting for.
+
+Everything else in this release is in the app and is live the moment you open it.
+
+### Known limits
+
+- **The packs shipped with this release are machine translated** and have not been read through by a native speaker. Each one says so on its own row in the globe menu. They are usually fine and occasionally strange. Corrections are welcome as issues on GitHub, and the English sentence plus what it should say is enough to find the line.
+- **Anything spawned before this version keeps its cheat mark.** The flag is written into the item and onto the creature rather than into the setting, so turning the setting off cannot reach back and clear what is already out in the world. Replace the item if it matters.
+- **A pack carries only the sentences that existed when it was cut.** Anything added to the interface after that reads in English until a matching pack is published, and the menu and the dot in the corner say how many lines that is.
+- **The title bar behaviours and the two native file pickers were verified in the test suite and in the preview harness, not yet on a live window.** Double click to maximize, double click to restore, dragging a maximized window down under the pointer, and the Browse buttons in Directories are the four to try first on a real window and to report if anything reads wrong.
+- **A BepInEx you installed yourself is brought into BakaLoader's care at the next restart window once you have said yes.** Nothing happens until you answer the question, and the row on the Mods screen says the restart is coming with the switch one press away. If you keep BepInEx yourself, answer no, or turn that switch off before the next scheduled restart. An install another mod manager drives is never taken over either way.
+- **BakaLoader gives up an install rather than fighting over it.** If something other than BakaLoader writes to a BepInEx it put down, BakaLoader stops looking after that install and says so on the row. It does not take it back on its own; a manual write you confirm is what puts it back in its care.
+
+### The language packs on this release
+
+The four packs are published as assets on this release alongside `lang-manifest.json`, which is the list BakaLoader reads. The app fetches them by the addresses in that manifest and never builds one itself.
+
+| Language | Pack file | Size | SHA-256 |
+| --- | --- | --- | --- |
+| Русский (Russian) | `lang-ru-1.2.0.zip` | 113,562 bytes | `2b7d125b9488eabcb76845808a058796f3bce0273685d50803ac26ec8237b418` |
+| 日本語 (Japanese) | `lang-ja-1.2.0.zip` | 509,342 bytes | `015270e0bc7af744c988276b988f317fd9669c5dff666423483bc9c05115a497` |
+| 简体中文 (Simplified Chinese) | `lang-zh-hans-1.2.0.zip` | 682,634 bytes | `2e65ccbe67e85fb630ecbbd937892a44e8a8f778ea39b2d714dfe9cd8f86f94b` |
+| 繁體中文 (Traditional Chinese) | `lang-zh-hant-1.2.0.zip` | 760,255 bytes | `ff3f8f862cf1b02acf8fb47c6b6b86d350285b01732a2ed7c7c2d69b84805659` |
+
+### Unchanged on purpose
+
+The line under the map that says how old the render is still reads `40s ago`, `4 min ago`, `1.5 h ago` and `3 days ago`, exactly as it always has. It is worth saying because it moved house: the wording now comes out of the same place every other sentence does, and there was every chance of it quietly coming out as `4m ago` on the way past.
+
+Nothing you have set changes. English is still English, and a window that has never been near the globe asks the release page for nothing and downloads nothing.
+
 ## 1.1.0
 
 A second mod site you can turn on, a search box on two halls, and text in any alphabet over RCON.

@@ -66,6 +66,22 @@ A start you pressed yourself is never posted to Discord as an unattended hold. T
 
 While that runs, every way of starting the server is refused with one sentence, "An update is running for this install. Wait for it to finish.", including the automatic restarts. The guard cannot help there, because Steam only flags the manifest well into a run.
 
+## What a server update can do to BepInEx
+
+Worth knowing from 1.2.0, because BakaLoader now has something to say about it. Verifying the
+game files through Steam removes BepInEx, and a server update does it in some setups too: the
+loose loader files sit beside `valheim_server.exe`, which is exactly the folder Steam puts back
+the way it thinks it should be. Your mods, mod configs and patchers are not in that folder and
+are left where they are, so what you are left with is a full mods folder and nothing to load it.
+
+Every start prepares the companion plugins just before the launch, and since 1.2.0 BepInEx is
+the first thing in that pass. So if you have answered yes to BakaLoader looking after the
+loader, the start that follows the update puts it back before the server comes up, and you have
+nothing to do. If you have not, nothing is written and the row above the mod table says the
+loader is missing, with a button that puts it in. Either way, if the server does come up with
+no loader under it, the [condition bar](The-condition-bar) says so rather than leaving you to
+work out why every mod stopped. See [BepInEx](BepInEx).
+
 ## Keeping the answer fresh
 
 The install is re-checked whenever the server changes state and whenever you switch to another server, not only at launch. So the `Update available` pill and the palette entry come alive the moment the server stops, rather than sitting there with "Stop the server to update" until you restart the app.

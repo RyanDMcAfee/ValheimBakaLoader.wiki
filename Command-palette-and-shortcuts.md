@@ -16,7 +16,15 @@ Type to filter. `↑` and `↓` move between what is left. `Enter` runs the high
 
 **Save world now** asks the server to write the world immediately.
 
-**Kill all monsters** clears hostiles. Players, tamed animals and training dummies are spared.
+**Kill all monsters** opens a question before it does anything, because the plain sweep really does strike every hostile in every zone the server has loaded, for every player who is online at that moment. One host clearing a raid off their own base emptied four other bases with it. Players, tamed animals, dvergr and training dummies are always spared, whichever scope you pick.
+
+The question offers three:
+
+* **Everywhere.** Every hostile the server is holding in memory, wherever it stands. This is the old one tap behaviour.
+* **Around one player.** Pick somebody who is online and a radius in metres, 100 by default. Only what is standing inside that circle is touched, so nobody else's base is. The list only holds players who are online, because there is nothing to measure a radius from otherwise; with nobody online the choice is greyed, says so, and the question stands on Everywhere rather than on a scope it cannot serve.
+* **One kind of creature.** Type the creature's name the way the game spells it, `Eikthyr` or `Greydwarf`. A creature name is one word, and the dialog says so rather than sending a line the server would refuse.
+
+Whatever you pick, the toast afterwards is what the server actually said and not what the button hoped: the three counts when the sweep finished, a line saying the sweep is still walking and its result will land in the log when it is too big to finish inside the answer, the counts it did reach when it threw part way through, and a refusal when it was refused. Every reply also goes into the [log](Log-(Saga)) in the server's own words.
 
 **Broadcast message…** opens a box and shows what you type to everyone in game.
 
@@ -24,11 +32,11 @@ Type to filter. `↑` and `↓` move between what is left. `Enter` runs the high
 
 **Send console command…** opens the console dialog. See below.
 
-**Kick player…** picks a player and disconnects them.
+**Kick player…** takes you to the [Players](Players-(Vikings)) screen and says to right click the one you want. The kick itself lives on the row menu, because it is the row that knows the id the server matches on.
 
 **Update server** runs the Valheim server update. See [Server updates and the launch guard](Server-updates-and-the-launch-guard).
 
-**Update all mods** updates every mod with a newer version on Thunderstore.
+**Update all mods** updates every mod with a newer version on Thunderstore. BepInEx is not one of them: it is never listed in the mod table and this never moves it. Its own row above that table has the button for that, and [BepInEx](BepInEx) says what else moves it.
 
 **Copy join address** puts the address on the clipboard.
 
@@ -72,7 +80,7 @@ Start, Stop and Restart follow whether the server can currently be started or st
 
 `playerlist` lists online players and their positions.
 
-`baka_killall` kills hostile mobs only, sparing players, pets and allies.
+`baka_killall` kills hostile mobs only, sparing players, pets and allies. Clicking that row does not send it: it opens the same question the palette's **Kill all monsters** opens, with the same three scopes and the same reading of what the server answers. There is one way to start a sweep and it asks first. Typing a line into the box yourself is still your own line, so `baka_killall near <player> <radius>` and `baka_killall <PrefabName>` typed there go straight out.
 
 `broadcast center <message>` shows a banner to everyone online.
 
@@ -88,7 +96,7 @@ Start, Stop and Restart follow whether the server can currently be started or st
 
 `sleep` skips to morning.
 
-Clicking a command with no arguments, like `save` or `playerlist`, sends it straight away. Clicking one that takes arguments puts it in the box for you to finish.
+Clicking a command with no arguments, like `save` or `playerlist`, sends it straight away. Clicking one that takes arguments puts it in the box for you to finish. `baka_killall` is the one exception: it opens the question above instead of sending, because one tap on a row in a list is not enough in front of a sweep that size.
 
 Anything the plugin does not recognise is passed to the game's own console, so the rest of Valheim's commands work too.
 

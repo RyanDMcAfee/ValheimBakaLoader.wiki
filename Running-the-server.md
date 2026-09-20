@@ -19,6 +19,8 @@ One environment variable is set, `SteamAppId=892970`, which is the Steam app id 
 
 Two launch flags are stripped out of Additional Launch Args if you type them, and it is worth knowing why. `-demomode` turns off all world saving, so every minute played would be thrown away when the server stops. `-joinserverwithcharacter` makes the game try to join a server instead of hosting one, which a dedicated server cannot do. `-logFile` is also refused, because it would take away the output stream BakaLoader reads to know what the server is doing.
 
+Just before the launch, while the folder is still free, BakaLoader writes its own companion plugins beside the server. Since 1.2.0 BepInEx is the first thing in that pass, because everything else in it loads under the loader: a server about to start with no BepInEx gets one put in first, but only once you have said yes to BakaLoader looking after it, and never over a loader somebody else put there. A start is not where that decision is made. See [BepInEx](BepInEx) and [The bundled plugins](Bundled-plugins).
+
 That whole line is built when the session starts, and the running server keeps what it was launched with. Saving a setting while the server is running writes the file and leaves the live server alone. Everything on the Settings screen takes effect at the next restart instead, and since 1.0.8 any restart will do, because the relaunch reads the profile again on its way back up. See [Settings](Settings-(World)).
 
 ## Starting is refused while an update runs
@@ -59,6 +61,8 @@ There is no timeout after that request on this path. The process exits when it h
 
 `Restart` stops the server and starts it again when it has fully exited. The launch guard runs again on the way back up, so a build that changed while it was down is still caught. See [Server updates and the launch guard](Server-updates-and-the-launch-guard).
 
+The gap while the process is down is the restart window, and it is where the work that cannot be done under a running server happens, in this order: BepInEx, then pending mod updates, then the settings are read again and the server is launched. The BepInEx step is new in 1.2.0 and it runs on every restart that has a window, this button included, once you have said yes to BakaLoader looking after the loader; the mod step only runs when this restart was raised because mod updates were pending. The loader goes first because everything in the mods folder loads under it. Neither step can hold the restart up: if one of them throws, the server still comes back and the [condition bar](The-condition-bar) says what did not land. See [BepInEx](BepInEx) and [Automatic restarts](Automatic-restarts).
+
 In the moment before the relaunch, the profile is read again. A setting saved while the server was running is in force when it comes back, and that holds for the automatic restarts as well as this button. If the saved settings cannot be read at all, the relaunch keeps the ones the server is already running and writes a line to the log rather than refusing to restart. While what is saved differs from what the live server started with, the [condition bar](The-condition-bar) carries a `Restart pending` row whose own `Restart` button runs this same countdown.
 
 Every restart also checks whether a newer BakaLoader is waiting, and stages it when `Auto-update BakaLoader` is on. If one is staged, the restart is abandoned and every BakaLoader window closes, so the file swap starts from a stopped app and the new version comes up and starts the server itself.
@@ -82,6 +86,8 @@ Server restart cancelled.
 ```
 
 If an automatic mod update is riding along, each message gains " (2 mod updates pending)".
+
+Those are quoted in English because that is what everyone has by default. From 1.2.0 the words your players read are written in whatever `Messages to players` in the Upkeep card is set to, which follows your interface language unless you pick another one for them, and the same setting covers the Discord posts. The countdown chip on BakaLoader's own window is not part of it: that one is yours and follows the interface, so a restart counting down says the same thing twice at once, once in your players' language in the chat and once in yours on your window. Your players install nothing for this, because Valheim draws the chat itself. See [Languages](Languages).
 
 Pressing Restart again during a countdown skips to the end: it sends "Server restarting NOW!" and restarts. Cancelling sends the cancelled message instead.
 
@@ -121,7 +127,7 @@ does. What each one waits for, and what happens when the guard holds one, is on
 
 ## Two things this depends on
 
-The server's own console output, which is where the roster, the save timings and the version banner all come from. The lines it looks for are listed on [Log (Saga)](Log-(Saga)).
+The server's own console output, which is where the roster, the save timings and the version banner all come from. The lines it looks for are listed on [Log (Saga)](Log-(Saga)). Since 1.2.0 that stream is read as UTF-8, which is what the server actually writes, rather than with whatever code page Windows is set to. That is what makes a player named in Greek, Cyrillic, Japanese or Chinese reach the roster spelled properly instead of as accented Latin. A kick for that player also goes out as the platform id the roster learned from the connection line, written the way the server knows it, and falls back to the name only when the server says nobody has that id, so it no longer depends on the spelling matching at all. See [Players (Vikings)](Players-(Vikings)).
 
 RCON, which is how every command reaches a running server. How that works, and the plugin that answers it, are on [The bundled plugins](Bundled-plugins).
 

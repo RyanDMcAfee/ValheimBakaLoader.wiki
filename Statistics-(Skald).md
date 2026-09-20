@@ -20,6 +20,8 @@ How long the server has been up, how many times it has started, who plays the mo
 
 The player table lists everyone with their playtime, sessions, deaths and when they were last seen. The Playtime and Deaths columns on the [Players](Players-(Vikings)) screen come from here.
 
+Its five columns are sized from the longest each header gets in any language BakaLoader can be read in, measured rather than guessed. Three of them used to be narrower than their own English at the smallest window BakaLoader opens at: Playtime had 56 pixels for a word needing 66, Sessions had 36 for 66, Deaths had 36 for 52, and an English header is one unbreakable word, so it ran over the column beside it. If the card is ever narrower than the table needs, the table scrolls sideways inside it rather than crushing the headers again.
+
 **Recent events** is a feed of joins, leaves, deaths, starts, stops and crashes.
 
 **Mod history** is a feed of every mod update and install BakaLoader made, with the versions.
@@ -36,11 +38,15 @@ The same screen on a real server that has only ever been started and stopped:
 
 Each of these is one line in a journal file, stamped with the time and the server profile it belongs to:
 
-a server start, a stop, a crash, a player joining, a player leaving, a death, a failed world save, an automatic start that was held back, a pre-update world snapshot, a mod update and a mod install.
+a server start, a stop, a crash, a player joining, a player leaving, a death, a failed world save, an automatic start that was held back, a pre-update world snapshot, a mod update, a mod install, and a language pack that was downloaded.
 
 A player entry also carries their key, their name and their character name. A mod entry carries the mod and the versions it went from and to.
 
-Everything on the screen is worked out from that list.
+Names in the journal are repaired on the way in. Until 1.2.0 BakaLoader read the server's console output with whatever code page Windows was set to rather than as UTF-8, so a name written in Greek, Cyrillic or Japanese went into the journal broken. This screen groups a player's events by their platform id and falls back to matching on the character name for an event that carries no id, which a broken name quietly fails, so one player's deaths could sit apart from their visits. Every read of the journal now puts those names back where it can be proved rather than guessed. See [Players](Players-(Vikings)).
+
+BepInEx is written into the journal the same way a mod is. A pack BakaLoader puts in counts as an install and a pack it moves to a newer version counts as an update, under the package name `denikson-BepInExPack_Valheim`, so both show in the Mod history tile and in the Mod history feed. A write that was refused and one that found the pack already in place are not recorded, because neither moved a version. See [BepInEx](BepInEx).
+
+Four of those are written down and never shown here: a failed world save, a start that was held back, a pre-update world snapshot and a language pack download. They are in the journal because it is the record of what happened on this machine, and the place you meet them at the time is the [condition bar](The-condition-bar) or the [Log](Log-(Saga)). Everything else on the list is drawn somewhere on this screen.
 
 ## Where it is kept
 

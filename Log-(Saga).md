@@ -56,11 +56,15 @@ By default, `%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader\logs\`.
 
 Both are kept for 30 days. The server logs are pruned by name and date every time a new session opens a log, because each session's own logger can only see its own file.
 
+BepInEx keeps a log of its own and it is not one of these. Its preloader rewrites `BepInEx\LogOutput.log` beside the server at every launch, and that file is how BakaLoader tells whether the loader actually ran: one whose last write is older than the process that should have written it means it never did, and the condition bar says so. It is not shown on this screen and BakaLoader does not prune it. See [BepInEx](BepInEx).
+
 ## What gets filtered out
 
 The server's raw output is noisy. Three kinds of line are dropped before you see them: Unity source location spam that starts with `(Filename:`, lines beginning `Console: `, and blank lines. The game's own date prefix is stripped too, since BakaLoader stamps its own time on every line.
 
 Each line is tagged by severity, and BakaLoader's own lines are prefixed with `[BakaLoader]` or the subsystem that wrote them, like `[Thunderstore]` or `[Herald]`.
+
+The output is read as UTF-8. Until 1.2.0 BakaLoader never said how to read it, and a redirected stream with nothing said about it is decoded with whatever code page the machine is set to, so a line carrying a name written in Greek, Cyrillic or Japanese arrived as one accented Latin character per byte, here and everywhere this stream feeds. Names in any alphabet now read on this screen the way they were written. See [Players](Players-(Vikings)).
 
 ## When there is nothing yet
 

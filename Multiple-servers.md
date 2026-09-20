@@ -44,6 +44,8 @@ So two servers with separate installs share the game and share nothing that matt
 
 One honest exception, worth knowing before you remove anything. Because `patchers` is a junction and not a copy, there is only one of it behind all of your separate installs. A patcher mod sitting in there is there for every server, and removing a patcher mod on one server removes it for all of them. Plugins, configs and cache are real per server copies and behave the way you would expect. See [Patcher mods](Mods#patcher-mods).
 
+BepInEx itself is the same shape of thing, and 1.2.0 is where BakaLoader started saying so. `core` is a junction and the loose loader files beside the exe are hard links, so there is one BepInEx behind every server on an install, not one each. That is why the row above the mod table reads the same on all of them, why the answer you give about looking after the loader covers all of them, and why a write to BepInEx is refused while any of them is up, including a server BakaLoader did not start. The unattended path does not force it either: it waits, and the [condition bar](The-condition-bar) names the servers it is waiting for. A profile on another drive holds real copies of the loose loader files rather than hard links, so after every write that finished those copies are refreshed from the base and a profile never runs a new core under an old `winhttp.dll`. A profile with its own real `BepInEx\core` rather than a link to the base's is left entirely alone. See [BepInEx](BepInEx).
+
 With separate install off, the profile points straight at a shared install. That does mean shared mods and shared configs, and the collision check will tell you so.
 
 ## Ports
@@ -150,7 +152,9 @@ Update a mod on one and the other keeps the version it had.
 
 **How many can one machine run?** Valheim's dedicated server is light on CPU and heavy on RAM. A fresh world is around 2 GB. An old, heavily built world with ten players can be 10 to 12 GB. Count in RAM, not cores.
 
-**Do they share mods?** Only if you turn off Separate install. With it on, each has its own plugins and configs. Patcher mods are the exception, because `BepInEx\patchers` is shared by junction.
+**Do they share mods?** Only if you turn off Separate install. With it on, each has its own plugins and configs. Patcher mods are the exception, because `BepInEx\patchers` is shared by junction, and so is BepInEx itself, because `BepInEx\core` is shared the same way.
+
+**Can I keep one server on an older BepInEx?** Not on a shared install, and not on an isolated one either, because an isolated profile still shares `core` with the base. Two BepInEx versions on one machine means two separate installs of the game server. See [BepInEx](BepInEx).
 
 **Can I move a world between profiles?** Copy the world files into the target profile's `worlds_local` with the server stopped, or use `Bring back` on a world no profile owns. See [Worlds, backups and restore](Worlds-backups-and-restore).
 

@@ -14,13 +14,27 @@ Each screen has a plain name with its Norse name as a caption. A `Show Norse nam
 |---|---|
 | [Dashboard](Dashboard-(Hearth)) (Hearth) | Server status, who is online, next save, network addresses, CPU and RAM, a tail of the log, and the app's own settings. |
 | [Players](Players-(Vikings)) (Vikings) | A sortable roster with platform, session time, playtime, last seen, deaths and position. Right click for promote, allow, kick, ban, heal, teleport or spawn items. |
-| [Mods](Mods) | Scans your BepInEx folder against Thunderstore, and against [Hexium](Hexium) when you turn that on. Update one, update all, search the table, or paste a mod link to install. |
+| [Mods](Mods) | Scans your BepInEx folder against Thunderstore, and against [Hexium](Hexium) when you turn that on. Update one, update all, search the table, or paste a mod link to install. A row above the table installs [BepInEx](BepInEx) itself, and keeps it current once you have said it should. |
 | [Configs](Configs-(Runes)) (Runes) | Edit your mods' config files in the app. The list has a search box and the open file has a find bar. |
 | [Settings](Settings-(World)) (World) | Name, password, port, world and seed, crossplay, backups, world modifiers, restart rules, RCON and folders. |
 | [Map](Map-(Atlas)) (Atlas) | Your world drawn from its seed with no map mods, fog of war from cartography tables, portals and builds as layers, and a weather forecast. |
 | [Log](Log-(Saga)) (Saga) | The live server log with levels, search, pause on scroll, and a console line. |
 | [Discord](Discord-(Herald)) (Herald) | One status post in a Discord channel that edits itself as the server changes. |
 | [Statistics](Statistics-(Skald)) (Skald) | Uptime, sessions, deaths and mod history, counted on your machine only. |
+
+## New in 1.2.0
+
+**BakaLoader can show itself in a language other than English.** A globe in the title bar lists every language it knows about, each written in its own name. Pick one and the window is in that language without reloading anything. English is built into the app; the four packs published with 1.2.0, Russian, Japanese, Simplified Chinese and Traditional Chinese, are downloaded once from the release they belong to, checked against the byte count and the checksum published with them, and kept beside your settings. Your players are a separate choice: **Messages to players** in Upkeep decides what language the in game restart countdown and the Discord posts are written in. See [Languages](Languages).
+
+**BepInEx can be looked after for you, once you say so.** A row above the mod table says whether the loader is installed, which version you have and whether BakaLoader is keeping it current. Nothing is written to your loader and nothing is downloaded for it until you have answered the question BakaLoader asks about it with a yes: it comes up as a dialog on your first Start press and stands as a row on the Dashboard until it is answered, and closing it is not an answer. After a yes it puts BepInEx in when it is missing, moves it to a newer pack inside any restart window, and fetches it first when you paste a mod link with no loader installed. A BepInEx you already have is brought into its care the same way, with a copy of everything replaced kept beside the install, while one another mod manager drives is left alone either way. One BepInEx is shared by every server on an install, so the row is the same on all of them and a write waits until they are all stopped. See [BepInEx](BepInEx).
+
+**Worlds you can name and copy.** The **World** box on [Settings](Settings-(World)) ends with `New world…`, so a world no longer has to be founded in the Forge to be named. Beside it, and on every world's row in the Barrow, there is a `COPY AS` chip that duplicates a world under a name of your own, seed and all, with the name inside the world's own header rewritten so the copy is a world in its own right.
+
+**Settings says when something is unsaved**, with a mark on the field you changed, a notice in the corner and a dot on the rail, and the two **Directories** boxes now say which folder each one is really using and what is at a path you type.
+
+**Spawning something for a player no longer costs them their achievements**, and `Kill all monsters` asks first, with a choice of everywhere, a radius around one player, or one named creature, and tells you what the server actually did. **A player whose name is not written in English is spelled properly in the roster and can be kicked again**: the server's console output is read as UTF-8 now, names already stored broken are repaired on the way in where the repair can be proved, and a kick goes out as the platform id rather than as the name. See [Players (Vikings)](Players-(Vikings)).
+
+**The title bar behaves like a title bar**: double click to maximize and again to restore, drag a maximized window and it comes down under your pointer. 1.1.1 and 1.1.2 were never published on their own and are folded into this release. See [Release notes](Release-notes).
 
 ## New in 1.1.0
 
@@ -74,6 +88,8 @@ Live player positions in the roster, the Ashlands drawn with the game's real ter
 
 **[Custom domain](Custom-domain)** covers giving the server a name instead of an IP.
 
+**[Languages](Languages)** covers the globe, how packs are downloaded and checked, what a half finished pack does, and the separate choice of what language your players are written to in.
+
 **[The condition bar](The-condition-bar)** explains every notice that can stand above the page.
 
 **[Command palette and shortcuts](Command-palette-and-shortcuts)** is `Ctrl+K` and everything it reaches.
@@ -85,6 +101,8 @@ Live player positions in the roster, the Ashlands drawn with the game's real ter
 [Settings reference](Settings-reference) has every field, its key in `userprefs.json`, and when it takes effect.
 
 [How mods are matched and updated](Mods-matching-and-updates) has the folder naming rules and what an update actually replaces.
+
+[BepInEx](BepInEx) is the loader every mod runs under: the row above the mod table, the question BakaLoader asks before it writes anything, the Upkeep switch that keeps it current, what happens to an install that is already there, what is shared between servers on one install, and what to check when a server comes up with no mods loaded.
 
 [Hexium](Hexium) is the second mod site: what the switch turns on, what BakaLoader will never do with it on its own, and what a mod installed from there means for your updates.
 

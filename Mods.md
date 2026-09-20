@@ -10,13 +10,37 @@ Nothing here loads while the server is running. BepInEx reads the plugins folder
 
 `Add from Thunderstore` opens a box for a link. See [Installing from a link](#installing-from-a-link).
 
-`Scan Thunderstore` reads the plugins folder and checks every mod against the community index. The subtitle under the title shows the count and the time of the last scan, like `63 loaded · Thunderstore index · last scan 21:38`.
+`Scan Thunderstore` reads the plugins folder and checks every mod against the community index.
 
 `Update all (2)` updates every mod with a newer version. The number in the button is how many.
 
+With `Also check Hexium` on, both buttons say what they actually do instead: `Scan mod sites` and `Add from link`, because with that switch on they reach both sites and not only Thunderstore. With it off they read as above, and the second site's name appears nowhere on this screen.
+
+## The line under the heading
+
+The line under the title says how many mods are loaded and when the version list was last read:
+
+> `63 loaded · Thunderstore index checked 21:38`
+
+With the second site on it names both: `63 loaded · Thunderstore and Hexium checked 21:38`. Before anything has been read it says `63 loaded · Thunderstore index not read yet`, or, with no scan at all yet, `Thunderstore index · not yet scanned`.
+
+**The time is when the list was actually read, not when you pressed the button.** Those used to be the same thing and from 1.1.2 they are not, because a press inside the cooldown below reuses the list the previous press just fetched. Showing the press time would be the same lie that made the 1.1.2 bug so hard to see.
+
+Hover the line and it says which of Thunderstore's two addresses answered: `via listing index` for the fresh one, `via full listing` for the fallback. See [Where the version list comes from](#where-the-version-list-comes-from).
+
+## The BepInEx row
+
+Above the table there is a row for BepInEx itself, the loader every mod on this screen runs under. It says whether it is installed, which version you have, and whether BakaLoader is keeping it current. New in 1.2.0.
+
+It is the same row on every server, because it is the same BepInEx: servers set up from one install share one copy of it through links on disk. With it missing, the empty state below stops saying you have no mods and says you have no mod loader yet, which is the thing actually standing between you and a mod.
+
+Nothing on that row writes to your loader on its own until you have answered one question with a yes. BakaLoader puts the question the first time you press Start, and it also stands on the condition bar on the Dashboard until it is answered, so a host who never presses Start still meets it. Escape is not an answer to it. Until you have answered, the switch in Upkeep reads off and an install BakaLoader put in reads `Yours to update` rather than `Looked after`.
+
+The whole of it, including the Upkeep switch that governs it and what to do when the condition bar says BepInEx did not load, is on [BepInEx](BepInEx).
+
 ## Searching the table
 
-New in 1.1.0, there is a box in the page header, straight after the `63 loaded · Thunderstore index · last scan 21:38` line. It narrows the rows on screen.
+New in 1.1.0, there is a box in the page header, straight after the `63 loaded · Thunderstore index checked 21:38` line. It narrows the rows on screen.
 
 ![Searching the mod table](images/mods-search.png)
 
@@ -36,7 +60,7 @@ with a `Clear the search` button under it. The old "No mods installed" state is 
 
 ### What the search does not reach
 
-The filter is applied in exactly one place, the drawing of the table body. Everything else reads the whole list: the `63 loaded` count in the header, the number in `Update all`, the mods badge in the sidebar, the waiting updates pill, the [condition bar](The-condition-bar) row, and every unattended path.
+The filter is applied in exactly one place, the drawing of the table body. Everything else reads the whole list: the `63 loaded` count in the header, the number in `Update all`, the mods badge in the sidebar, the waiting updates pill, the [condition bar](The-condition-bar) row, and every unattended path. The BepInEx row is outside the table altogether, so it is never hidden by a search.
 
 `Update all` is the one place a search could mislead you, so the app says so out loud. `Update all (2)` still updates every mod with an update, not only the rows you can see, and while a search is on the button carries a hover line saying exactly that: "updates every mod with an update, not only the ones shown". To update one mod and no others, use its row menu.
 
@@ -52,17 +76,29 @@ Five columns. The first four sort by clicking the header.
 
 **Latest** is the newest version on Thunderstore, or `-` if the mod could not be matched to a package. From 1.1.0 it can also carry a small mark, which is the second mod site saying it holds something else. See [Mods from the second site](#mods-from-the-second-site).
 
-**Status** is `Update` in amber when a newer version exists, `Current` in green, or, new in 1.1.0, `held` in amber on a copy installed from the second mod site that something has since moved past. While an update is running this cell shows that mod's own progress instead: `Queued`, then `Updating`, then a green `✓ 1.9.5 → 1.9.7` when it lands or `Failed:` with the reason. The fresh scan that follows the run puts the plain pill back.
+**Status** is `Update` in amber when a newer version exists, `Current` in green, `held` in amber on a copy installed from the second mod site that something has since moved past (new in 1.1.0), or `not listed` when a version list did come back and this package was not in it (new in 1.1.2). While an update is running this cell shows that mod's own progress instead: `Queued`, then `Updating`, then a green `✓ 1.9.5 → 1.9.7` when it lands or `Failed:` with the reason. The fresh scan that follows the run puts the plain pill back.
+
+`not listed` is its own answer on purpose. A row whose newest version nobody knows is not up to date and must not claim to be, so it reads `not listed` rather than `Current`, hovering the Latest column says `not listed on Thunderstore right now`, and no update is offered. Nothing is removed and nothing is rolled back; the next scan that finds the package clears the note. A list that never came back at all, or one that has been sitting unread long enough to be out of date, is a different thing, and the row says nothing rather than something wrong.
 
 **Possibly outdated** reads `Yes` when this mod's newest Thunderstore version came out before Valheim was last updated, and is blank the rest of the time. It is a hint, not proof, and [Possibly outdated](#possibly-outdated) below explains exactly what it means and does not mean. The column folds away when the window is narrower than 1100 pixels, since it is the least important one.
 
-Right click a row for the row menu. Three entries are always in it: `Update mod`, `Open Thunderstore page` and `Remove mod…`. With the second mod site turned on, a row can carry up to three more. See [Mods from the second site](#mods-from-the-second-site).
+Right click a row for the row menu. Four entries are always in it: `Update mod`, `Check this mod now`, `Open Thunderstore page` and `Remove mod…`. With the second mod site turned on, a row can carry up to three more. See [Mods from the second site](#mods-from-the-second-site).
 
 ![The mod row menu](images/mod-menu.png)
 
 `Update mod` is new in 1.0.3. It updates just that one mod, the same way `Update all` does, with the one row moving through `Queued`, `Updating` and then done or failed in place. It is greyed with "This mod is already up to date." when the row has nothing newer to fetch, so it only offers the action when there is one to take. It is greyed on a mod installed from the second site as well, with "This copy came from Hexium, so Thunderstore updates are not applied to it."
 
 ![The row menu on a mod that is already current](images/mod-menu-current.png)
+
+`Check this mod now` is new in 1.1.2. It asks Thunderstore about that one package directly, at the package's own address, which is the same answer the package page shows rather than anything out of a list. It updates that one row and downloads nothing. What it says back is one of:
+
+- `1.9.7 is the newest on Thunderstore`
+- `you have the newest`
+- `Warfare is not listed on Thunderstore right now`
+- `Thunderstore has 1.9.7 · this copy came from Hexium, so BakaLoader leaves it where it is`
+- `Thunderstore did not answer. Try again in a little while.`
+
+One question per click, and the same mod cannot be asked about twice inside ten seconds: press it again inside that and it says `that one was just checked; give it a moment`. The entry is greyed on a plugin that ships inside BakaLoader and on a folder whose name is not a Thunderstore package, both with the reason in the tooltip.
 
 `Open Thunderstore page` is new in 1.0.1. It opens that mod's own page in your browser. The scan is what pairs a plugin folder with a page, so a hand dropped plugin or one that is not on Thunderstore has none, and the entry is greyed with the hint "Not on Thunderstore" rather than opening nothing.
 
@@ -83,6 +119,8 @@ A mod that is only a patcher gets its own row, with a small `patcher` tag after 
 Installed and Latest still fill in for a patcher row when the folder name matches a Thunderstore package, so you can see when a newer version exists. What the row menu does not offer is the update itself. `Update mod` is always greyed on a patcher-only row, with the tip "Patcher mods are not updated here.", because the update path replaces a folder in `plugins` and a patcher-only mod has nothing there. `Open Thunderstore page` and `Remove mod…` both work exactly as they do on any other row. The `Possibly outdated` column stays blank on these rows for the same reason.
 
 Two folders in `patchers` are never listed and cannot be removed here: `denikson-BepInExPack_Valheim`, which is BepInEx itself, and `ValheimModding-HookGenPatcher`, which regenerates the MMHOOK assemblies at every launch. Removing either would break the framework, and it would break it for every server at once, because `patchers` is shared between your servers. See [Multiple servers](Multiple-servers).
+
+New in 1.2.0, `denikson-BepInExPack_Valheim` is left out of the table in `plugins` as well. A BepInEx pack unpacked there is the loader in the wrong place and loads nothing, so the BepInEx row above the table names that folder and offers to remove it, rather than the table carrying a mod row that would offer to update a folder nothing reads. See [BepInEx](BepInEx).
 
 ## Possibly outdated
 
@@ -108,9 +146,33 @@ A mod BakaLoader installed from Hexium carries a small `Hexium` chip after the a
 
 The chip is on the row because that row sits out everything automatic. A copy installed from Hexium is not in `Update all`, not in the waiting updates count, and not touched by the scheduled restart or the empty server restart. Nothing replaces it on its own. Going back to the Thunderstore build is offered from the row menu as its own deliberate action, and it asks first.
 
+## Where the version list comes from
+
+New in 1.1.2, and it is here because of a real report: a host watched XPortalNetworks put out three releases in one afternoon, the mod's own page showed each one within minutes, and BakaLoader went on reporting the older version for hours. `Scan Thunderstore` changed nothing, and deleting the mod and adding it again from the same link installed the old version right back.
+
+Two things were behind it and they stacked. Thunderstore's full package listing, the one BakaLoader read, is not the live site: it is a snapshot the site rebuilds on a timer and then serves from a cache, so it can sit hours behind what a package page shows. On top of that BakaLoader held its own copy of that snapshot for fifteen minutes, and a press of `Scan` inside those fifteen minutes read the copy rather than asking again. So you could press Scan, watch it finish, and be no closer to the truth.
+
+**BakaLoader reads Thunderstore's listing index now.** That address hands back a short list of files, each one named after a hash of what is inside it, so a file that changed is a different name and a stale one is not something the site can serve. It is rebuilt far more often than the full listing and catches up with the package pages in minutes rather than hours. The old full listing is still there as the fallback for when the new path or any of its pieces does not answer, and the line under the heading says which one answered when you hover it.
+
+Only Thunderstore's own domain is ever contacted. Every address in that list is checked before anything is fetched from it, and anything that comes back from anywhere else is dropped unread.
+
+**`Scan` really scans.** The button asks the site again rather than reading whatever BakaLoader was holding. With `Also check Hexium` on, that site is asked again as well; with it off nothing is sent there, the same as before.
+
+Pressing it twice in a row is still one trip out to each site. A second press inside a minute reuses what the first one just read, because there is nothing newer to find in the time it takes to click twice. Ordinary background checks read a held list for fifteen minutes; the button is what walks past that window.
+
+**Adding from a link asks Thunderstore too.** A link with no version on it asks the package's own address for the newest build before it falls back to any list. That is the part that made the original report so confusing: removing a mod and adding it again looked like the most thorough thing you could do, and it quietly put the old version back. A link that names a version is fetched exactly as named, with no lookup at all, which is why pasting a versioned link worked all along and still does.
+
 ## Before the first scan
 
-The table shows "Mods have not been scanned", with the reason "A scan reads this server's BepInEx folder and checks Thunderstore for newer versions" and a `Scan Thunderstore` button. Scanning shows "Scanning Thunderstore". A scan that finds nothing shows "No mods installed" with "Nothing was found in this server's BepInEx plugins folder. Check the server path in Settings, or add a mod from Thunderstore."
+The table shows "Mods have not been scanned", with the reason "A scan reads this server's BepInEx folder and checks Thunderstore for newer versions." and a `Scan Thunderstore` button. Scanning shows "Scanning Thunderstore". A scan that finds nothing shows "No mods installed" with "Nothing was found in this server's BepInEx plugins folder. Check the server path in Settings, or add a mod from Thunderstore."
+
+With no BepInEx installed, none of those is the true answer, so from 1.2.0 the screen says the true one instead:
+
+> **No mod loader yet**
+>
+> BepInEx is not installed on this server, so nothing here would load. Put it in first, then add mods.
+
+with an `Install BepInEx` button under it. See [BepInEx](BepInEx).
 
 ![The Mods screen with nothing installed](images/empty-mods.png)
 
@@ -155,6 +217,8 @@ A link without a version installs the latest. A link with one installs exactly t
 New in 1.1.0, with `Also check Hexium` turned on, a `hexium.gg` mod page address works in this same box, and the dialog body says so. It never installs straight from the paste. BakaLoader looks the package up, shows you what the download would be, and asks. With the switch off the paste is turned down, and the toast tells you where the switch is. See [Hexium](Hexium).
 
 Bad links get a specific message rather than a generic failure. "Paste a Thunderstore link first." for an empty box, "That doesn't look like a link (missing https:// or ror2mm://).", "Not a thunderstore.io link.", "Download links need owner, mod name, and version, for example /package/download/denikson/BepInExPack_Valheim/5.4.2333/." and a few more in the same shape.
+
+New in 1.2.0, a paste with no BepInEx installed is no longer simply refused. Once you have answered yes to BakaLoader looking after BepInEx, it fetches the loader first, shows you how far along it is, and then carries on and installs the mod you pasted, so you do not paste the link a second time. Before you have answered, and after a no, it asks first, in a dialog that shows the address it would fetch from so you can change it, and only then continues. Paste the loader's own Thunderstore link while BepInEx is yours to keep and it is installed as the loader rather than added as a mod, and the toast says so; paste it while BakaLoader is looking after BepInEx and nothing is fetched, because there is nothing there for you to put in by hand, and a notice says where the switch is instead. See [BepInEx](BepInEx).
 
 **Dependencies are not installed for you.** If a mod needs another mod, paste that one's link too. There is no dependency resolver.
 
@@ -206,6 +270,8 @@ That path is the safe one by construction. The mod files are replaced after the 
 
 A mod installed from the second site is never in that path. It is not counted as having an update at all, so the scheduled restart and the empty server restart both walk straight past it. See [Mods from the second site](#mods-from-the-second-site).
 
+The loader is not part of this switch. New in 1.2.0, the step that moves BepInEx runs inside every restart that has a window, scheduled, manual, empty server or crash recovery, whether or not this switch is on and whether or not any mod update is waiting. What decides it is your answer to the BepInEx question, and nothing is written there while another server on the same install is up. See [BepInEx](BepInEx).
+
 ## A worked example
 
 Someone links you a mod on Discord: `https://thunderstore.io/c/valheim/p/Azumatt/AzuExtendedPlayerInventory/`.
@@ -230,11 +296,17 @@ Start the server. Open [Configs](Configs-(Runes)) and the mod's `.cfg` file is n
 
 **Why does a mod show `-` in the Latest column?** The scanner could not match it to a Thunderstore package. Usually a renamed folder, sometimes a mod that is not on Thunderstore at all. See [How mods are matched and updated](Mods-matching-and-updates).
 
+**A mod just released and BakaLoader will not admit it.** Right click it and pick `Check this mod now`, which asks the package's own address rather than any list. If that still says you have the newest, the release really has not landed on Thunderstore's side yet. The wider fix for this is in [Where the version list comes from](#where-the-version-list-comes-from), and the old workaround, pasting the versioned link from the mod's Versions tab, still works and is still the fastest way to force one exact build.
+
+**A row says `not listed` and I know the mod exists.** Thunderstore's version list came back without that package in it. Nothing was removed and nothing was rolled back. Press `Check this mod now` to ask about it directly, and the next scan that finds it clears the note.
+
 **Will it update the mods my players run?** No. This is the server's plugins folder only. Your players update their own game.
 
 **Where do the backups of replaced mods go?** `BepInEx\.bakaloader-mod-backups` for updates, `BepInEx\.bakaloader-removed` for removals. Both are siblings of `plugins`, so they are never scanned as plugins. Nothing prunes them, so clear them out yourself when the folder gets big.
 
 ## Next
+
+[BepInEx](BepInEx) covers the loader row above the table: how it is installed and kept up to date, what is shared between servers on one install, and what to check when the condition bar says BepInEx did not load.
 
 [How mods are matched and updated](Mods-matching-and-updates) covers the folder naming rules, the Thunderstore index and its cache, and what to do when a mod will not match.
 

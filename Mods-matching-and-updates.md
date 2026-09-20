@@ -12,6 +12,8 @@ Inside each folder it reads one file, `manifest.json`, sitting directly in that 
 
 Its own bundled plugins are skipped before any of this runs: `BakaLoaderKillAll`, `BakaLoaderSpawnHelper`, `BakaLoaderItemIndexer`, `BakaLoaderCommander` and `BakaLoaderMaxPlayers`, plus BepInEx's own generated `MMHOOK` folder.
 
+New in 1.2.0, one more folder in `plugins` is skipped: `denikson-BepInExPack_Valheim`. That is the BepInEx pack unpacked where mods go, which loads nothing at all from there. The BepInEx row above the mod table names that folder and offers to remove it, so a mod row beside that offer would be a second answer to the same question, and it would be a row offering to update a folder the game never reads. See [BepInEx](BepInEx).
+
 New in 1.0.6 there is a second pass, over `BepInEx\patchers`, run straight after the plugins one and working the same way: one level of folders, folder name plus `manifest.json`, no DLL opened. A patchers folder whose name matches one already found in `plugins` is attached to that mod's entry instead of adding a row, so a mod with both halves stays a single line in the table. A patchers folder with no counterpart in `plugins` becomes its own row, marked as a patcher. Two names are skipped there and never listed: `denikson-BepInExPack_Valheim`, the BepInEx framework itself, and `ValheimModding-HookGenPatcher`, which generates the MMHOOK assemblies each launch.
 
 ## How a folder becomes a Thunderstore package
@@ -38,15 +40,19 @@ The lookup key is then `{author}-{name}`, matched case insensitively against the
 
 ## The Thunderstore index
 
-From Thunderstore, BakaLoader fetches one thing: the whole Valheim community package list, from `https://valheim.thunderstore.io/api/v1/package/`. It is a large JSON payload, streamed and parsed as it arrives, keeping only the newest version of each package.
+From Thunderstore, BakaLoader fetches one thing for a scan: the whole Valheim community package list. From 1.1.2 it reads the listing index at `https://thunderstore.io/c/valheim/api/v1/package-listing-index/`, a short document naming the chunk files the list is made of, and then every chunk it names. Each chunk is named after a hash of what is inside it, so a chunk cannot be stale.
 
-One bulk fetch, not one call per mod. Sixty-odd per mod calls would be rate limited, and the per package endpoint has a history of returning server errors.
+The full listing at `https://valheim.thunderstore.io/api/v1/package/` is the fallback, for when that path or any one of its chunks does not answer. It is one enormous JSON array, read as it arrives so the whole of it is never held in memory. Either way, only the newest version of each package is kept, and hovering the line under the Mods heading says which of the two answered.
+
+Only Thunderstore's own domain is ever contacted. Every chunk address the index names is checked before anything is fetched from it, and one that pointed somewhere else fails the whole path rather than being followed.
+
+One bulk fetch, not one call per mod. Sixty-odd per mod calls would be rate limited.
 
 The result is cached in memory for 15 minutes, shared between concurrent scans so two scans do not race two downloads. It is not written to disk, so it does not survive an app restart.
 
 If the fetch fails, whatever was cached before is kept, even if it is stale, so a blip does not wipe your results. If nothing was ever cached, every mod comes back with no latest version and the table shows `-` for all of them. No update is offered in that state, which is the right answer: it does not know.
 
-There is one fallback endpoint, `https://thunderstore.io/api/experimental/package/{owner}/{name}/`, used only for a package that is not in the Valheim community index, which happens with a link pasted from another community's page.
+There is a second address, the per package one, `https://thunderstore.io/api/experimental/package/{owner}/{name}/`. It is never part of a scan, and it is asked about one package at a time: it is what `Check this mod now` asks, what an add from a link with no version in it asks before it falls back to any list, and what the BepInEx row asks about the loader pack. A package a version list came back without is not quietly looked up behind your back; the row reads `not listed` and offers no update until you ask about it yourself.
 
 From 1.1.0 there can be a second index, fetched the same way and held the same way, but only if you have turned the second mod site on. It has its own cache window, its own back off after a failure and its own size limits. [Hexium](Hexium) covers it.
 
@@ -152,6 +158,8 @@ If it is not, each of the three is checked for a folder that exists and holds at
 
 `.bakaloader-mod-backups` and `.bakaloader-removed` both sit beside `plugins`, not inside it, so BepInEx never tries to load them and the scanner never lists them. Nothing prunes them. If you have updated a lot of large mods, that folder is worth looking at.
 
+New in 1.2.0 there is a third folder in the same place, `.bakaloader-bepinex-backups`, and nothing on this page writes to it. It holds what a write to BepInEx itself replaced, one folder per write named for the date and time. That one is pruned: the three most recent are kept, and beside them the copy of the BepInEx you had before BakaLoader ever wrote there, which is kept for good. See [BepInEx](BepInEx).
+
 ## Questions people ask
 
 **Can I make it scan a different folder?** No. It is always `BepInEx\plugins`, plus the `patchers` folder beside it, under the profile's server executable. Point the profile at a different server to scan a different set.
@@ -162,4 +170,4 @@ If it is not, each of the three is checked for a folder that exists and holds at
 
 **Can I pin a mod to an old version?** Paste a versioned link, like `.../p/Author/ModName/v/1.4.6/`. It installs exactly that. It will still show as having an update available afterwards, because a newer one exists.
 
-**Does it touch BepInEx itself?** Only if you update the BepInEx pack like any other mod. It is a Thunderstore package in the plugins folder like the rest.
+**Does it touch BepInEx itself?** Not through anything on this page. BepInEx is not a mod and it is not in the mod table: it has its own row above the table, its own question to answer before BakaLoader writes anything to it, and its own rules about what is replaced and what is kept. Nothing a mod update or a mod removal does goes near `BepInEx\core` or the loader files beside `valheim_server.exe`. See [BepInEx](BepInEx).

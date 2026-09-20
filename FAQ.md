@@ -30,7 +30,15 @@
 
 **A player's name shows as `???`, and kicking or teleporting them does nothing.** Before 1.1.0 both ends of the RCON channel spoke a form with no room for anything but the basic Latin letters, so a name written in Cyrillic, Japanese or Chinese came into the roster as question marks, and the name BakaLoader then sent back for a kick, a teleport or a spawn was those question marks, which match nobody. Accented Latin letters lost their accents the same way, and a broadcast or restart warning written in one of those alphabets reached the world unreadable. Both ends speak UTF-8 from 1.1.0. Update, then start the server once so the rebuilt Commander plugin goes in, and names arrive as they were written.
 
+**A player's name is spelled wrong rather than as `???`, and the kick says it worked when it did not.** That is the other half of the same problem and it is fixed in 1.2.0. The roster learns every player from the server's console output, and BakaLoader read that output with whatever code page Windows is set to instead of as UTF-8, so a name written with two Greek letters was stored as four accented Latin ones. That spelling was what the roster showed, what the statistics counted and what the kick was sent as, so the kick matched nobody while the window said the player had been thrown off. The output is read as UTF-8 now. Names already stored in `players-cache.json` and in the statistics journal are put right the first time this version starts, wherever the repair can be proved rather than guessed, and a player seen under both spellings becomes one row again. A kick now goes out as the platform id the roster learned from the connection line, written the way the server knows it (`Steam_76561198...`, or the same shape for a console player), and falls back to the name only when the server says nobody has that id. The toast is what the server actually answered rather than what the button hoped: it names the player who was disconnected, or it tells you nobody of that name is on the server. See [Players (Vikings)](Players-(Vikings)).
+
 ## Mods
+
+**I updated to 1.2.0 and I already have BepInEx. What happened to it?** Nothing. 1.2.0 is the release where BakaLoader learned to look after the loader, and it asks you about that first: nothing is written, nothing is replaced and no pack is downloaded until you have answered that question with a yes. The question comes up as a dialog the first time you press Start, and it stands as a row on the Dashboard until it is answered, so a host whose server starts on its own still meets it. Escape, a click outside the dialog and dismissing the row are not answers: nothing is written and the question comes back. Moving `BepInEx kept up to date by BakaLoader` in the Upkeep card by hand is an answer. See [BepInEx](BepInEx).
+
+**What does a yes actually do to the BepInEx I already have?** At the next restart window, with every server on that install stopped, BakaLoader replaces the BepInEx core and the loader files beside the server with the current Thunderstore pack, and keeps a copy of everything it replaced in `BepInEx\.bakaloader-bepinex-backups`. Your `BepInEx.cfg`, every mod, every mod config, the patchers folder and your own `doorstop_config.ini` are left exactly as they are, the last of those unless the new pack needs a different one. If what you have already matches the current pack file for file, which is the common case, it writes a note beside the install and nothing else. See [BepInEx](BepInEx).
+
+**I installed BepInEx with Gale or r2modman. Will BakaLoader take it over?** No. It reads your `doorstop_config.ini` now, sees that it points into that tool's profile folder, and leaves that install alone at every restart whichever way you answered, because writing there would swap the whole mod set that tool looks after and it would not know. The row on the Mods screen says **Another tool**. There is still a button, and it asks first and says what it would cost. See [BepInEx](BepInEx).
 
 **Where does it look for mods?** `BepInEx\plugins` under this profile's server executable, one level of folders deep.
 
@@ -116,7 +124,7 @@ If you are not sure whether the running server is behind what you saved, look fo
 
 ## Safety and privacy
 
-**What does it send, and to whom?** Thunderstore for mods, GitHub for its own updates, ipify for your public address, Steam or Valve for a server update, your own Discord webhook if you set one up, DNS for the domain check, and a three field anonymous heartbeat you can turn off. From 1.1.0, hexium.gg joins that list while `Also check Hexium` is on, and only while it is on: the switch is off until you move it. Full detail on [Privacy and network](Privacy-and-network).
+**What does it send, and to whom?** Thunderstore for mods and for BepInEx, GitHub for its own updates and for a language pack you pick, ipify for your public address, Steam or Valve for a server update, your own Discord webhook if you set one up, DNS for the domain check, and a three field anonymous heartbeat you can turn off. From 1.1.0, hexium.gg joins that list while `Also check Hexium` is on, and only while it is on: the switch is off until you move it. Full detail on [Privacy and network](Privacy-and-network).
 
 **Are my passwords stored safely?** They are in plain text in `userprefs.json`. There is no encryption. That is worth knowing before you decide where to install it.
 
@@ -125,6 +133,10 @@ If you are not sure whether the running server is behind what you saved, look fo
 **Why does SmartScreen warn me?** The release is not code signed. A certificate costs money every year and this is free.
 
 ## The app
+
+**Can I read BakaLoader in another language?** Yes, from 1.2.0. The globe in the title bar, just left of the Command chip, lists every language it knows about, each written in its own name. English is built into the app; the other four, Russian, Japanese, Simplified Chinese and Traditional Chinese, arrive as packs fetched once from the release they belong to and checked against the byte count and the checksum published with them before a word of one is used. Picking a row puts the window in that language without reloading anything. See [Languages](Languages).
+
+**Can my players read the restart countdown in their own language?** That is a separate choice, `Messages to players` in the Upkeep card, right under `Show Norse names`. It offers `Same as the interface`, English, and every language you have a pack for, and it covers the in game restart countdown and the Discord posts. Your own window and your players' messages are two independent settings. Your players install nothing. See [Languages](Languages).
 
 **Can I turn off the Norse names?** Yes, `Show Norse names` in the Upkeep card on the [Dashboard](Dashboard-(Hearth)).
 

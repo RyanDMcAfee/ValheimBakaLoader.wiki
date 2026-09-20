@@ -63,6 +63,10 @@ Server name must not equal the world name. Password rules apply when password va
 | Check for BakaLoader updates (Upkeep) | `checkForUpdates` | asks GitHub for a newer release, at launch and again every six hours while the app is open. A restart asks as well when `autoUpdateBakaLoader` is on, because that is the path that installs one | Immediately, read fresh on every check |
 | Auto-update BakaLoader (Upkeep) | `autoUpdateBakaLoader` | allows the self update to download and install on its own. Both this and `checkForUpdates` have to be on before anything installs itself unasked. An update you ask for in the update dialog only needs `checkForUpdates`, since you have answered the question the switch is there to answer | Immediately, read fresh each time |
 | Update mods at scheduled restarts (Upkeep) | `autoUpdateMods` | installs waiting Thunderstore updates during a scheduled restart, and once the server has been empty for ten minutes | Immediately, read fresh each time |
+| BepInEx kept up to date by BakaLoader (Upkeep) | `bepInExMaintained` | what your answer was to the question about looking after the loader. Never read on its own: see below | Immediately, read fresh at every start and at every restart window |
+| (the switch again, the other half of it) | `bepInExMaintenanceAsked` | whether there is an answer at all. False means nobody has been asked yet | The same |
+| Messages to players (Upkeep) | `playerMessageLanguage` | the language of the in-game restart countdown and of the Discord posts. `same` follows the interface, `en` pins it to English, and a language code pins it to that language | Immediately, read fresh when a sentence is written |
+| (the globe in the title bar) | `language` | the language the interface is shown in: `en`, or the code of a pack you have installed | Immediately, with no reload |
 | Start minimized (Upkeep) | `startMinimized` | the window opens minimized to the taskbar | Next app launch |
 | Require a 5 character password (Settings) | `enablePasswordValidation` | stops a start whose password breaks Valheim's own rule, rather than letting the game turn it down | Next server start |
 | Start BakaLoader with Windows (Upkeep) | `startWithWindows` | writes or removes the Windows Run entry | Immediately |
@@ -72,6 +76,22 @@ Server name must not equal the world name. Password rules apply when password va
 | Keep BakaLoader's own log (Log settings) | `writeApplicationLogsToFile` | writes `ApplicationLogs_<date>.txt` | Immediately |
 | Discord fields and toggles | `discordSharingEnabled`, `discordShareAddress`, `discordSharePassword`, `discordEventPosts`, `discordWebhookUrl`, `discordWebhookThreadId` | see [Discord](Discord-(Herald)) | Immediately |
 | Custom domain (the DOMAIN chip) | `customJoinDomain` | shown in place of the raw public address | Immediately |
+
+### The two BepInEx keys are read together
+
+`bepInExMaintained` defaults to true, and on its own it would say yes on behalf of somebody
+who has never been asked anything: a host upgrading from 1.1.x would be maintained from the
+first second, and a profile that starts with the app never reaches the question at all. So
+nothing in BakaLoader reads it alone. Every path that is about to write the loader, and every
+surface that says BakaLoader is looking after it, asks for both keys together, and the answer
+is yes only when `bepInExMaintenanceAsked` is true **and** `bepInExMaintained` is true.
+
+That makes three states out of two keys, not two. Unanswered is its own: nothing unattended
+happens in it, the switch in Upkeep is drawn off whatever the preference says, and a click on
+another switch on that card does not quietly write an answer into this one. Answering the
+question, either in the dialog on a Start press or on the row on the condition bar, writes both
+keys at once, and so does moving the switch by hand. Both keys keep their names, their types
+and their defaults, so a file written by 1.1.x still reads. See [BepInEx](BepInEx).
 
 ### Keys with no control on screen
 
@@ -98,6 +118,16 @@ The Windows Run key, `SOFTWARE\Microsoft\Windows\CurrentVersion\Run`, holds a va
 `%LocalAppData%\ValheimBakaLoader\steamcmd\steamcmd.exe` is BakaLoader's own copy of steamcmd, downloaded once.
 
 `%LocalAppData%\ValheimBakaLoader\AtlasCache` holds rendered map images. Nothing prunes it.
+
+`%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader\languages` holds the language
+packs you have downloaded, one folder per language and version. It sits beside `userprefs.json`
+rather than in the install folder so an update or a reinstall cannot take it with it. See
+[Languages](Languages).
+
+`<server folder>\BepInEx\.bakaloader-bepinex-backups` holds a copy of every file a BepInEx
+write replaced, one folder per write, named for the date and time. The three most recent are
+kept, plus the copy of the BepInEx you had before BakaLoader, which is kept for good. See
+[BepInEx](BepInEx).
 
 ## Questions people ask
 

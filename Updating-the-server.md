@@ -122,6 +122,8 @@ A held automatic start posts **Start Held** in amber: "Final Sunset was not star
 
 A finished update posts **Server Updated** in green with the new build id, or **Server Update Failed** in red with the reason and "The server was not started."
 
+Those posts are quoted here in English because that is what everyone has by default. From 1.2.0 they are written in whatever `Messages to players` in the Upkeep card is set to, which follows your interface language unless you pick another one for them. It is the same setting that decides the language of the restart countdown your players read in game, because a Discord channel and a server chat are the same audience. Your own window is a separate choice. See [Languages](Languages).
+
 ## A worked example
 
 Steam has a 848 MB update for a server installed by steamcmd at `D:\vhserver`. You press Start.

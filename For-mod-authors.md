@@ -76,6 +76,14 @@ The one place naming matters is mod removal. When a user removes your mod, BakaL
 
 BakaLoader puts five small plugins beside the server at every start. The one that matters most to you is the Commander, which answers RCON and owns a handful of command names, and Max Players, which transpiles game methods you might also be patching. Both are covered on [The bundled plugins](Bundled-plugins), including the exact Harmony targets and the command names not to reuse.
 
+## What BakaLoader does to BepInEx itself
+
+New in 1.2.0, BakaLoader can put BepInEx in and keep it on the current Thunderstore pack, but only once the host has answered its one question with a yes. Before that answer it writes nothing to the loader at all, and an install another mod manager drives is left alone whichever way they answer.
+
+It matters to you for one reason: what a loader write replaces is `BepInEx\core` and three loose files beside `valheim_server.exe`, `winhttp.dll`, `.doorstop_version` and `changelog.txt`, and nothing else. `doorstop_config.ini` is the fourth file BakaLoader is allowed to write there and it is kept as the host has it, replaced only when the new pack changes the Doorstop generation, and on an install that had none. `BepInEx\plugins`, `BepInEx\patchers` and `BepInEx\config` are never touched by it, so your mod's folder, its patcher half and the config file BepInEx wrote for it all sit through a loader update exactly as they were. The pack's own `BepInEx.cfg` goes in only when the install has none. Everything a write did replace goes into `BepInEx\.bakaloader-bepinex-backups` first, under a folder named for the date and time.
+
+So a host on a looked after install may be moved to a newer BepInEx without pressing anything, in the window of any restart, scheduled or not. If your mod is pinned to one BepInEx build, say so on your Thunderstore page: BakaLoader installs the community pack, `denikson-BepInExPack_Valheim`, and nothing else. [BepInEx](BepInEx) is the whole of it.
+
 ## There is no API for your mod to talk to BakaLoader
 
 Plainly: none. There is no hook, no event, no named pipe, no static surface to reflect against, no `BepInDependency` you can declare, and no plan to add one.
@@ -96,7 +104,7 @@ They start the server. Your plugin loads, BepInEx writes `BepInEx\config\com.aut
 
 They open Configs, pick `com.author.runeforge.cfg` from the list, change a value, press `Save`. The editor writes the file. They restart the server so BepInEx reads it.
 
-A player loses one of your items. The host opens Players, right clicks them, picks `Spawn item at…`, types part of the item's name and sees it listed under its localized name with the category the classifier gave it. They press `Spawn`, and Commander instantiates the prefab at that player's coordinates with the cheat flag set.
+A player loses one of your items. The host opens Players, right clicks them, picks `Spawn item at…`, types part of the item's name and sees it listed under its localized name with the category the classifier gave it. They press `Spawn`, and Commander instantiates the prefab at that player's coordinates. From 1.2.0 it is not stamped with the game's cheat flag, so carrying it does not pause that player's achievements.
 
 Nothing in that flow required anything from you beyond a normal Thunderstore package.
 

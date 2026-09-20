@@ -82,7 +82,7 @@ Two sparklines, sampled from the server process itself, not the whole machine. A
 
 ## The Upkeep card
 
-Click the header to expand it. Eight switches, in reading order, since 1.1.0 added one.
+Click the header to expand it. Nine switches and one dropdown, in reading order. 1.1.0 added a switch, and 1.2.0 added another one plus the dropdown at the bottom.
 
 ![The Upkeep card expanded](images/dashboard-upkeep.png)
 
@@ -97,6 +97,10 @@ The standing update notice reads both switches, and since 1.0.7 it reads the ser
 An update you ask for yourself in the update dialog needs only `Check for BakaLoader updates`, because pressing the button answers the question the second switch exists to answer. The whole of it is on [Updating BakaLoader](Updating-BakaLoader).
 
 `Update mods at scheduled restarts` installs waiting Thunderstore updates during a scheduled restart, and once the server has sat empty for ten minutes. Thunderstore only: a mod you took from Hexium is never in that path. See [Automatic restarts](Automatic-restarts).
+
+`BepInEx kept up to date by BakaLoader` is new in 1.2.0, and it sits directly under `Update mods at scheduled restarts`. BepInEx is the loader every mod runs under, and this switch is what lets BakaLoader put it in when it is missing and move it to a newer Thunderstore pack inside a restart window. The two are not the same switch and the loader does not follow the mod one: the loader step runs at every restart that has a window, whatever the mod switch is set to.
+
+This is the one switch on the card that is not simply yours to flip on and off. Nothing is looked after until you have answered the question that goes with it, and until you have, the switch reads off however the preference behind it is stored and nothing runs unattended. The question is put in two places, because a host who never presses Start would otherwise never see it: as a dialog on the Start press, and as a row on the condition bar that stands there until it is answered. Moving this switch by hand is an answer too. Closing the dialog or dismissing the row is not, and the question comes back. One BepInEx is shared by every server on an install, so whichever way you answer covers all of them. The whole of it is on [BepInEx](BepInEx).
 
 `Also check Hexium` is new in 1.1.0 and off until you move it. Hexium is a second mod site, and with this on a mod scan looks at it as well as Thunderstore. The paragraph under the switch is the whole of the disclosure, word for word:
 
@@ -118,6 +122,8 @@ Nothing is ever installed from there on its own, and a mod you did install from 
 
 ![The Dashboard with Norse names off](images/screen-dashboard-plain.png)
 
+`Messages to players` is the dropdown at the bottom of the card, new in 1.2.0, and it is the only row here that is not a switch. The line under it says what it covers: the language of the in-game restart countdown and of the Discord posts. It offers `Same as the interface`, which is the default, English, which is in the list without a download because it is built into the app, and every language you have a pack for. Your own window follows the globe in the title bar instead, so the two are independent: you can read English while the people on your server are counted down in Japanese. Your players install nothing, because Valheim draws the chat itself. See [Languages](Languages).
+
 ## The Recent log card
 
 A live tail of the server log. `Open log` goes to the [Log](Log-(Saga)) screen for the full thing with filters and a console line.
@@ -125,6 +131,8 @@ A live tail of the server log. `Open log` goes to the [Log](Log-(Saga)) screen f
 ## The condition bar
 
 Anything that is still true and still wants an answer sits in a bar above the page until you deal with it: a held start, an update downloading, a failed save, a crash waiting to relaunch, a plugin that did not install, mods with updates, a new BakaLoader version, settings you saved while the world was up.
+
+1.2.0 adds a set about BepInEx: the question about looking after it, which stands there until you answer it and goes the moment you do; a world that is up with its loader gone, so the mods on it are doing nothing; a server that came up and never wrote a BepInEx log; a loader file that has gone missing since BakaLoader wrote it, which is usually an antivirus; a pack that is ready and waiting for every server on the install to stop; what a restart window wrote, or why it wrote nothing; and a write that stopped part way and was undone. They are listed on [The condition bar](The-condition-bar), and what each one means is on [BepInEx](BepInEx).
 
 Toasts are only used to confirm what you just did. Anything that outlives that moment goes in the bar.
 

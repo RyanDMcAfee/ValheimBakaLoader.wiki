@@ -6,11 +6,13 @@ The source is in the repository and every release is built from it. If you would
 
 ## Every network connection it makes
 
-**`valheim.thunderstore.io`** for the mod index, and **`thunderstore.io`** to download mod files you asked for. One request fetches the whole Valheim community package list, which is cached in memory for 15 minutes. It sends nothing about you or your server.
+**`thunderstore.io`** for the mod index, for the per package lookups, and to download mod files you asked for, plus **`valheim.thunderstore.io`** for the older index address, which is now the fallback. The index read hands back a short list of files that together make up the Valheim community package list; the parsed result is held in memory for 15 minutes, and pressing `Scan` walks past that window with a floor of one minute between two presses. Nothing about you or your server goes out with any of it. See [Where the version list comes from](Mods#where-the-version-list-comes-from).
+
+The same host serves BepInEx. Inside every restart window BakaLoader asks Thunderstore one question about it: which pack of `denikson-BepInExPack_Valheim` is current. That question goes out whatever you answered about looking after the loader, because your answer is read after it rather than before, and it is worth being plain about: it names the package and nothing at all about you or your install, and it is the whole of what leaves the machine on that path. Nothing else about BepInEx is fetched until you have answered with a yes. Once you have, the pack itself is downloaded when there is a newer one, when the install beside your server has no note saying which pack it came from, or when a file that install should have is gone. Until you answer, and after a no, nothing is downloaded and nothing is written unless you press a button. See [BepInEx](BepInEx).
 
 **`hexium.gg`**, and only if you turned on `Also check Hexium` in the Upkeep card. New in 1.1.0 and off until you move that switch. See [Hexium](Hexium) for the whole of it; the network half is below.
 
-**`api.github.com/repos/RyanDMcAfee/ValheimBakaLoader`** to see whether a newer BakaLoader release exists, and GitHub's own download addresses to fetch one when you let it.
+**`api.github.com/repos/RyanDMcAfee/ValheimBakaLoader`** to see whether a newer BakaLoader release exists, and GitHub's own download addresses to fetch one when you let it. The same two addresses serve [language packs](Languages), covered below.
 
 **`https://api.ipify.org?format=json`** to find your public address. That is what fills the Public line on the Network card. It returns your IP and nothing else. Your LAN address is found locally, by looking at your own network adapters, and contacts nothing.
 
@@ -39,19 +41,35 @@ With it on, two kinds of request exist and no others.
 What goes out with a request is a user agent naming what this is, and nothing else about you:
 
 ```
-BakaLoader/1.1.0 (+https://github.com/RyanDMcAfee/ValheimBakaLoader)
+BakaLoader/1.2.0 (+https://github.com/RyanDMcAfee/ValheimBakaLoader)
 ```
 
 What the site does with that is the site's business, and it is worth knowing before you turn the switch on: whoever runs Hexium is not named on it, its accounts are Discord sign-ins, so a name there is not proof of the same person on Thunderstore, and the site says it keeps request logs for up to ninety days. That is the whole of the disclosure, and it is printed beside the switch itself rather than buried here.
 
 Turning the switch back off stops it immediately. See [Hexium](Hexium).
 
+## Language packs
+
+New in 1.2.0. English is built into the app and needs no file, so a window that has never been near the globe in the corner asks for nothing here and downloads nothing. Everything below is about a window that has picked another language, and the last paragraph is the one request BakaLoader makes here without being asked.
+
+Open the globe, or expand the Upkeep card, and BakaLoader makes two reads, both to the addresses already listed above. First it asks the GitHub API for the release matching the version you are running, because the manifest is an asset found on that release by name rather than an address somebody typed into the source. Then it downloads that manifest, `lang-manifest.json`, which is the list of published packs with a size and a checksum for each. The manifest is taken at its word for six hours rather than fetched on every glance, the same floor the update check keeps, and a copy is kept on disk so a machine with no network still draws the menu out of what it saw last time.
+
+Pressing a language makes the third request: the pack file itself, from the same release, checked against the size and the checksum the manifest published before anything is written. A pack that does not weigh or hash what was promised is not installed.
+
+Those three are every kind of request this feature makes. The requests carry the same user agent naming BakaLoader and its version that every other GitHub request carries, and nothing else. They do not say which language you are reading, which one you picked, what your server is called or that you have a server at all. The pack you install is a file of sentences; it runs nothing, and it is read only by the lookup that writes words on your screen.
+
+There is no separate switch for it, and it is worth being exact about what `Check for BakaLoader updates` in the Upkeep card does and does not stop, because it is easy to read it as more than it is.
+
+It governs what BakaLoader does on its own account, which is the paragraph below this one. It does not govern the three requests above, because those are you asking. With the switch off, opening the globe still reads the release page and the manifest, which is what puts a size and a coverage figure on the rows, and pressing a language still downloads that pack. That is the same rule the update check itself keeps: the switch stops the unattended request, never the one you made. The menu says as much at its foot.
+
+The unattended one is this. If you are reading a language other than English and BakaLoader updates itself, there is no pack for the new version on your machine yet, so on the next start it fetches one in the background without your pressing anything. Same two reads, same pack file, same addresses, same user agent. That request is what the switch governs: with `Check for BakaLoader updates` off it does not happen, the globe menu says so in a footer note, and the pack you already have keeps being used with the new version's lines in English.
+
 ## The heartbeat
 
 Every five minutes while the app is open, starting twenty seconds after launch, BakaLoader sends three fields:
 
 ```
-{ "deviceHash": "...", "appVersion": "1.1.0", "serverRunning": true }
+{ "deviceHash": "...", "appVersion": "1.2.0", "serverRunning": true }
 ```
 
 `deviceHash` is a one way hash of your MAC address and machine name. It cannot be turned back into either. `appVersion` is the version of the app. `serverRunning` is a true or false.
@@ -76,9 +94,17 @@ Your player list, your worlds, your configs and your logs are all local files.
 
 ## Files it writes
 
-**Its own settings and logs** under `%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader\`: `userprefs.json`, `analytics.json`, `players.json` and a `logs` folder.
+**Its own settings and logs** under `%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader\`: `userprefs.json`, `analytics.json`, `players-cache.json` and a `logs` folder.
+
+**Any language pack you have downloaded**, in a `languages` folder beside those, along with `manifest-cache.json`, the small list of what is published that the globe menu is drawn from when there is no network. They sit there rather than in the install folder so an update or a reinstall cannot take them with it. A pack is a file of sentences and fonts; it runs nothing. See [Languages](Languages).
 
 **Your server's BepInEx folders** when you install, update or remove mods, and when it puts its own small plugins in place at each server start.
+
+**BepInEx itself**, when you press `Install BepInEx`, `Update to the current pack`, `Put the missing files back` or `Put the saved copy back`, or inside a restart window once you have said yes to BakaLoader looking after it. That writes four loose files beside the server executable, the whole of `BepInEx\core`, and `BepInEx\config\BepInEx.cfg` only when there is not one already. Your own `doorstop_config.ini` is one of those four and is kept exactly as you have it, unless the new pack needs a different one. Everything a write replaces goes into `BepInEx\.bakaloader-bepinex-backups` first, under a folder named for the date and time of the write: the three most recent are kept, and beside them the copy of the BepInEx you had before BakaLoader, which is kept for good. Your plugins, patchers and mod config files are not touched. See [BepInEx](BepInEx).
+
+**`.bakaloader-bepinex.json`**, one small file at the root of an install whose BepInEx BakaLoader wrote. It names the pack, its version, when it went in, the address it came from and every file that install wrote, with a checksum of what each one held. It is how the app knows whether a newer pack is out, since nothing a correct BepInEx install leaves behind records which pack it came in. Nothing about you is in it and it is never sent anywhere.
+
+Two more of BakaLoader's own small files can turn up beside it, and neither holds anything about you either: `BepInEx\.bakaloader-bepinex-writing` while a write is actually running, which is what lets an interrupted write be undone at the next read, and `.bakaloader-bepinex.json.stale`, the note set aside when something other than BakaLoader writes to an install it had been looking after. See [BepInEx](BepInEx).
 
 **`.bakaloader-source.json`**, one small file inside a mod folder, and only inside a mod folder BakaLoader installed from [Hexium](Hexium). It records that those files did not come from Thunderstore, which is how the app knows to leave that mod out of its own updates. It names the schema, the writer, the source, the owner, name and version, the address it came from, the size and the time. Nothing about you is in it, and it is never sent anywhere.
 
@@ -136,8 +162,12 @@ Check the download against the release page, read the source if you want to, and
 
 **Why does it need my public IP?** To show it on the Network card and in the join info, so you can paste it to friends. It is looked up, not stored anywhere but in memory.
 
-**What does it send to Thunderstore?** A plain request for the package index and, when you ask for one, a download request for a package. Nothing about you.
+**What does it send to Thunderstore?** A plain request for the package index, a per package lookup when you press `Check this mod now` or paste a link with no version on it, and a download request when you ask for a package or for BepInEx. Nothing about you goes out with any of them.
+
+**Does BakaLoader download BepInEx without asking?** Only after you have answered yes to the question it asks about looking after BepInEx. That question comes up as a dialog on your first Start press, and it stands as a row on the Dashboard until it is answered, so a host who never presses Start still meets it. Closing it is not an answer. With a yes, a restart window fetches a newer pack and a server starting with no loader gets one. Until you answer, and after a no, no pack is downloaded and nothing is written unless you press a button. The one thing that still goes out is the version question above, one line to Thunderstore inside each restart window naming the package and nothing else. See [BepInEx](BepInEx).
 
 **What does it send to Hexium?** Nothing at all unless you turned the switch on. With it on, the same two kinds of request: the package index, about four times an hour, and a download you asked for and accepted. The only thing identifying the request is the user agent, which names BakaLoader, its version and the repository.
 
 **Can I run it with Hexium off forever?** Yes, and that is how it ships. Nothing in the app mentions the site while the switch is off except the switch itself.
+
+**Does picking a language tell anyone which one I picked?** No. The pack is a plain file download from the release page, the same as any other release asset. Which language you are reading is a line in your own `userprefs.json` and goes nowhere. See [Languages](Languages).

@@ -24,6 +24,8 @@ Somewhere in your user folder or a data drive is fine. Program Files is not, bec
 
 Windows SmartScreen may warn on first run. The release is not code signed, because a certificate costs money every year and this is free. Check the download against the release page, then More info and Run anyway if you are happy. See [Privacy and network](Privacy-and-network).
 
+The window opens in English. If you would rather read it in another language, the globe in the title bar, just left of the Command chip, lists what it knows about: English is built into the app, and Russian, Japanese, Simplified Chinese and Traditional Chinese arrive as packs downloaded once and checked before a word of one is used. Picking a row puts the window in that language straight away. See [Languages](Languages).
+
 ## The setup wizard
 
 The first launch runs a short wizard. Five steps, under a minute.
@@ -62,6 +64,8 @@ Decide how people join. Public lists it in the in game community browser. Crossp
 
 Press `Save Config`, then `Start` in the header.
 
+That first Start press is where BakaLoader asks its one question about BepInEx, the loader every Valheim mod runs under: whether you want BakaLoader to look after it for you. The two answers are **Yes, look after it** and **No, I will handle it**, and until you give one of them nothing is written to a loader on your machine. Closing the question with Escape or clicking outside it is not an answer, and the same question stands as a row on the Dashboard for as long as it is unanswered, so a server set to start on its own does not slip past it. If you already have BepInEx here, the question says so and names the version it found before it says what a yes would do. You can change your mind later with `BepInEx kept up to date by BakaLoader` in the Upkeep card. See [BepInEx](BepInEx).
+
 When the status says Running, press `Copy join info` on the [Dashboard](Dashboard-(Hearth)) and paste it to your friends. That copies the name, the world, the address, the password and the crossplay code in one block.
 
 Friends outside your network need UDP 2456 and 2457 forwarded, unless you are using crossplay. See [Privacy and network](Privacy-and-network).
@@ -74,9 +78,11 @@ Friends outside your network need UDP 2456 and 2457 forwarded, unless you are us
 
 `analytics.json`, the [Statistics](Statistics-(Skald)) journal.
 
-`players.json`, the player records the roster is built from.
+`players-cache.json`, the player records the roster is built from.
 
 `logs\`, with `ApplicationLogs_<date>.txt` for the app and `ServerLogs-<profile>-<stamp>.txt` for each server session. Both kept 30 days.
+
+`languages\`, any language pack you have downloaded from the globe in the title bar, plus the small list of what is published that the menu falls back to with no network. They live here rather than in the install folder so an update or a reinstall cannot take them with it. See [Languages](Languages).
 
 `%LocalAppData%\ValheimBakaLoader\` holds its own copy of steamcmd, if it ever downloaded one, and the rendered map cache.
 

@@ -14,9 +14,11 @@ You do not install them and you do not manage them on the [Mods](Mods) screen. T
 | Kill all | `BakaLoaderKillAll` | Registers `baka_killall` as a console command. |
 | Max Players | `BakaLoaderMaxPlayers` | Raises the player cap above the game's built in 10. Only installed once you set Max Players above 10. |
 
-The versions that ship with BakaLoader 1.1.0: Commander 1.3.1, Spawn helper 1.4.0, Kill all 1.5.0, Item indexer 1.2.0 and Max Players 1.3.0. You never fetch these yourself and you never update them yourself. Whatever the BakaLoader release carries is copied into each server the next time that server starts, so taking a BakaLoader update and starting the server once is the whole of the work. That is also how a fix to one of them reaches you, which is how the Valheim 1.0.12 spawn fix got out.
+The versions that ship with BakaLoader 1.2.0: Commander 1.7.0, Spawn helper 1.5.0, Kill all 1.7.0, Item indexer 1.2.0 and Max Players 1.3.0. You never fetch these yourself and you never update them yourself. Whatever the BakaLoader release carries is copied into each server the next time that server starts, so taking a BakaLoader update and starting the server once is the whole of the work. That is also how a fix to one of them reaches you, which is how the Valheim 1.0.12 spawn fix got out.
 
 They are installed while the server is down, because BepInEx only picks up plugin files at launch. A copy that fails does not block the start. The server comes up and the feature that plugin powers is off until the next try.
+
+All five load under BepInEx, and a plugins folder with no loader beside it is a folder the game never opens. From 1.2.0 the loader is the first step of that same pass: if you have said yes to BakaLoader looking after BepInEx and there is none installed, it is put in before these five are copied, and a loader that could not be put in is reported the way a plugin that could not be copied is. If you have not answered that question, or answered no, nothing is written to the loader and these five are copied into whatever is already there. See [BepInEx](BepInEx).
 
 Two of them report a failed install to you directly, in the [condition bar](The-condition-bar) and on the Mods screen: the item indexer and Max Players. A failure in the other three is in the app log only.
 
@@ -50,7 +52,7 @@ Both spawn plugins read that member to decide whether to stamp a freshly made ob
 
 What a host saw was a spawn that half happened. Six meads asked for and one mead on the ground. A two star boar asked for and a plain boar standing there. Everything at base quality with no level. The app said it had worked, because until 1.0.9 it took any reply at all as a success. The reason was in the server log the whole time, a "Field not found" line, once per spawn.
 
-Since 1.0.9 both plugins ask the assembly that is actually running what that member is today. They look for a property first, then a field, they remember the answer, and if it is neither they return false, which marks the object cheated, which is exactly what the game does for itself when the bypass is off. Neither plugin carries a compiled reference to the member any more, so this shape of game change cannot take spawning down again.
+Since 1.0.9 both plugins ask the assembly that is actually running what that member is today. They look for a property first, then a field, and they remember the answer; if it is neither, they answer that the bypass is off. Neither plugin carries a compiled reference to the member any more, so this shape of game change cannot take spawning down again. From 1.2.0 that answer is only half the question, because the mark is off unless the host asks for it. See below.
 
 The plugins were rebuilt against 1.0.12 for the release and they go into each server at its next start. There is nothing to install by hand and nothing to clean up.
 
@@ -76,7 +78,7 @@ Both ends of that channel spoke ASCII until 1.1.0, and ASCII has no room for any
 
 From 1.1.0 the packet body is UTF-8 with no byte order mark, on both sides, and the length field in the packet is counted in bytes rather than in letters, because a letter outside the first 128 is two or more bytes and the length is what the reader at the other end trusts.
 
-The server half of that is the Commander, which goes to 1.3.1 for it and is replaced at your next server start. Long replies are still split into packets of at most 4000 bytes, and a split now walks back to the last whole letter rather than cutting one in half: a byte of the form `10xxxxxx` continues the letter before it, so a chunk must never begin with one. It gives up three bytes at most to find the seam, and the bytes either side are passed on as they are rather than decoded and re-encoded around it.
+The server half of that is the Commander, which went to 1.3.1 for it and is replaced at your next server start. Long replies are still split into packets of at most 4000 bytes, and a split now walks back to the last whole letter rather than cutting one in half: a byte of the form `10xxxxxx` continues the letter before it, so a chunk must never begin with one. It gives up three bytes at most to find the seam, and the bytes either side are passed on as they are rather than decoded and re-encoded around it.
 
 Plain English is byte for byte what it always was, so nothing that already worked changes.
 
@@ -96,11 +98,13 @@ The commands it answers natively:
 
 `tp <player> <x,z,y | player>` teleports a player to coordinates or to another player.
 
-`kick <player | hostId>` disconnects someone.
+`kick <player | hostId>` disconnects someone. From 1.7.0 it finds the connected player itself, by the id the server knows them by and then by name, hands the game that player's own spelling, and answers an error naming nobody when neither lookup finds anyone. The game's own kick simply returns when it matches nothing, so before this the plugin answered as though it had disconnected whoever was named.
 
-`baka_spawn <prefab> <x,z,y> [amount] [level or quality]` spawns a prefab. Amount still clamps to 1 to 9999 and the fourth number still clamps to 0 to 10. What 1.0.9 changed is what that fourth number means, and it now carries the same two meanings the game's own spawn command gives it: on a creature it is the star level and it counts from 0, so 0 is a plain one and 2 is a two star; on an item it is the quality and it counts from 1, so 1 is a base item and 3 is a quality 3 tool. 0 leaves both alone. Spawned objects get the game's own cheat marking.
+`baka_spawn <prefab> <x,z,y> [amount] [level or quality]` spawns a prefab. Amount still clamps to 1 to 9999 and the fourth number still clamps to 0 to 10. What 1.0.9 changed is what that fourth number means, and it now carries the same two meanings the game's own spawn command gives it: on a creature it is the star level and it counts from 0, so 0 is a plain one and 2 is a two star; on an item it is the quality and it counts from 1, so 1 is a base item and 3 is a quality 3 tool. 0 leaves both alone.
 
-`baka_killall` kills every hostile character, sparing players, tamed creatures and the Players, AnimalsVeg, Dverger, PlayerSpawned and TrainingDummy factions.
+From 1.2.0 spawned objects are **not** stamped with the game's "summoned through cheating means" flag. That flag pauses the achievement progress of whoever is carrying the item, which is not a thing a host replacing lost gear should have to spend. The behaviour is one config entry, `MarkSpawnedAsCheated` under `[Spawning]`, in each plugin's own file in `BepInEx\config`, default false. Set it to true and the plugin spawns the way the game's own console command does, provided the game's cheat check bypass is off; with the bypass on, nothing is marked either way, because a server running with cheat checks bypassed has already decided none of it counts. The entry is read off disk once, while the server is starting, so a change takes effect at the next start. BakaLoader rewrites `com.baka.commander.cfg` at every server start and from 1.2.0 carries the whole `[Spawning]` section across it, every line as the host wrote it, comments and all. `com.baka.spawnhelper.cfg` is not rewritten at all.
+
+`baka_killall` kills hostile characters. From 1.2.0 it takes a scope: bare for everywhere, `baka_killall near <player> <metres>` for a radius around one online player, and `baka_killall <Prefab>` for every one of a single creature. It spares players, anything tamed, the Players, AnimalsVeg, Dverger, PlayerSpawned and TrainingDummy factions, and any faction this plugin has not met, so a faction a future game update adds is spared rather than swept. The reply opens with `KillAll complete` and carries three counts, slain, out of reach and spared, out of reach being everything nobody has loaded and so nothing could touch.
 
 Anything it does not recognise is forwarded to `Console.instance.TryRunCommand` with silent fail and the allowed check skipped, so a devcommands mod is not needed for the rest.
 

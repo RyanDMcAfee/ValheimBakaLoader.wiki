@@ -88,6 +88,38 @@ If there are any it restarts and applies them in the gap while the process is do
 construction, because nothing touches a plugin file while the server has it open. See
 [Mods](Mods).
 
+## Restarts and BepInEx
+
+New in 1.2.0, and it is a separate step from the one above with a separate switch behind it.
+BepInEx is the loader every mod runs under, and once you have answered yes to the question
+BakaLoader asks about it, the restart window is where a newer pack goes in.
+
+The step runs in the same gap the mod updates use, with the process down, and it runs first,
+because moving the loader after the mods would leave one restart where new plugins meet an old
+core. It runs at **every** restart that has a window: scheduled, manual, empty server and crash
+recovery. It does not read `Update mods at scheduled restarts` and it does not wait for a mod
+update to be pending. Those are two different questions, and a host who keeps their mods by hand
+still wants the loader under them kept current.
+
+Three things can come of it. Nothing, which is the ordinary case: there is nothing newer, or
+Thunderstore did not answer, or this is not an install BakaLoader writes to. A write, when
+there is a newer pack and every server on that install is down, or when a file the install's
+own note lists has gone missing and is put back. Or a wait, when another server on the install
+is still up, because they all load the same files: the [condition bar](The-condition-bar) then
+carries a `BepInEx update waiting` row naming the version and the servers it is waiting for,
+and the next window with all of them down takes it.
+
+A pack Thunderstore listed less than 72 hours ago is not taken here, and neither is a
+pre-release, a package flagged as one to move away from, or a version that has been pulled. A
+restart is the write with nobody watching, so somebody else finds the bad upload first. None of
+those hold back the button on the row above the mod table.
+
+Nothing here is a reason for a restart not to happen. If the step throws for any reason, the
+server still comes back up and the bar says what did not land. An unreachable Thunderstore
+writes nothing at all. Until you have answered the question with a yes, the step writes nothing
+and fetches no pack, whatever the preference behind the switch happens to default to. The whole of it is on
+[BepInEx](BepInEx).
+
 ## Questions people ask
 
 **My server restarts on its own and I did not set that up.** Check Advanced on the Settings screen

@@ -46,6 +46,8 @@ The safe rule: stop the server, edit, save, start.
 
 Editing a config while the server runs is not blocked. It just may not do anything until the next start, and a mod that does watch its file will pick up a half typed value if you save mid edit.
 
+One file in this folder is written by BakaLoader rather than by a mod: `com.baka.commander.cfg`, belonging to BakaLoader's own Commander plugin. It is written again from your server settings every time a server starts, so an edit you make here to the RCON port, the password or whether RCON is on lasts until that start and no further. Two parts of it are yours and are carried across every rewrite: `BindAddress`, and, new in 1.2.0, the whole `[Spawning]` section, every line of it as you wrote it, comments and all. See [The bundled plugins](Bundled-plugins).
+
 ## What the editor is
 
 A plain text box. No syntax highlighting, no validation, no undo beyond what the text box gives you. What you type is what is written.
@@ -102,7 +104,7 @@ Start the server. Check the [Log](Log-(Saga)) for the plugin loading without com
 
 **My mod's config is not in the list.** Start the server once. BepInEx writes the file on the plugin's first load. If it is still missing, the mod may not use BepInEx configuration at all.
 
-**Can I edit `BepInEx.cfg` itself?** Yes, it is in the same folder and it is listed. Be careful, it controls whether BepInEx loads at all.
+**Can I edit `BepInEx.cfg` itself?** Yes, it is in the same folder and it is listed. Be careful, it controls whether BepInEx loads at all. Nothing BakaLoader does to BepInEx writes over it: installing or updating the loader leaves the whole `config` folder alone, and the pack's own `BepInEx.cfg` is written only when there is not one there already. See [BepInEx](BepInEx).
 
 **Do my configs survive a mod update?** Yes. Updating a mod only touches `BepInEx\plugins\<Author-ModName>`. Config files are in a different folder. See [How mods are matched and updated](Mods-matching-and-updates).
 

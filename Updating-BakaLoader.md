@@ -47,7 +47,9 @@ At launch, during the splash, before any window is shown. Then a timer ticks eve
 
 That six hour floor is new in 1.0.7. It used to be a day, so a release published while you were hosting could wait until your next launch.
 
-Every tick reads `Check for BakaLoader updates` fresh, so turning it off in Upkeep stops the next one with nothing else to do. Those two, the launch check and the hourly timer, are the only things that go looking on their own. An update that is actually being installed asks GitHub again at that moment, so what goes in is the release that is there then.
+Every tick reads `Check for BakaLoader updates` fresh, so turning it off in Upkeep stops the next one with nothing else to do. Those two, the launch check and the hourly timer, are the only things that go looking for a release on their own. An update that is actually being installed asks GitHub again at that moment, so what goes in is the release that is there then.
+
+New in 1.2.0, that switch governs one more thing BakaLoader does on its own account, and it is the only one. If you are reading a language other than English and BakaLoader has just updated itself, the window opening on the new version finds it has no pack for that version, and fetches one quietly in the background: no bar, no toast, no splash step. With `Check for BakaLoader updates` off, that fetch does not happen either and you keep reading the pack you already have. Opening the globe or the Upkeep card yourself is a different matter: that is you asking out loud, so it reads the release page for the list of published packs whatever the switch says, unless it already has a recent enough answer to hand. What it never does there is fetch a pack you did not press for. See [Languages](Languages).
 
 ## The dialog
 
@@ -212,7 +214,7 @@ Two paths, both needing `Auto-update BakaLoader` on.
 
 **Where does the download go?** `%TEMP%\BakaLoaderUpdate`. The watchdog deletes it when it is finished.
 
-**Does updating touch my worlds, mods or profiles?** No. None of those live inside the BakaLoader folder. The update rewrites the app folder and nothing else.
+**Does updating touch my worlds, mods or profiles?** No. None of those live inside the BakaLoader folder. The update rewrites the app folder and nothing else. Your language packs are safe for the same reason: they are kept beside `userprefs.json` rather than in the install, so neither an update nor a reinstall can take them with it.
 
 **Can I just update it by hand?** Yes. Turn both switches off, download the zip from the releases page and unzip it over the folder with the app closed. It is the same files the watchdog would copy.
 

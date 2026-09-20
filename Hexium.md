@@ -36,7 +36,7 @@ That is the whole of it. Everything else about the site is behind a switch you h
 
 ## Turning it on
 
-Go to the [Dashboard](Dashboard-(Hearth)), click the Upkeep card header to expand it, and find `Also check Hexium`. It sits between `Update mods at scheduled restarts` and `Start BakaLoader with Windows`, which makes the card eight switches rather than seven.
+Go to the [Dashboard](Dashboard-(Hearth)), click the Upkeep card header to expand it, and find `Also check Hexium`. From 1.2.0 it sits between `BepInEx kept up to date by BakaLoader` and `Start BakaLoader with Windows`, which makes the card nine switches. The BepInEx switch that moved in above it has nothing to do with this one, and it never reaches this site: see [BepInEx](BepInEx).
 
 ![The Also check Hexium switch in the Upkeep card](images/hexium-upkeep-switch.png)
 
@@ -78,7 +78,7 @@ Right click a row to see the lot:
 
 ![The row menu on a mod Hexium is ahead on](images/hexium-row-menu.png)
 
-The full set of entries, in order: `Update mod`, `Open Thunderstore page`, `Open on Hexium`, `Install the Hexium build`, `Install the Thunderstore build`, then a separator and `Remove mod…`. The two install entries only appear when there really is a newer build on that site, so a row nothing has moved past shows `Update mod`, `Open Thunderstore page`, `Open on Hexium`, the separator and `Remove mod…`, and a row on a mod Hexium does not carry looks exactly the way it did before 1.1.0.
+The full set of entries, in order: `Update mod`, `Check this mod now`, `Open Thunderstore page`, `Open on Hexium`, `Install the Hexium build`, `Install the Thunderstore build`, then a separator and `Remove mod…`. The first three are on every row, `Check this mod now` since 1.1.2. The two install entries only appear when there really is a newer build on that site, so a row nothing has moved past shows `Update mod`, `Check this mod now`, `Open Thunderstore page`, `Open on Hexium`, the separator and `Remove mod…`, and a row on a mod Hexium does not carry has no entry naming the site at all.
 
 The blue mark is pressable too, and it opens the same offer the menu entry does.
 
@@ -226,10 +226,10 @@ A request gets 120 seconds. A 429 is honoured to the second, from the site's own
 
 Nothing on this path throws. A lookup answers with the package, or with "no such package", or with "could not ask", and those last two are different answers on purpose: one means the site does not have it, the other means BakaLoader could not find out. A site that is down costs you the marks you would have seen and nothing else. The scan finishes normally.
 
-The request carries a user agent naming what it is, so whoever reads the site's logs can see exactly what this is:
+The request carries a user agent naming what it is, with the version of BakaLoader making it, so whoever reads the site's logs can see exactly what this is:
 
 ```
-BakaLoader/1.1.0 (+https://github.com/RyanDMcAfee/ValheimBakaLoader)
+BakaLoader/1.2.0 (+https://github.com/RyanDMcAfee/ValheimBakaLoader)
 ```
 
 Two caps sit on the answer. 128 MB on the bytes that come down the wire, and 256 MB on what comes out of the decompressor, because a few megabytes of gzip can unpack to gigabytes and the wire cap alone would not stop that. The second cap is counted as the reader pulls, so the refusal lands on the read that crosses the line rather than after the whole thing is in memory. gzip, x-gzip and deflate are all unpacked, and for deflate the first two bytes decide between the zlib wrapping and the bare stream rather than a guess.
@@ -250,7 +250,7 @@ The scan step fills in three fields on the row, the Hexium owner, name and versi
 
 When BakaLoader installs from Hexium it writes one small file inside the mod folder, `.bakaloader-source.json`. It is how the app knows, at the next scan, that those files did not come from Thunderstore.
 
-It holds a schema number, the writer (`BakaLoader 1.1.0`), the source (`hexium`, the only one today), the owner, name and version, the address it was fetched from, the file size and the time it was installed.
+It holds a schema number, the writer, which is the version that wrote it and reads `BakaLoader 1.2.0` on this release, the source (`hexium`, the only one today), the owner, name and version, the address it was fetched from, the file size and the time it was installed.
 
 That note is believed only when all four of these hold:
 
