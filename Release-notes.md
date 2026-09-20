@@ -2,6 +2,24 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.1
+
+A language that would not load, two things people reported, and three small ones from 1.2.0.
+
+**Language packs load.** On 1.2.0 every language answered "could not be downloaded: what arrived is not a language pack for that language", whichever one you picked. The download and the install were working the whole time and the files were on disk: what failed was reading them back. The packs were served from the window's own address, and that address is handed whole to the part of the embedded browser that serves the interface folder, so the code meant to answer a pack request was never called once. Packs now have an address of their own. The packs you downloaded on 1.2.0 were never broken, but 1.2.1 adds sentences of its own, so its catalogue revision went up and it fetches its own pack once for the language you are reading. A later release that adds no sentences keeps the revision, and then the pack on disk is reused rather than downloaded again. See [Languages](Languages).
+
+**A sortable header keeps working after you switch servers.** Every column on [Players](Players-(Vikings)) and the four on [Mods](Mods) stopped sorting the first time you moved to another realm: the header still highlighted under the pointer, the rows did not move, and only closing and reopening BakaLoader put it right. Both tables are wired once when the window opens, and switching realms handed them a fresh sort state the headers could no longer reach. That was issue 14.
+
+**The five world switches are in the app.** No build cost, Player based raids, Passive enemies, No map and Fire hazards, under the difficulty dials on [Settings](Settings-(World)), named after the key each one sets. Before this there was nowhere in the window to set one, and that lost work rather than just hiding a feature: BakaLoader clears the world's whole starting key list at every start, so a switch you had set in the game client was gone at the first BakaLoader start. They are saved with the world like the dials, they ride along with `Save Config`, and they go in at the next start. That was issue 15. See [World modifiers](World-modifiers).
+
+**A world that already had its own settings is read, not wiped.** The first time BakaLoader starts a world it has never met, it reads that world's own starting keys off the world itself and fills the dials and switches in from them, before the start. It never holds a start up and never asks, because an autostart or a scheduled restart has nobody to ask, and it says once on the World modifiers card what it brought in. A key no dial and no switch stands for, like `carryweightrate 150`, is kept, still goes out at every start, and is named on the card.
+
+**Nothing is asked of Thunderstore about BepInEx until you have said yes.** In 1.2.0 one version question still went out from each restart window whatever you had answered, because the answer was read after it. It is read first now, and without a yes the install is not read and the site is not asked anything. See [Privacy and network](Privacy-and-network).
+
+**A repair that cannot happen says so.** When a note names a BepInEx pack Thunderstore has since taken down, putting the missing files back is impossible, and that was swallowed as an ordinary "the site did not answer". It has its own row now, naming the pack this install was written from and offering the one that is served.
+
+**The row says why an install BakaLoader wrote reads as Outside.** Usually a write that did not finish its note. That fact was being sent from the first version of the row and never drawn.
+
 ## 1.2.0
 
 BakaLoader in your own language, BepInEx looked after for you, worlds you can name and copy, a settings form that says when it has something to save, and a title bar that behaves like one.

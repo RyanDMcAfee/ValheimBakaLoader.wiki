@@ -1,6 +1,6 @@
 # World modifiers
 
-The five difficulty dials Valheim offers when you create a world: combat, death penalty, resources, raids and portals. BakaLoader puts them in the app, explains every option in plain words before you pick it, and writes your choices onto the world at every start.
+The five difficulty dials Valheim offers when you create a world, and from 1.2.1 the five on and off switches beside them: combat, death penalty, resources, raids, portals, no build cost, player based raids, passive enemies, no map and fire hazards. BakaLoader puts them all in the app, explains every option in plain words before you pick it, and writes your choices onto the world at every start.
 
 They are saved per world, not per server. Two profiles pointed at the same world share the same modifiers. A change applies the next time that server starts, not while it is running.
 
@@ -34,9 +34,60 @@ The rest of the save still goes through, so the server settings are written and 
 
 ### The same dials when you found a new realm
 
-The "Found a new realm" dialog, the one that adds a server, carries the same five dials, the same lines and the same `?` panels, so a realm can be born on the settings you want rather than set to Normal and changed afterwards.
+The "Found a new realm" dialog, the one that adds a server, carries the same five dials, the same lines and the same `?` panels, so a realm can be born on the settings you want rather than set to Normal and changed afterwards. It carries the dials only. The five switches below are on the Settings screen, and a realm founded over a world that already has some keeps them.
 
 ![The Found a new realm dialog with a modifier panel open](images/forge-modifiers.png)
+
+## The five switches (new in 1.2.1)
+
+Under the dials are five on and off switches, named after the key each one sets so you can recognise the one you set in the game client or from the console:
+
+| Switch | What it does when it is on | The key it writes |
+|---|---|---|
+| No build cost | Every building piece can be put up without the materials it asks for. Crafting is not part of it: making things at a workbench or a forge is held by a separate key this switch does not set, so crafting still costs what it costs. Anything you place that the game counts as an item or a feast goes with crafting rather than with building. | `nobuildcost` |
+| Player based raids | A raid is normally picked from how far the world has got. With this on the game only sends one at a player it is a possible event for, so everybody meets the raids their own progress has unlocked instead of the world's. | `playerevents` |
+| Passive enemies | Creatures do not go after a player on their own: they do not sense one, nothing landing near them puts them on alert, and they leave what players have built alone. Hit one and it turns on you the way it always did. | `passivemobs` |
+| No map | The map is switched off for everyone on the server: no minimap in the corner and no full map to open, so people find their way by landmarks. | `nomap` |
+| Fire hazards | Fires throw cinders anywhere in the world rather than only in the Ashlands, so a fire can spread where it normally could not. A blow that is mostly fire damage also leaves the burnt drop it would leave in the Ashlands. | `fire` |
+
+They behave exactly like the dials. They are saved with the world rather than with the server, they ride along with `Save Config`, an unsaved one is marked and raises the notice at the foot of the hall, and the `Restart pending` row counts one as a change. The note under them says the last part: "switches are saved with the world, the same way the dials are, and go in the next time the server starts".
+
+Each one has a `?` beside its name, the same shared panel the dials use, holding the full sentence and the key it writes.
+
+Before 1.2.1 there was nowhere in the window to set one of these, and that mattered more than a missing control usually does. BakaLoader clears the world's whole starting key list at every start, so a switch set in the game client was wiped at the first BakaLoader start, and nothing in the app could put it back. That is issue 15. The only way through it on 1.2.0 was to type `-setkey nobuildcost` into **Additional Launch Args**.
+
+### Keys no switch stands for
+
+The game has more starting keys than these five, and the console can set any of them. A key your world carries that no dial and no switch stands for, `carryweightrate 150` for instance, is kept exactly as it is, still goes onto the command line at every start, and is named on the card:
+
+> also carried for this world: carryweightrate 150
+
+Saving the switches never touches it. That line is there so you can see that for yourself rather than having to trust it.
+
+## A world that already had its own settings (new in 1.2.1)
+
+A world made in the game client, or set from the console, carries its own starting keys and knows nothing about BakaLoader. The first time BakaLoader meets such a world it reads those keys off the world itself, before the server starts, and fills the dials and the switches in from them. It also happens the first time you look at that world on the Settings screen, which is why the dials and switches are already filled in before you have started anything.
+
+That happens whether or not anybody is at the keyboard, which is the point: an autostart, a crash relaunch and a scheduled restart have nobody to answer a dialog. So the start is never held up and nothing is asked. You are told once, on the World modifiers card, in a notice that blocks nothing. If BakaLoader closes before you open that card, the notice is not kept; the settings are still there, you simply find the dials and switches already filled in.
+
+> **This world already had its own settings**
+>
+> Testbed was set up somewhere other than BakaLoader, so its own settings were read off the world and filled in here before the server started. Nothing was cleared.
+>
+> dials: Combat: Hard, enemies hit harder · Death penalty: Casual, keep your equipped gear
+> switches on: No build cost · No map
+> also carried: carryweightrate 150
+
+Press **Got it** and it does not come back.
+
+A few things worth knowing about it:
+
+- It happens once per world, on the first meeting only. After that the dials and switches on the card are the record, and they are what every start writes.
+- A world with no starting keys imports nothing and says nothing.
+- A header BakaLoader cannot read imports nothing, writes the reason to the log, and the start goes ahead exactly as it did before.
+- Reading is all it does. The world file is opened for reading only, with sharing on, and only its header is read, so this works while the server is up and never writes a byte to a world.
+- A brand new realm founded over an existing world goes through the same import before the dialog's own choices land on top.
+- Later on, if the world's own keys and the ones saved here disagree, one line goes into the [Log](Log-(Saga)) with both lists on it. No dialog, and nothing is written from it. The check reads a world's header at most once a minute, and it says nothing at all while the profile is holding a preset rather than individual dials, because a preset cannot be spelled out as keys from this side.
 
 ## Combat
 
@@ -130,7 +181,7 @@ At every start, in this order:
 
 1. `-resetmodifiers`, always, whether or not you have set anything.
 2. Either `-preset <name>`, or one `-modifier <key> <value>` per dial you have moved off Normal. A preset wins and the two are never combined.
-3. One `-setkey <key>` per extra key saved on the world.
+3. One `-setkey <key>` per key saved on the world: each switch that is on, and every key no control stands for. A key that carries a value goes on as one quoted argument, `-setkey "carryweightrate 150"`, because the game takes the whole of the next argument and splits it itself.
 4. Your **Additional Launch Args**, verbatim, last of all.
 
 The order is not cosmetic. The game reads `-resetmodifiers`, `-preset`, `-modifier` and `-setkey` in one pass over the command line, in the order they appear on it. A reset sitting after the other flags would wipe exactly what they had just set, and the world would come up vanilla.
@@ -153,9 +204,9 @@ Sending `-resetmodifiers` first empties the world's starting key list, and the f
 
 The note under the dials is the one to remember:
 
-> BakaLoader applies these settings every time the server starts, and clears any leftover difficulty keys first. A difficulty change made with the in-game console does not survive a restart.
+> BakaLoader clears the world's whole starting key list at every start and then puts back exactly what is stored here: these dials, the five switches, and any other key the world was carrying. A world made in the game client is read once, the first time BakaLoader starts it, so what it already had is brought in rather than wiped. A change made from the in-game console after that is not stored here, so it does not survive a restart.
 
-If you set a modifier live with a console command, it holds for that session and is gone at the next start, because the start writes the app's settings over it. Change the dial and restart if you want it to stick. The same note is on the Settings screen, at the foot of every `?` panel, and in the "Found a new realm" dialog.
+If you set a modifier live with a console command, it holds for that session and is gone at the next start, because the start writes the app's settings over it. Change the dial or the switch and restart if you want it to stick. The same note is on the Settings screen, at the foot of every `?` panel, and in the "Found a new realm" dialog.
 
 ### A hand typed -resetmodifiers is dropped
 
@@ -171,7 +222,11 @@ Additional launch arguments are appended last, after the modifier flags. A secon
 
 **It said the world difficulty was not saved for this world.** The dials on screen belonged to another world, or to no world yet, so writing them would have stamped the wrong difficulty onto the world you were saving. Reopen Settings, check the dials, and save again. Everything else in that save went through.
 
-**I set a modifier with the in game console and it went away.** It did, at the next start. BakaLoader clears the leftover keys and writes your dials every time the server comes up. Set the dial instead.
+**I set a modifier with the in game console and it went away.** It did, at the next start. BakaLoader clears the leftover keys and writes your dials and switches every time the server comes up. Set the dial or the switch instead.
+
+**I turned No build cost on in the game and BakaLoader wiped it.** That was issue 15 and it is fixed in 1.2.1: the switch is on the Settings screen now, and a world BakaLoader has never started before has its own keys read off it and filled in rather than cleared. On 1.2.0 the way through was to type `-setkey nobuildcost` into **Additional Launch Args** on the Settings screen, under DIRECTORIES, and press `Save Config`.
+
+**What happens to a key that is not one of the five switches?** It is kept, it still goes onto the command line at every start, and the card names it under "also carried for this world".
 
 **Does the reset wipe my boss progress?** No. It reaches the server option keys only. Bosses you have defeated are a different kind of key and are left alone.
 

@@ -1,6 +1,10 @@
 # BepInEx
 
-**Updating to 1.2.0 changes nothing about the BepInEx you already have.** Nothing is written and nothing is replaced until you answer the question below with a yes. If you say no, or if you close the question without answering it, BakaLoader never writes to your loader at all. One request does go out whatever you answered: inside a restart window BakaLoader asks Thunderstore which BepInEx pack is current. It names the package and nothing about you or your install, and nothing is downloaded. That is a leftover in 1.2.0, and the next release asks only after a yes. That is worth saying first, because this release is the one where BakaLoader learned to look after BepInEx, and most people reading it already have BepInEx installed.
+**Updating changes nothing about the BepInEx you already have.** Nothing is written and nothing is replaced until you answer the question below with a yes. If you say no, or if you close the question without answering it, BakaLoader never writes to your loader at all.
+
+**From 1.2.1 nothing is asked of Thunderstore either, until that yes.** In 1.2.0 one request still went out whatever you had answered: inside a restart window BakaLoader asked Thunderstore which BepInEx pack was current before it read your answer. It named the package and nothing about you or your install, and nothing was downloaded, but it went out. In 1.2.1 the answer is read first, and without a yes the install is not even looked at, let alone the site asked. See [Privacy and network](Privacy-and-network).
+
+That is worth saying first, because 1.2.0 was the release where BakaLoader learned to look after BepInEx, and most people reading this already have BepInEx installed.
 
 BepInEx is the loader every Valheim mod runs under. Without it a plugins folder full of mods is a folder full of files the game never opens.
 
@@ -26,6 +30,14 @@ The row carries a version, a pill, a sentence and, in most of its states, a butt
 | **Incomplete** | `winhttp.dll is gone from this install, so BepInEx would not load. An antivirus taking that file is the usual cause.` | **Put the missing files back** |
 
 **Looked after** and **Yours to update** are the same install. Which of the two you see is your answer to the question below, read together with the Upkeep switch, and that is the whole of what the switch changes about this screen. Before you have answered, the switch reads off and the row says **Yours to update**, whatever the setting on disk happens to default to.
+
+### A write that did not finish (drawn from 1.2.1)
+
+An install BakaLoader wrote can read as **Outside**, which looks wrong and is not. The commonest reason is a write that stopped part way: the files went in and the note recording them could not be finished, so nothing on disk vouches for them. BakaLoader tries to settle that every time it reads the install, and while it cannot, a line under the row says so:
+
+> A write here did not finish and the mark it left is still on disk. BakaLoader tries to settle it every time it reads this install, so something is still holding the note beside these files, and that is why an install it wrote can read as one it did not. Stop every server on this install, close anything reading that folder, then press Update.
+
+The fact behind that line was being sent from the first version of the row and never drawn, which left the commonest way into **Outside** with nothing on screen to explain it.
 
 The version reads differently in the two cases, and hovering it says which you are looking at. On an install BakaLoader wrote, it is the Thunderstore pack version, read from the note BakaLoader leaves beside the install. Anywhere else it is the loader's own file version, and the tooltip is honest about the gap: `Nothing on disk records which pack it came in, so a pack bump cannot be seen from here.`
 
@@ -431,6 +443,16 @@ and for one that wrote nothing:
 >
 > followed by the reason, every one of which ends with the install untouched.
 
+One of those reasons is new in 1.2.1, and it is new because it used to be silent. A repair puts back files the note says are missing, and to do that it fetches the exact pack the note names. When Thunderstore has taken that pack down there is nothing to fetch, and the whole thing was swallowed as an ordinary "the site did not answer", which is deliberately not reported. So every restart asked for a pack that is not there and the install stayed broken with nothing said. It now has its own row and its own offer:
+
+> **BepInEx was left as it was**
+>
+> This install was written from BepInEx 5.4.2350, and Thunderstore does not serve that pack any more, so the files that went could not be put back. The pack it serves now is 5.4.2400, and Update takes that one instead.
+>
+> **Update to the current pack**
+
+Pressing it takes the pack Thunderstore does serve. The row on the Mods page offers the same thing: in this one state it draws an **Update** beside **Put the missing files back**, because a repair can only ever ask for the pack the note names and that pack is gone. Either press carries your answer to that question with it, and a write over an install BakaLoader did not make still asks you first.
+
 and for a write that stopped part way and was undone:
 
 > **A BepInEx write here did not finish**
@@ -445,7 +467,9 @@ A write you press is answered with a toast rather than a standing row, because y
 
 ## Questions people ask
 
-**I updated to 1.2.0 and I already have BepInEx. What just happened to it?** Nothing. Not one byte is written until you answer the question with a yes, and if you answer no, or never answer at all, BakaLoader never touches it.
+**I updated and I already have BepInEx. What just happened to it?** Nothing. Not one byte is written until you answer the question with a yes, and if you answer no, or never answer at all, BakaLoader never touches it. From 1.2.1 it does not ask Thunderstore anything either until that yes.
+
+**BakaLoader installed this BepInEx, so why does the row say Outside?** Most often because a write here did not finish and the note beside the files was never completed. The row says so in its own line now, and pressing **Update to the current pack** writes the pack again and settles it. See [A write that did not finish](#a-write-that-did-not-finish-drawn-from-121).
 
 **I installed BepInEx with Gale or r2modman. Will BakaLoader fight me for it?** No. BakaLoader reads your `doorstop_config.ini` now, sees that it points into that tool's profile folder, and leaves the install alone at every restart whatever the switch says. The row says **Another tool**. There is still a button, but it asks first and tells you it would swap the whole mod set that tool looks after.
 

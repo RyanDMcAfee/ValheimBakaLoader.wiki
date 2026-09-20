@@ -68,7 +68,9 @@ What you typed is held in the app rather than in the box, so a scan, an update o
 
 ## The table
 
-Five columns. The first four sort by clicking the header.
+Five columns. The first four sort by clicking the header, again to reverse, and a third time to go back to the table's own order.
+
+They keep working for as long as the window is open. Before 1.2.1 all four stopped the first time you switched to another server, with the header still highlighting under the pointer and the rows not moving, and only closing and reopening BakaLoader brought them back. That was issue 14, and the eight headers on [Players](Players-(Vikings)) had it too.
 
 **Name** is the mod name in bold with the author under it, both read from the folder name in `BepInEx\plugins`, or in `BepInEx\patchers` for a patcher mod. See [Patcher mods](#patcher-mods).
 

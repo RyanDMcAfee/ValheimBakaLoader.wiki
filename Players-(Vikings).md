@@ -6,7 +6,9 @@ The Players screen (Vikings) is the roster: who has ever joined, who is on right
 
 ## The table
 
-Every column sorts by clicking its header. Click again to reverse.
+Every column sorts by clicking its header. Click again to reverse, and a third time to put the table back in its own order.
+
+All eight keep working for as long as the window is open. Before 1.2.1 they stopped the moment you switched to another server: the header still highlighted under the pointer and the rows did not move, and nothing but closing and reopening BakaLoader brought the sorting back. That was issue 14, and it hit the four headers on [Mods](Mods) in exactly the same way.
 
 **Player** is the name they use in game. If BakaLoader has seen the character name it appends it in brackets. Somebody it has an id for but no name yet shows as the last four characters of their id.
 

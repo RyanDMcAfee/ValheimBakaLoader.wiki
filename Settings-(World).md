@@ -175,7 +175,13 @@ Every dial carries a line underneath describing the option you have selected, an
 
 Two options are worth knowing before you pick them. Death Penalty **Hard** deletes everything you were not wearing when you died: equipped gear still goes to the tombstone, the rest of the inventory is gone for good. **Hardcore** deletes every item and resets all of your skills, though your character itself is not deleted. The old permadeath wording is gone, because that is not what the setting does.
 
-Under the dials: "BakaLoader applies these settings every time the server starts, and clears any leftover difficulty keys first. A difficulty change made with the in-game console does not survive a restart." That reset is why lowering a dial now actually takes, instead of leaving the old setting's key behind in the world.
+**Under the dials, new in 1.2.1, are the five world switches**: No build cost, Player based raids, Passive enemies, No map and Fire hazards, named after the key each one sets. They are saved with the world exactly as the dials are, they ride along with `Save Config`, an unsaved one is marked like any other field, and each has the same `?` panel. The note under them says the rest: "switches are saved with the world, the same way the dials are, and go in the next time the server starts". Before 1.2.1 there was no way in the window to set one, and since BakaLoader clears the world's whole key list at every start, a switch set in the game client was wiped at the first start.
+
+**A key no control stands for** is kept rather than dropped. If the world carries something like `carryweightrate 150`, a line under the switches names it: "also carried for this world: carryweightrate 150".
+
+**A world BakaLoader has never met before** has its own settings read off the world itself and filled in here rather than cleared, and a notice on this card says once what came in. It happens before the first start, and it also happens the first time you look at that world on this screen, which is why the dials and switches are already filled in before you have started anything. See [[World-modifiers]].
+
+Under all of it: "BakaLoader clears the world's whole starting key list at every start and then puts back exactly what is stored here: these dials, the five switches, and any other key the world was carrying. A world made in the game client is read once, the first time BakaLoader starts it, so what it already had is brought in rather than wiped. A change made from the in-game console after that is not stored here, so it does not survive a restart." That reset is why lowering a dial actually takes, instead of leaving the old setting's key behind in the world.
 
 Every option, what it sets, and what BakaLoader does with it at start: [[World-modifiers]].
 
