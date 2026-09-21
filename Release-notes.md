@@ -2,6 +2,10 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.2
+
+Updating from inside the app works again. Since 1.2.0 a release carries language packs beside the app, and the updater took the first zip it found, which was a language pack, so hosts on 1.2.0 or 1.2.1 got a download error and stayed put. It now picks the app by name. This release carries no language packs of its own, because the words did not change since 1.2.1. See [Updating BakaLoader](Updating-BakaLoader).
+
 ## 1.2.1
 
 A language that would not load, two things people reported, and three small ones from 1.2.0.

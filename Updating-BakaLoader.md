@@ -146,7 +146,7 @@ Whether you pressed the button or an unattended run decided to install, the work
 
 1. Read both switches.
 2. Ask GitHub for the latest release and compare the tag with the running version.
-3. Take the first release asset whose download address ends in `.zip`.
+3. Take the release asset named `ValheimBakaLoader-<version>-win-x64.zip`. A release also carries the language packs, which are zips too, so a name that is not that one falls back to the first zip that does not start with `lang-`. (From 1.2.0 to 1.2.1 the updater took the first zip it found and got a language pack; that was fixed in 1.2.2.)
 4. Make `%TEMP%\BakaLoaderUpdate` and download the zip into it.
 5. Open the zip and confirm it really contains `ValheimBakaLoader.exe`.
 6. Work out the folder the running app lives in.
