@@ -145,6 +145,14 @@ BakaLoader rewrites `com.baka.commander.cfg` from your server settings every tim
 
 Letting BakaLoader look after BepInEx does not put either file at risk. That work replaces the BepInEx core and the loader files beside the server and leaves `BepInEx\config` exactly as it is, so a `[Spawning]` section you wrote by hand is still there afterwards. See [BepInEx](BepInEx).
 
+### Clearing the marks that are already out there
+
+From 1.2.3 there is a way back. `Clear cheat marks`, at the top right of the Players screen and in the [command palette](Command-palette-and-shortcuts), goes over every object in the world and takes the mark off: creatures, buildings, crafting stations, the queues in smelters and cooking stations, everything in chests, and items lying on the ground or on a stand. The server has to be empty, because a chest somebody has open will not reload its contents while they are in it.
+
+**What a player is carrying cannot be reached.** That inventory lives in their character file on their own machine, not in the world, so ask everyone to put what they are carrying into a chest before it runs and take it back out afterwards. A character the game itself has flagged for console use stays flagged; nothing here or anywhere else can clear that.
+
+The toast afterwards counts what it did: world objects, containers rewritten, items cleared. Run it again and it answers that nothing in the world carries a mark any more. Over RCON or at the server console the command is `baka_cleanse`. It needs the plugins this release ships, so restart the server once before you use it.
+
 ## Clearing the hostiles
 
 `Kill all monsters` in the [command palette](Command-palette-and-shortcuts) used to send its command the moment you pressed it. That command really does strike every hostile in every zone the server has loaded, for every player online at that moment, which is a great deal more than most people mean when they want a raid cleared off their own base.

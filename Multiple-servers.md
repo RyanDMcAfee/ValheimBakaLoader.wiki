@@ -72,6 +72,8 @@ Right click a server chip.
 
 `Duplicate…` opens the new server form seeded from this one.
 
+From 1.2.3 that form carries a switch, `Copy the world from <world>`, on by default. With it on the new realm starts with a copy of that world in its own save folder: the same map, the same buildings, the same chests, and the world's own seed, difficulty and switches come across with it. The world it was copied from is left exactly as it is. Turn the switch off and the new realm starts on a brand new, empty world, which is what `Duplicate…` always did before this and what nothing on the form used to say. A world somebody is running right now cannot be copied, because a copy taken while a server is writing to it is a copy of half a save: stop that server first.
+
 `Archive` hides it from the sidebar without deleting anything. Needs it stopped.
 
 `Delete…` opens the delete dialog. Needs it stopped.

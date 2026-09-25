@@ -146,6 +146,10 @@ If you are not sure whether the running server is behind what you saved, look fo
 
 **Why did Configs move in the sidebar?** Because it belongs beside Mods. Fitting a mod out means installing it, starting the server once so it writes its config, then editing that config, and the two halls that go with those steps had Settings and Map sitting between them. Somebody asked for this on the [Discussions board](https://github.com/RyanDMcAfee/ValheimBakaLoader/discussions/6). From 1.1.0 Configs sits directly under Mods, and Settings and Map each moved down one. Nothing was renamed and no link changed. The entry simply moved.
 
+**My players' achievements are paused and I think BakaLoader did it.** Between 1.0.9 and 1.1.2 it did: anything it spawned was marked the way the game marks a console spawn, and the game spreads that mark into stacks, into what you craft from a marked ingredient, and onto what a marked weapon kills. Nothing spawned since 1.2.0 is marked, and from 1.2.3 `Clear cheat marks` on the [Players](Players-(Vikings)) screen takes the old marks back off the world. It needs an empty server, and what a player is carrying lives on their own machine, so ask them to put it in a chest first.
+
+**A mod scan says Thunderstore could not be read, but my browser reaches the site.** BakaLoader follows the proxy settings Windows holds and a browser may not, and some networks hand out an IPv6 address that routes nowhere. Press `Test connection` in the Upkeep card on the [Dashboard](Dashboard-(Hearth)): it says which of the two switches beside it would have made the difference. See [Troubleshooting](Troubleshooting).
+
 **Where do I report a bug?** An issue on the repository with the relevant log lines, or the Discussions board.
 
 **Can I contribute code?** No, it is a solo project and does not take code contributions. Issues with a Thunderstore link, and bug reports with logs, are genuinely useful. See [For mod authors](For-mod-authors).

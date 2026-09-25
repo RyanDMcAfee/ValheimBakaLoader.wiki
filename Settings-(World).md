@@ -230,6 +230,8 @@ Each of the two has a line above it that begins **Currently**. That line is the 
 
 `Open` sits on that line rather than beside the box, because `Open` opens **that** folder. Hover it and the tooltip names the folder it is about to open.
 
+From 1.2.3 a line under the section says which of the two shapes this server is. A server with its own install and its own save folder says so: its mods and its worlds never mix with the others. The first server on a machine uses the shared install and the shared save folder, which is why both of its boxes show the defaults. See [Multiple servers](Multiple-servers).
+
 The box underneath is an **override**. Leaving it empty is normal and is what most installs look like: an empty box means "use the path on the line above". A path typed into it applies to this one server and to nothing else. `Browse` opens Windows' own picker, filtered to `valheim_server.exe` for the first box and to a folder for the second; what it finds goes into the box and waits for `Save Config` like anything you typed by hand.
 
 Under the box, while there is something in it, one line says what is actually at that path. It is never a refusal: `Save Config` saves whatever you typed either way. It is there so a path that will not work is something you find out about now rather than at the next start. What it can say:

@@ -40,6 +40,16 @@ Symptoms, likely causes and what to check. If none of this covers it, the log us
 
 **It restarts and updates mods on its own.** That is automatic mod updating on an empty server. It only ever happens with nobody online.
 
+## Thunderstore cannot be reached
+
+**A scan says Thunderstore could not be read, or the app sat there for a long time and found nothing.** Open the Upkeep card on the [Dashboard](Dashboard-(Hearth)) and press `Test connection`. It asks thunderstore.io the same questions BakaLoader asks it, one at a time: what the Windows proxy settings make of the address, whether the name resolves, whether port 443 opens, whether the secure handshake completes, and then it reads the package index three ways, the ordinary way and once with each of the two switches. The last line says which combination worked and which switch to turn on.
+
+**`Do not use the Windows proxy for Thunderstore`.** BakaLoader follows the proxy settings Windows holds, including automatic detection, and `curl` does not. A proxy entry nothing is listening on, or an automatic lookup that never answers, makes every request sit and wait while `curl` on the same machine goes straight out. With this on, BakaLoader goes straight out too.
+
+**`Connect over IPv4 only`.** Some networks hand out an IPv6 address that routes nowhere, and a connection to one hangs instead of failing. With this on, BakaLoader asks for IPv4 addresses and nothing else.
+
+Both switches are off unless you turn one on, and both apply to everything BakaLoader fetches: Thunderstore, GitHub, the language packs and BepInEx. Leave them off unless the test tells you otherwise.
+
 ## Mods
 
 **A mod is installed but is not in the list.** BakaLoader reads folders one level inside `BepInEx\plugins`. A loose `.dll` in `plugins` itself is invisible to it. Put it in a folder.

@@ -178,6 +178,12 @@ with an `Install BepInEx` button under it. See [BepInEx](BepInEx).
 
 ![The Mods screen with nothing installed](images/empty-mods.png)
 
+## When Thunderstore does not answer
+
+From 1.2.3 a scan that could not reach the site says so, instead of leaving the screen on the panel that means nothing has been scanned yet. It offers `Try again` and `Test the connection`, which opens the Upkeep card's connection test on the [Dashboard](Dashboard-(Hearth)).
+
+A scan gives up after a minute, and a failed read is remembered: the next check waits 30 seconds, then a minute, then two, five, ten and fifteen, rather than every installed mod paying for its own stalled trip to the site. Pressing `Scan Thunderstore` clears that wait and tries again straight away. On a machine that cannot reach thunderstore.io through .NET at all, this is the difference between a scan that costs seconds and one that ran for ninety minutes and found nothing. See [Troubleshooting](Troubleshooting).
+
 ## Updating
 
 `Update all (2)` asks first. The dialog is titled `Update 2 mods` and lists each one as `Therzie-Warfare  1.9.5 → 1.9.7`. If the server is running it adds:

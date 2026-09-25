@@ -2,6 +2,12 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.3
+
+A scan that could not reach Thunderstore is over in seconds instead of ninety minutes, and it says so rather than falling back to the panel that means nothing has been scanned yet. The Upkeep card has a connection test and two switches for a machine .NET cannot get out of. A server start is never held up by the BepInEx version check. `Duplicate…` copies the world it was opened from. `Clear cheat marks` takes the 1.0.9 to 1.1.2 spawn marks back off a world. See [Mods](Mods), [Troubleshooting](Troubleshooting), [Multiple servers](Multiple-servers) and [Players](Players-(Vikings)).
+
+This release carries no language packs of its own, so the new sentences are shown in English until the next release that cuts packs.
+
 ## 1.2.2
 
 Updating from inside the app works again. Since 1.2.0 a release carries language packs beside the app, and the updater took the first zip it found, which was a language pack, so hosts on 1.2.0 or 1.2.1 got a download error and stayed put. It now picks the app by name. This release carries no language packs of its own, because the words did not change since 1.2.1. See [Updating BakaLoader](Updating-BakaLoader).
