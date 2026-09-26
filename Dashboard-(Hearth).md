@@ -82,7 +82,7 @@ Two sparklines, sampled from the server process itself, not the whole machine. A
 
 ## The Upkeep card
 
-Click the header to expand it. Nine switches and one dropdown, in reading order. 1.1.0 added a switch, and 1.2.0 added another one plus the dropdown at the bottom.
+Click the header to expand it. Twelve switches, a button and one dropdown, in reading order. 1.1.0 added a switch, 1.2.0 added another one plus the dropdown at the bottom, 1.2.3 added the `Connection` block with two switches and the test button, and 1.2.4 added a third switch to that block.
 
 ![The Upkeep card expanded](images/dashboard-upkeep.png)
 
@@ -111,6 +111,16 @@ Turning that switch on is the agreement. There is no second notice anywhere, no 
 Nothing is ever installed from there on its own, and a mod you did install from there sits out `Update all`, the waiting updates count and every unattended restart. The whole of it is on [Hexium](Hexium).
 
 ![The Also check Hexium switch, between scheduled mod updates and Start with Windows](images/hexium-upkeep-switch.png)
+
+### The Connection block
+
+Under the Hexium switch is a small block headed `Connection`, new in 1.2.3. It is about how BakaLoader reaches Thunderstore, GitHub, the language packs and BepInEx, and the line under the heading says to leave both switches off unless the test tells you otherwise.
+
+`Do not use the Windows proxy for Thunderstore` sends requests straight out instead of through the proxy settings Windows holds. `Connect over IPv4 only` asks for IPv4 addresses and nothing else. Both are off until you move them, and both apply to everything BakaLoader fetches rather than to Thunderstore alone.
+
+`Test connection` asks thunderstore.io the same questions BakaLoader asks it, one step at a time, and its last line says which of the two switches would have made the difference. The whole result is written to the application log as well, so you can paste that instead of describing the card.
+
+`Detailed log` is new in 1.2.4 and is the one row here that changes nothing about how BakaLoader reaches anything. With it on, every web request writes a line when it goes out and a line when it comes back: the address and the proxy in front of it on the way out, then the status, the size of the answer and how long the answer took to start arriving, or the exception when it failed. It takes effect the moment you move it, with no restart. Leave it off unless you are chasing a problem, because the lines arrive fast. Starting `ValheimBakaLoader.exe --verbose` holds it on for the whole session whatever the switch says, and while that is in force the row is drawn on, cannot be moved, and says underneath that the command line set it. See [Troubleshooting](Troubleshooting).
 
 `Start BakaLoader with Windows` adds an entry under the Windows Run key. It is applied the moment you flip it, and it moves itself if you move the app.
 

@@ -74,6 +74,8 @@ Right click a server chip.
 
 From 1.2.3 that form carries a switch, `Copy the world from <world>`, on by default. With it on the new realm starts with a copy of that world in its own save folder: the same map, the same buildings, the same chests, and the world's own seed, difficulty and switches come across with it. The world it was copied from is left exactly as it is. Turn the switch off and the new realm starts on a brand new, empty world, which is what `Duplicate…` always did before this and what nothing on the form used to say. A world somebody is running right now cannot be copied, because a copy taken while a server is writing to it is a copy of half a save: stop that server first.
 
+From 1.2.4 the copy is written with its own world id, so the game treats it as a separate world: explored ground and the pins a player has made themselves are kept per world inside that player's own character file, and without a new id both realms would have shared them. Each player's map of the copy therefore starts blank. What somebody wrote on a cartography table is a different thing, because that lives in the world save rather than in a character file: it comes across with the copy, the [Atlas](Map-(Atlas)) on the new realm draws the same recorded ground and the same table pins as the old one, and the first player to read that table in game gets that ground back. Anything anyone does on the copy leaves the world it came from alone.
+
 `Archive` hides it from the sidebar without deleting anything. Needs it stopped.
 
 `Delete…` opens the delete dialog. Needs it stopped.

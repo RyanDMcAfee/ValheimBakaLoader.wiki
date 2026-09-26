@@ -127,6 +127,8 @@ The copy is a world in its own right the moment it lands. It is in the **World**
 
 This is the thing to reach for before you try something you might regret. Copy the world, point a realm at the copy, and let people loose on that one instead.
 
+From 1.2.4 the copy is written with its own world id, and the dialog says so before you press `Confirm`. That id is what makes the copy a separate world to the game, and the price of it is that each player's map of the copy starts blank: explored ground and the pins a player made themselves are kept per world inside that player's own character file. What was written on a cartography table is part of the world save, so it comes across with the copy and the [Atlas](Map-(Atlas)) draws it. Up to 1.2.3 the copy carried the source's id, so pointing a realm at it kept everyone's map, and that is the one thing that is different now.
+
 BakaLoader turns the copy down rather than making half of one. A world a server is running is turned down before the name box even opens, which is the refusal you are most likely to meet:
 
 > 'Default' is running this world right now. Stop the server first.
@@ -147,7 +149,7 @@ A name the box itself turns down is said under the box with the name still in it
 
 A world's name is written down twice. Once as the file or the folder it sits in, which is what the server is handed on the command line, and once inside the world's own header, which is what the game carries while it runs and what it builds the biome cache file name out of. A plain file copy would leave the second one saying the name of the world you copied from, so you would have two worlds answering to one name and sharing one cache.
 
-So the copy is not a plain file copy. BakaLoader copies the files under the new name and then rewrites the name stored inside the copy's own header, in both save formats: the pre 1.0 `.fwl`, and the `_main.N.fwl2` inside a Valheim 1.0 world folder. Every generation in a 1.0 folder is rewritten and not only the newest one, because the game can be part way through rolling one over. Everything else in the header stays exactly where it was, byte for byte, the seed above all: the seed is what makes the copy the same world.
+So the copy is not a plain file copy. BakaLoader copies the files under the new name and then rewrites two things inside the copy's own header. The first is the name, which is what the game carries while it runs. The second, from 1.2.4, is the world id, the eight bytes sitting directly behind the seed, which is what makes the copy a world of its own rather than the same world wearing two names. Both are rewritten in both save formats: the pre 1.0 `.fwl`, and the `_main.N.fwl2` inside a Valheim 1.0 world folder. Every generation in a 1.0 folder is rewritten and not only the newest one, because the game can be part way through rolling one over. Apart from those two fields the header stays exactly where it was, byte for byte, the seed above all: the seed is untouched, and it is what makes the copy the same map.
 
 Nothing takes the new name until the whole copy is finished. Every file lands under a temporary name first, the header is rewritten on that, and only then is the finished copy moved into place. A header that cannot be read stops the copy before the move, and the temporary files go with it, so that refusal leaves the worlds folder exactly as it found it.
 

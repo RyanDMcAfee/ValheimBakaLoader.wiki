@@ -2,6 +2,12 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.4
+
+`Detailed log`, a third switch in the Upkeep card's connection block, writes a line into the application log when a web request goes out and a line when it comes back, so a machine that cannot reach Thunderstore can be read rather than guessed at; `ValheimBakaLoader.exe --verbose` does the same for one session. A duplicated world is given its own world id, so the copy is a separate world to the game instead of the same one under another name. A mod scan that could not reach the site keeps your mod table on screen, marks the Status column `Not checked` instead of reading level, and says in a toast and in the Saga log which kind of failure it was and how long BakaLoader will leave the site alone. `Clear cheat marks` runs in slices on a big world, so the server keeps ticking while it works and the window waits for the counts instead of looking as though nothing came back. See [Troubleshooting](Troubleshooting), [Dashboard](Dashboard-(Hearth)), [Multiple servers](Multiple-servers), [Mods](Mods) and [Players](Players-(Vikings)).
+
+This release carries language packs for Japanese, Russian, Simplified Chinese and Traditional Chinese. Every other language shows the new sentences in English until a pack is cut for it.
+
 ## 1.2.3
 
 A scan that could not reach Thunderstore is over in seconds instead of ninety minutes, and it says so rather than falling back to the panel that means nothing has been scanned yet. The Upkeep card has a connection test and two switches for a machine .NET cannot get out of. A server start is never held up by the BepInEx version check. `Duplicate…` copies the world it was opened from. `Clear cheat marks` takes the 1.0.9 to 1.1.2 spawn marks back off a world. See [Mods](Mods), [Troubleshooting](Troubleshooting), [Multiple servers](Multiple-servers) and [Players](Players-(Vikings)).

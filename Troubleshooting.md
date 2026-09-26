@@ -50,11 +50,17 @@ Symptoms, likely causes and what to check. If none of this covers it, the log us
 
 Both switches are off unless you turn one on, and both apply to everything BakaLoader fetches: Thunderstore, GitHub, the language packs and BepInEx. Leave them off unless the test tells you otherwise.
 
+**The test itself goes into the log.** Every time you press `Test connection` the whole result is written to the application log as one line: each step with whether it worked and how many milliseconds it took, then the verdict both as its short name and as the sentence the card shows. So you can paste the log instead of describing the card.
+
+**`Detailed log`.** The third switch on that card, and the only one that changes nothing about how BakaLoader reaches the internet. With it on, every web request BakaLoader makes writes a line when it goes out and a line when it comes back, the connection test's own four reads included: the address and the proxy in front of it on the way out, then the status, the size of the answer and how long the answer took to start arriving, or the exception when it failed. With `Connect over IPv4 only` on there is a third line for the address that was actually dialled. No header, no body, no query string and no webhook key goes in with any of them. It is off by default and worth turning on only while you are chasing a problem, because the lines arrive fast on a busy install. There is more on it under [Reading the app log](#reading-the-app-log) further down this page, and a short answer in the [FAQ](FAQ).
+
+**A scan says the site could not be read and names a reason.** Since 1.2.4 the failure panel says what kind of failure it was, in words: the site did not answer in time, the connection could not be opened, the secure handshake did not complete, the answer could not be read, the site answered with something that was not its package list, or another scan was already holding its turn. Under that it says how long BakaLoader will leave the site alone before it asks again. That wait is worded from the moment the site can next be asked, each time the panel is drawn, and once that moment has passed the line says the site can be asked again. It does not tick down on its own while you sit and watch it, and coming back to the Mods hall does not refresh the panel: opening the hall starts a scan straight away, which asks the site again without waiting it out. Pressing `Try again` does the same.
+
 ## Mods
 
 **A mod is installed but is not in the list.** BakaLoader reads folders one level inside `BepInEx\plugins`. A loose `.dll` in `plugins` itself is invisible to it. Put it in a folder.
 
-**A mod shows `-` in the Latest column.** The scanner could not match the folder name to a Thunderstore package. Usually a renamed folder. It has to be `Author-ModName`. See [How mods are matched and updated](Mods-matching-and-updates).
+**A mod shows `-` in the Latest column.** Look at the Status column beside it first. `Not checked` on every row means the scan never reached Thunderstore, so nothing is known about a newer version of anything. Your own rows are kept, so nothing is drawn over them: a toast says the site was not read, and the [Saga log](Log-(Saga)) carries the whole reason. Press `Scan Thunderstore` again once the connection is sorted. On a single row with the rest checked, the scanner could not match the folder name to a Thunderstore package. Usually a renamed folder. It has to be `Author-ModName`. See [How mods are matched and updated](Mods-matching-and-updates).
 
 **An update failed on a locked file.** The server was running and had the DLL open. Stop it and try again.
 
@@ -193,6 +199,36 @@ Then there is a second reason for an empty looking table, and it is the intended
 `ServerLogs-<profile>-<stamp>.txt` is one server session, named for when it started. This is the one for a problem with the server, and the one to attach to an issue about a crash.
 
 Every line is timestamped and tagged with its severity. BakaLoader's own lines are prefixed with the part that wrote them, like `[BakaLoader]`, `[Thunderstore]` or `[Herald]`.
+
+The first line of every session says how much detail the log is going to carry and why. It reads `Log level Debug` on an ordinary launch, `Log level Verbose (Detailed log is on)` when the switch is on, and `Log level Verbose (--verbose)` when the command line set it.
+
+### Turning on the detailed log
+
+Two ways, and either one is enough.
+
+**The switch.** `Detailed log` sits on the Upkeep card on the [Dashboard](Dashboard-(Hearth)), under the two connection switches. It takes effect the moment you move it, with no restart, and the log says which way it went: `Log level Verbose (Detailed log turned on)` or `Log level Debug (Detailed log turned off)`.
+
+**The command line.** Start `ValheimBakaLoader.exe --verbose` and the detailed log is on for the whole session whatever the switch says. Use this when the thing that will not work is the window itself, or when you want one detailed session without changing a saved setting. While it is in force the switch on the card is drawn on, cannot be moved, and says underneath that the command line set it; your saved preference is left exactly as it was.
+
+With it on, a request looks like this:
+
+```
+[21:04:17.882] [VER] HTTP GET https://thunderstore.io/c/valheim/api/v1/package-listing-index/ via direct
+[21:04:18.113] [VER] HTTP 200 https://thunderstore.io/c/valheim/api/v1/package-listing-index/ 1,204 bytes 231 ms to headers
+```
+
+Two lines, one for the request going out and one for the answer coming back. The milliseconds on the second one are the time to the ANSWER's headers, not to the end of its body: the body is read after that, and for the big reads the body is most of the wait. The full package listing writes its own start and finish lines with the whole body's size and time on them, which is the pair to read when a big download is what is slow.
+
+and one that did not work looks like this:
+
+```
+[21:09:02.401] [VER] HTTP GET https://thunderstore.io/c/valheim/api/v1/package-listing-index/ via http://proxy.example:8080
+[21:09:22.405] [VER] HTTP FAILED https://thunderstore.io/c/valheim/api/v1/package-listing-index/ after 20,004 ms: TaskCanceledException: The operation was canceled.
+```
+
+The address is written as the scheme, the host and the path, and nothing else: no header values, no request or response bodies, and no query string, because a query string can carry a search term or a token you did not choose to publish. One path is read for a secret before it is written: a Discord webhook keeps the key to your channel inside its address rather than in the query, so the line names the channel's number and writes `(the webhook key)` where the key would have been. That is what makes this file safe to attach to an issue. With `Connect over IPv4 only` on, the send line ends `, IPv4 only` and the address that was actually dialled is written beside the connect time. The full package listing, which is the one read that can take minutes and be a hundred and fifty megabytes, adds three lines of its own: when the read started, when nothing had arrived for a while, and what the whole body came to in bytes and milliseconds.
+
+Turn it back off when you are done. It is a lot of lines.
 
 For a quick copy without opening a file: filter the Log screen, search for what you need, and press `copy`. It copies exactly what is visible.
 
