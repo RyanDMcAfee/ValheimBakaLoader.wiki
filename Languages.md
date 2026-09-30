@@ -66,7 +66,7 @@ Packs that a native speaker has been through do not carry the mark.
 
 The globe changes **your** interface. The people on your server never see it.
 
-What they do see is the restart countdown in the game chat, and what your Discord channel sees is the status post and the event posts. Those have a setting of their own: **Messages to players**, in the Upkeep card on the Dashboard, right under Show Norse names.
+What they do see is the restart countdown in the game chat, and what your Discord channel sees is the status post and the event posts. Those have a setting of their own: **Messages to players**, on the Settings screen's [App tab](Settings-(World)#the-app-tab), right under Show Norse names. It was in the Dashboard's Upkeep card before 1.2.6.
 
 It offers **Same as the interface**, which is the default, **English**, and every language you have a pack for. English is always in the list because it is built into the app rather than downloaded, so you can write to your players in English while your own window is in Japanese without installing anything. Set it to Japanese and the countdown your players read is Japanese while your window stays in English, or the other way round. The two choices are independent because they are two different audiences.
 
@@ -103,11 +103,15 @@ A pack can only publish a face under a family name the stylesheet actually asks 
 
 Every BakaLoader release from 1.2.0 on publishes a file called `lang-manifest.json` alongside the app. It lists each language with its pack's address, its size, its checksum, how many sentences it carries and how many of those are translated.
 
-BakaLoader asks for the manifest when **you** open something that is drawn from it. There are two such places: the globe menu, and the Upkeep card, because the **Messages to players** list is built from the same answer. Opening either one is you asking out loud. A window that merely started asks for nothing, and neither does one sitting on the Dashboard with Upkeep shut.
+BakaLoader asks for the manifest when **you** open something that is drawn from it. There are two such places: the globe menu, and the Settings screen's App tab, because the **Messages to players** and **Interface language** lists on it are built from the same answer. Opening either one is you asking out loud. A window that merely started asks for nothing, and neither does one standing on any other screen.
 
 Opening either of those asks whatever **Check for BakaLoader updates** is set to. That switch governs what BakaLoader does on its own account, and a menu you opened is not that. It is the same rule the update check follows: the switch stops the unattended request, never the one you made.
 
 The address of a pack comes out of the manifest. BakaLoader never builds one itself, which is what makes it impossible for a typo in a version number to turn into a request for a file that does not exist.
+
+Which release the manifest is read from matters, and from 1.2.6 it is chosen more carefully. The rule has always been "the release page for the version you are running, and failing that the newest release at or below it that carries packs". A tag the version comparer could not read used to pass the second half of that, because "unreadable" and "older than you" answered the same number, so one release tagged `nightly` could have become the release every digest, address and folder name in this flow was read from. An unreadable tag is now excluded rather than included, and a four component tag like `v1.2.9.0` is read as the version it is rather than as nothing. The release list is also asked for a page at a time: one bare request is answered with thirty releases and no hint that there are more, and this lookup reaches DOWN past the version you are on, so a pack published on release thirty-one would one day have been invisible.
+
+A pack that names a minimum app version BakaLoader cannot read is refused rather than installed. The gate had always compared versions rather than text, which is right, but an unreadable answer is not a comparison that came out favourably: it is a field this app cannot honour, and on a document fetched from the internet the safe answer is no.
 
 There is one other time a pack is fetched without you pressing anything. If you were reading Russian, and BakaLoader updates itself, and no Russian pack for the new version is on your machine yet, it quietly fetches one in the background. That is governed by **Check for BakaLoader updates** in Upkeep: with that switch off, nothing is fetched on BakaLoader's own account, and the globe menu says so in a footer note. You can still download a pack by pressing it, because that is you asking.
 
@@ -132,6 +136,12 @@ When BakaLoader updates itself, the pack you have was cut for the version before
 If a new pack is published for the new version and nothing in the sentences actually changed, BakaLoader copies the pack you already have to the new version rather than downloading it again. A patch release usually costs you nothing.
 
 Old packs are tidied up on start. The newest two versions of each language are kept, plus whichever one the running version needs, and fonts nothing refers to any more are deleted with them.
+
+## What the Log says, and why it stays English
+
+The Saga log is English on every install, whatever language you picked. That is a decision rather than a gap: a log line is a record of what happened on this machine, and when you paste it into an issue or hand it to somebody who is helping you, it should read the same for them as it does for you. The server writes its own lines in English too, so a log half in one language and half in another would be harder to read than one that is all in English.
+
+The window's own sentences are the ones that follow your language: the labels, the toasts, the dialogs, the notes under the switches and the condition bar across the top.
 
 ## Why the window is never written in English first
 

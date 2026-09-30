@@ -86,6 +86,8 @@ The box beside Amount changes its label with whatever you picked. A creature get
 
 The list is not a fixed vanilla list. A small plugin BakaLoader installs reads the game's own object database at runtime and writes out everything it finds, mods included. So a modded sword your players lost to a bug is in the picker under its real name. If that plugin could not be installed, the picker falls back to a bundled vanilla list and modded items are missing.
 
+That list is written into the realm the plugin ran in, so a realm that has never been started does not have one yet. From 1.2.6 the picker says so, at the top of the list: only the items the game itself ships are there, and starting the server once fills it with whatever its mods add. Before that it said nothing, and worse: a new realm was provisioned holding a COPY of the other realm's list, so the picker offered mods this realm does not have and the spawn was accepted for a prefab the running server has never heard of. A realm switch used to keep the previous realm's list in memory for the same reason, and a spawn is checked against the realm it is on now. See [Multiple servers](Multiple-servers).
+
 Spawned items are not marked as cheated. See [The cheat mark](#the-cheat-mark).
 
 ### What actually arrives
@@ -149,7 +151,13 @@ Letting BakaLoader look after BepInEx does not put either file at risk. That wor
 
 From 1.2.3 there is a way back. `Clear cheat marks`, at the top right of the Players screen and in the [command palette](Command-palette-and-shortcuts), goes over every object in the world and takes the mark off: creatures, buildings, crafting stations, the queues in smelters and cooking stations, everything in chests, and items lying on the ground or on a stand. The server has to be empty, because a chest somebody has open will not reload its contents while they are in it.
 
-**What a player is carrying cannot be reached.** That inventory lives in their character file on their own machine, not in the world, so ask everyone to put what they are carrying into a chest before it runs and take it back out afterwards. A character the game itself has flagged for console use stays flagged; nothing here or anywhere else can clear that.
+**What a player is carrying cannot be reached from the server.** That inventory lives in their
+character file on their own machine, not in the world. Two ways round it. Ask everyone to put
+what they are carrying into a chest before it runs and take it back out afterwards, which has
+always worked. Or, from 1.2.6, hand them the [client companion](Client-companion): a small
+plugin they drop into their own BepInEx folder that clears the marks off their character once,
+by itself, the next time they load it. A character the game itself has flagged for console use
+stays flagged; nothing here or anywhere else can clear that.
 
 The toast afterwards counts what it did: world objects, containers rewritten, items cleared. Run it again and it answers that nothing in the world carries a mark any more. Over RCON or at the server console the command is `baka_cleanse`. It needs the plugins this release ships, so restart the server once before you use it.
 
@@ -160,6 +168,31 @@ You press the same button and read the same toast. What changed is underneath: `
 The button greys out while the window is waiting, and so does the `Clear cheat marks` row in the command palette, because on a big world nothing else on screen moves for a while and the obvious thing to do is press it again. If you do reach it anyway, it says a cleanse is already running instead of answering with nothing. A second sweep over the same snapshot would count every mark twice, so the plugin refuses one as well: send `baka_cleanse` a second time from the console or from another tool while one is walking and it answers `Cleanse is already running: N objects still to check.`, and the window says the same thing back to you rather than treating it as a result. That holds whichever plugin started the sweep, so a cleanse typed at the server console and one started from the app cannot run over each other.
 
 Two endings are worth knowing about. If somebody connects while it is running, the sweep stops where it is rather than carrying on around them, reports what it cleared so far, and asks you to run it again on an empty server. And if it is still going after ten minutes the window stops waiting and says so: nothing has gone wrong, the sweep is on the server and will finish, and its counts go to the server log and to `baka_cleanse_status`. If the server stops answering while the window is waiting, the window stops waiting there and then and says the server went rather than pretending the sweep is still walking; if it comes back up and answers that nothing is running, the sweep went down with it and wants running again on an empty server.
+
+### Arming it for the next quiet moment
+
+The button needs you at the window at a moment when nobody is playing, and on a server people
+actually use that moment is four in the morning. From 1.2.6 there is a switch beside it:
+`Clear cheat marks when the realm is next empty`.
+
+Turn it on and leave it. BakaLoader watches the player count, and when the realm has been empty
+for a minute it runs the same sweep the button runs, poll and counts and all, writes what it
+cleared into the [Saga log](Log-(Saga)), shows you the counts if the window is open, posts them
+to Discord if the [Herald](Discord-(Herald)) is on, and then turns itself off. One shot: it does
+not arm itself again, because a sweep that ran every night would be work over a world that is
+already clean.
+
+A minute, not ten, and for one reason: the only thing the wait is there for is to let a player
+who is mid-disconnect finish leaving, because the server drops a peer a few seconds after their
+client does and a sweep fired on the same tick would be refused for somebody who has already
+gone.
+
+It is a setting on the realm you are standing on, so it survives closing BakaLoader and each
+realm has its own. Switching realm redraws it from that realm's own answer. If the sweep is
+turned away because somebody walked back on in the meantime, the switch **stays on** and waits
+for the next empty moment, which is exactly what you asked it for; anything else puts it down,
+including a sweep that is still walking when the window stops waiting, because that one is work
+in progress and will finish on the server.
 
 ## Clearing the hostiles
 

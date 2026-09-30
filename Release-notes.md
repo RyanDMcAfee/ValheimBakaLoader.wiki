@@ -2,6 +2,251 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.6
+
+1.2.5 was never published on its own, so everything it fixed is in this release too and its
+notes are folded in below.
+
+**The "BepInEx was left as it was" bar is said once per fact rather than once per launch.** A
+scheduled restart window asks BepInEx whether there is anything to do every time it runs, and on an
+install whose loader BakaLoader did not put down every one of those windows declines for the same
+reason. The bar stood up again after every launch, about a decision you had already taken, with two
+buttons beside it that did the same thing. Closing it writes the fact down now, so that same fact
+never comes back; a NEW fact (a different reason, a new pack, a write, a failure) is still said
+once, properly. The line in the log follows the same rule: Information the first time a realm ends a
+window on a reason, Debug for every window after that which ends the same way. And the four reasons
+a press cannot help with carry the wiki link inside the sentence and one button, Close. See
+[BepInEx](BepInEx).
+
+**Every switch in the window can be reached from a keyboard.** They answered a mouse and nothing
+else, which is a whole class of host who could not move a single one of them. Tab reaches them,
+Enter and Space move them, each one shows that it is focused, and each one tells a screen reader
+what it is and which way it is set.
+
+**The log is readable again.** `RCON connected` was written on every one of the poller's
+re-connects, which on a machine that leaves a world up all evening was nearly the whole
+application log; it is one line per change of state now, with a `RCON lost` line when a
+connection goes away. Every name and path in a log line had a second set of quotation marks
+wrapped around it. The connection test printed the raw name of its verdict sentence instead of
+the sentence. The routine language pack check wrote a red failure line for the 404 it expects
+from a release page that is not up yet, and said nothing about the fallback that works. A
+realm switch claimed to read the community listing when it had reused the one already held.
+See [Troubleshooting](Troubleshooting).
+
+**A new realm gets a password of its own.** The forge has a `Realm password` box, required,
+with a `Roll one` button beside it, and a `List in the community browser` switch that is off
+and stays off however the realm you are standing on is set. Before this the form asked for
+neither, and the new realm silently inherited both from whichever realm you happened to be
+standing on: a realm founded from a listed one went up listed, on a password nobody had been
+told, sharing an RCON secret with its parent. The RCON password is generated fresh for every
+new realm. `Duplicate…` has its own heading and its own button now, shows the source realm's
+password and listing filled in, and asks whether the world can be copied when the dialog
+opens rather than failing at the end. An empty realm name says `Give the realm a name.` under
+the box. See [Multiple servers](Multiple-servers).
+
+**The two cards you look at first tell the truth after a realm switch.** World saves keeps its
+write times per realm, so the time beside `last rune-check` and the chart under it are always
+the same realm's and always agree; a realm that has never saved says so in both halves.
+Uptime is counted from the moment the server process came up rather than from the moment the
+window first looked at it, so a world that has been up all evening reads that way after a
+switch. The Mods card counts the mods on disk, so it is filled in before you have opened the
+Mods screen on that realm. See [Dashboard](Dashboard-(Hearth)).
+
+**A mod download is now really held to what the site published.** The size check added earlier in
+this release read a field the package page does not carry, and the package page is the address
+BakaLoader asks first on every ordinary install and update, so in practice nothing was ever
+compared and a damaged archive still went over a working mod. The size lives on the community
+listing instead, so the listing is now asked what the version the page named weighs, and the
+answer is used only when it is that very version. A download that comes up short leaves the mod
+folder exactly as it was, and when neither address published a size the log says what came down
+was checked against nothing. See [Mods](Mods).
+
+**A restart step that runs out of time is stopped, not walked away from.** The ceiling on the two
+restart window steps stopped the waiting and let the work carry on, so the server was started
+over the folders that work was still emptying and refilling, and a library the server had just
+loaded could not be replaced. The step is told to stop now, it stops between mods and before any
+folder is touched, and the relaunch waits for it to let go of the install. Everything already
+replaced stays replaced. See [Troubleshooting](Troubleshooting).
+
+**The launch's self-update has a clock that fits the download inside it.** The step was held to
+the ordinary forty five seconds while the release zip it fetches is allowed far longer, so on a
+slow line the step was given up on every time: the window opened with nothing staged, the work
+behind it carried on and armed the update watchdog anyway, and the watchdog could then do nothing
+but wait for an app that was not closing and give up. Every launch fetched the whole zip again.
+The step now gets the time the download is allowed, and staging refuses itself outright once the
+windows are up, because the swap works by closing the app and an open window may be holding a
+live server. An update that arrives too late goes in at the next launch.
+See [Updating BakaLoader](Updating-BakaLoader).
+
+**A world whose files disagree with its own index says so.** A 1.0 world writes an index
+naming every chunk file and how many objects each holds. When a file holds fewer than its own
+index claims, the world has lost the difference, and BakaLoader now names the files and both
+counts in front of a start and on the Settings screen, and points at the backups. It is a note
+and never a refusal: the world still loads and the start goes ahead once you have read it.
+See [Worlds, backups and restore](Worlds-backups-and-restore).
+
+**Removing a mod is refused while a server is up.** Windows will not let a plugin that is
+loaded be deleted, so the folder came half away and the install was left in a state nobody
+asked for. It was a warning you could walk past; it is a refusal with a reason now. See
+[Mods](Mods).
+
+**Smaller things.** `Scan Thunderstore` reads `Scanning…` and is disabled while a scan is
+out, and a press that arrives while one is running is answered instead of swallowed. A
+language pack cut for an older release is used rather than left on the shelf, and the globe
+menu says which version it came from and that the newer sentences read in English until a pack
+for this version is out. The config list grows with the window and every row carries its full
+file name as a tooltip. The `Possibly outdated` column folds away when no row has anything to
+put in it. Every dropdown is drawn in the dark theme instead of the system light one. A Saga
+filter that hides every line says `No lines match` and offers a button that shows them all
+again. `Share anonymous usage stats` has a paragraph under it saying exactly what is sent, how
+often, and that turning it off sends nothing.
+
+**Every download now carries its own clock.** A site that answers its headers and then stops
+sending was not covered by anything: the five minute ceiling BakaLoader set is released the
+moment the first line comes back, so a stalled body simply never ended. The worst of it sat on
+the splash screen, because the self-update check is one of the steps the window waits for: no
+window, no server, and nothing to do but end the app from Task Manager. Every download in the
+app is held to three clocks now, a wait for the headers, a wait for the whole body, and a
+window with nothing arriving in it, and the last of those starts again on every byte, so a
+large pack on a slow line is never cut off for being slow. Each launch step has its own
+deadline too, so a step that runs over writes one line and the window opens without it. A
+scheduled restart's loader step and mod step are given the same treatment: the world comes back
+up with what is on disk rather than staying down. The second mod site's index read is bounded,
+and so is the wait for its turn, so a scan that cannot reach it costs seconds instead of the
+rest of the session. `Install the mods BakaLoader needs` goes out on the app's own client, so
+the Connection card's two switches and the Detailed log reach it, and it writes to a file under
+a size limit instead of holding the whole download in memory. See
+[Troubleshooting](Troubleshooting).
+
+**A damaged download is never installed.** GitHub publishes the size of every file on a
+release, and BakaLoader read that number and did nothing with it. A self-update zip that
+arrived short passed the only check there was, the watchdog unpacked it, and the app that came
+back could not load its own library: the window never reappeared. The bytes are now counted
+against the published size, and against the release's digest where there is one, and a download
+that does not match is refused with the version you are on left exactly as it was. The button
+says so in its own words rather than "BakaLoader is already on the newest release it can see",
+which was a false statement about your machine and contradicted the pill beside it. The
+watchdog reads whether the copy worked, puts the old files back when it did not, and leaves a
+line BakaLoader reports the next time it starts. A Thunderstore mod is held to the size the
+site published before its folder is replaced, the way a Hexium download always was. A failed
+install says what stage it failed at instead of handing you a zip-internals sentence and a link
+to a page that has nothing to tell you. See [Updating BakaLoader](Updating-BakaLoader) and
+[Mods](Mods).
+
+**A four-part version tag no longer switches updating off.** One release tagged `v1.2.9.0`
+would have told every host it was already up to date, forever, and written the same claim into
+the log, because the comparer the self-updater used cannot read a fourth number and answered
+"unreadable", which fell into the same branch as "nothing newer". BakaLoader already ships a
+comparer the mod side has always used that reads that shape, and the self-updater and the
+language pack lookup use it now. A tag that is genuinely not a version is still not one, and it
+is excluded from the pack lookup rather than treated as older than you: a release tagged
+`nightly` used to be able to become the manifest every digest and address in that flow was read
+from. A language pack that names a minimum app version BakaLoader cannot read is refused rather
+than installed. The release list is asked for a page at a time, so a pack published on an older
+release than the last thirty is still found. See
+[Updating BakaLoader](Updating-BakaLoader) and [Languages](Languages).
+
+**A realm switch no longer carries the previous realm's work into the next one.** The Configs
+screen kept the file you had open and its unsaved text while the list redrew for the new realm,
+so one press of `Save` wrote the previous realm's file into this realm's folder with nothing
+said. The difficulty dials were remembered by the world's NAME alone, so a set you had
+abandoned on one realm rode into a realm with a world of the same name, was shown as saved, and
+was written by that realm's `Save Config`. Both are fixed at the source and both are refused a
+second time on the way out: a save names the realm it was read from and the host side turns
+down a write for any other. A switch away from unsaved work in the Settings screen or the
+Configs screen now asks first instead of throwing it away while the unsaved band was still up.
+And six things that only misled: a mod scan still running lands its rows on the realm it was
+for, an `Update all` on one realm no longer freezes another realm's Mods screen, a cleanse no
+longer refuses every other realm's `Cleanse` button, a dismissed mod-updates bar no longer
+suppresses the next realm's, and a failed scan's sentence no longer tells the next realm
+Thunderstore could not be read for a scan it never ran. See
+[Configs](Configs-(Runes)), [Settings](Settings-(World)) and [Multiple servers](Multiple-servers).
+
+**A new realm is born with its own facts.** A realm provisioned with no mods inherited the
+other realm's item list, so the spawn picker offered mods it does not have and the spawn was
+accepted for a prefab the server has never heard of. A realm writes its own list at its first
+start, and until it has the picker says so. Switching to a realm that has never started drops
+the previous realm's list rather than keeping it, and a spawn is checked against the realm it
+is on. Turning `Give it its own save folder` off while standing on an isolated realm used to
+point the new realm at THAT realm's private folder, which is neither its own nor the shared
+one: the worlds mingled, the note claimed they never would, and afterwards neither realm could
+be deleted with its files. Off now means the shared folder, and a realm pointed at another
+realm's folder is warned about whether or not the two share a world name. The Barrow shows the
+first realm's worlds as claimed and as raiding when they are, and does not offer a `Delete` the
+host side would refuse. The note under the Directories boxes speaks about the install and the
+save folder separately, because either can be this realm's own on its own. An isolated realm no
+longer gets a copy of the base install's loader backup folder or its loader log. See
+[Multiple servers](Multiple-servers) and [Worlds, backups and restore](Worlds-backups-and-restore).
+
+**Clear cheat marks can wait for a quiet moment.** The button needs you at the window when
+nobody is playing, and on a server people use that moment is four in the morning. A switch
+beside it, `Clear cheat marks when the realm is next empty`, arms the same sweep and leaves it:
+BakaLoader watches the player count, runs it once the realm has been empty for a minute, writes
+the counts to the Saga, shows them if the window is open, posts them to Discord when the Herald
+is on, and turns itself off. It is a setting on that realm, so it survives closing the app, and
+somebody walking back on leaves it armed for the next empty moment rather than spending it. See
+[Players](Players-(Vikings)).
+
+**A client companion for what the server cannot reach.** A player's inventory lives in their
+character file on their own machine, so no sweep on the server will ever take a mark off
+somebody's axe. `BakaLoaderUncheat` is a small plugin they drop into their own BepInEx folder: it
+runs once per character, clears the marks, writes one line saying what it did, and never runs for
+that character again. It ships as its own download beside BakaLoader, in the Thunderstore layout.
+See [Client companion](Client-companion).
+
+**Text size, and every word in the window measured for contrast.** `Text size` on the Settings
+screen's new App tab offers Normal, Large and Extra large, zooms the whole window including the
+map's own labels, takes effect at once and raises the window's smallest size to match. And five
+of the colours words are drawn in were under the accessibility floor on the lighter cards, one of
+them everywhere: the second reading tier, the quietest one, the blue, the red and the bronze a
+rune beside a card heading used are all lifted, every ten pixel size carrying words came up to
+eleven, and the whole thing is measured on every build rather than looked at. See
+[Settings](Settings-(World)#the-app-tab) and [Map](Map-(Atlas)).
+
+**The Dashboard's Upkeep card is about updates again.** It had grown to twelve switches, a button
+and a dropdown, so a host opening it to look for an update read past the Windows proxy, the
+detailed log, the startup entry and the interface language first. Upkeep keeps the five rows that
+are about keeping something current; the three connection switches and the test are their own
+`Connection` card beside it, folded by default; and `Start BakaLoader with Windows`,
+`Start minimized`, `Share anonymous usage stats`, `Show Norse names` and `Messages to players`
+are on a new `App` tab in the Settings screen with the interface language and `Text size`. Every
+one of them keeps its name and does exactly what it did. See
+[Dashboard](Dashboard-(Hearth)) and [Settings](Settings-(World)).
+
+**The anonymous beat says which parts of the window get used.** Beside the three fields it has
+always sent, it now carries how many times each command was pressed since the last beat, counted
+per realm under a one way key. Counts and nothing else: a number of kicks and never a name, never
+an argument, and never the realm's own name. The same switch turns off the counting as well as
+the sending. See [Privacy and network](Privacy-and-network).
+
+**Smaller things, second batch.** The time beside `last rune-check` is written in the same
+notation as every other time in the window. The world integrity check runs under a clock and its
+answer is remembered until the save is written to, so it can never hold a start for long. The
+`Possibly outdated` column is decided by the whole mod list rather than by whatever a search has
+narrowed it to, so it stops appearing and disappearing as you type. An RCON connection that
+cannot be made writes one warning rather than one per attempt. A failed outbound call records
+the kind of failure and the reason underneath it rather than the clock's own sentence about
+itself. A partial download left in the temp folder by a failed `Install the mods BakaLoader
+needs` is cleared rather than left there, and that install is held to the size and the digest
+Thunderstore published, the way the update path beside it already was. The webhook post and the
+anonymous beat each carry a clock of their own rather than running on the hundred seconds
+HttpClient defaults to, and the steamcmd installer download goes to a file under a cap instead of
+into one unbounded byte array. Every failure path in the self-update watchdog now puts the old
+files back, writes down why, and starts the copy of BakaLoader that was there, including the
+three that used to leave a host with no BakaLoader and nothing to read. A language pack whose
+manifest names an unreadable minimum version says the manifest is damaged instead of telling you
+your BakaLoader is too old, which it is not.
+
+This release carries language packs for Japanese, Russian, Simplified Chinese and Traditional
+Chinese, and the client companion as a second download. Every other language shows the new
+sentences in English until a pack is cut for it.
+
+## 1.2.5
+
+`Start BakaLoader with Windows` writes only the entry for your own account, and a save of any other switch on the Upkeep card writes nothing to the Windows registry, which also ends the `Could not read the startup entry under HKEY_LOCAL_MACHINE` line that filled the application log; a launch from a folder the app has been moved into puts the old entry right on its own, and writes it again when it has gone missing altogether. An entry left in the machine wide key by an elevated run gets a note under the switch saying how to take it away, because until now turning the switch off left BakaLoader starting with Windows and said nothing. Five more notes join it: a machine wide entry naming a different copy, your own entry naming another copy that is still installed, which BakaLoader leaves alone because choosing between two copies is yours to make, that same entry of yours left standing beside a machine wide entry for the copy you are in because Windows refused to remove it, a write Windows refused outright, and your own entry still standing with the switch off, which a removal Windows refused leaves behind and which used to let BakaLoader go on starting itself in silence. Every one of them is worked out again each time the card opens, and when the machine wide key and your own account are both wrong the two notes stand together rather than the first hiding the second. Your own account's entry is written and kept right whatever that machine wide one names, so the copy you are in starts as well. Opening the Mods screen, switching realm and the re-scan after an install no longer walk past the wait a failed scan sets, so only `Scan Thunderstore` and `Try again` ask the site again inside it. See [Troubleshooting](Troubleshooting), [Dashboard](Dashboard-(Hearth)), [Settings reference](Settings-reference) and [Mods](Mods).
+
+This release carries language packs for Japanese, Russian, Simplified Chinese and Traditional Chinese. Every other language shows the new sentences in English until a pack is cut for it.
+
 ## 1.2.4
 
 `Detailed log`, a third switch in the Upkeep card's connection block, writes a line into the application log when a web request goes out and a line when it comes back, so a machine that cannot reach Thunderstore can be read rather than guessed at; `ValheimBakaLoader.exe --verbose` does the same for one session. A duplicated world is given its own world id, so the copy is a separate world to the game instead of the same one under another name. A mod scan that could not reach the site keeps your mod table on screen, marks the Status column `Not checked` instead of reading level, and says in a toast and in the Saga log which kind of failure it was and how long BakaLoader will leave the site alone. `Clear cheat marks` runs in slices on a big world, so the server keeps ticking while it works and the window waits for the counts instead of looking as though nothing came back. See [Troubleshooting](Troubleshooting), [Dashboard](Dashboard-(Hearth)), [Multiple servers](Multiple-servers), [Mods](Mods) and [Players](Players-(Vikings)).

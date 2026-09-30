@@ -1,5 +1,20 @@
 # Settings (World)
 
+## The two tabs
+
+Since 1.2.6 the screen opens on two tabs, `Server` and `App`.
+
+`Server` is everything this screen has always held: the boxes and dials that belong to the
+realm you are standing on. Nothing on it is written until you press `Save Config`, and the
+button sits at the top right where it always did.
+
+`App` is the preferences that belong to BakaLoader itself rather than to any one realm. They
+used to be at the foot of the Dashboard's Upkeep card, under a heading about keeping the app
+current, which is where nobody went looking for the interface language. Every row on it
+writes itself the moment you move it, the way it always did, so `Save Config` is hidden while
+that tab is showing: there would be nothing for it to write.
+
+
 Everything the server is started with, in one form. Name, password, port, world, difficulty dials, restart rules, RCON and folders.
 
 These are per server. Each profile has its own copy. Nothing here reaches a running server: Valheim is handed its whole configuration on the command line when it launches, and it keeps that until it launches again. A restart is what puts a change in force, and since 1.0.8 any restart will do.
@@ -36,7 +51,9 @@ Change anything on this hall and four things happen at once. The field you chang
 
 The notice has no button on it. The only button it could carry is the one already in the other corner.
 
-Nothing stops you leaving. There is no dialog, and walking to another hall and back leaves everything exactly as you typed it; the dot on the rail is there so you know. Everything clears the moment a save lands, and the moment the form is filled again from what is saved, which is what happens when you switch to another server.
+Nothing stops you walking to another hall and back: everything is exactly as you typed it, and the dot on the rail is there so you know. Everything clears the moment a save lands, and the moment the form is filled again from what is saved.
+
+Switching to another **server** is the one thing that does ask. Filling the form from the new server's settings throws away whatever you typed for the old one, and until 1.2.6 it did that in silence, with the unsaved notice still up as the form was refilled underneath it. Now a switch away from unsaved work asks first, names both servers and which screens are holding something, and lets you go back to what you were doing. Discarding is a button you press rather than something that happens to you.
 
 If you have asked Windows for less animation, the breathing button is a steady outline instead.
 
@@ -234,6 +251,8 @@ Each of the two has a line above it that begins **Currently**. That line is the 
 
 From 1.2.3 a line under the section says which of the two shapes this server is. A server with its own install and its own save folder says so: its mods and its worlds never mix with the others. The first server on a machine uses the shared install and the shared save folder, which is why both of its boxes show the defaults. See [Multiple servers](Multiple-servers).
 
+From 1.2.6 that line is two facts rather than one. The install and the save folder are separate switches in the forge and either can be this server's own on its own, and the old line decided what to say from both of them together: a server with its own install and the shared save folder was told it "uses the shared install", directly under a line reading its own install path, and told both boxes showed the defaults when one did not. A host who believed it would install a mod expecting every server to get it. The line now says which of the two the install is, then which of the two the worlds are, and it only says "both" when both are true.
+
 The box underneath is an **override**. Leaving it empty is normal and is what most installs look like: an empty box means "use the path on the line above". A path typed into it applies to this one server and to nothing else. `Browse` opens Windows' own picker, filtered to `valheim_server.exe` for the first box and to a folder for the second; what it finds goes into the box and waits for `Save Config` like anything you typed by hand.
 
 Under the box, while there is something in it, one line says what is actually at that path. It is never a refusal: `Save Config` saves whatever you typed either way. It is there so a path that will not work is something you find out about now rather than at the next start. What it can say:
@@ -304,3 +323,73 @@ Press `Save Config`, then `Restart` on the Dashboard.
 **Do I need RCON?** Only for anything that talks to the running server: broadcasts, restart countdowns, player actions and live positions. Everything else works without it.
 
 **Is my password safe in userprefs.json?** It is plain text. Treat that file the way you would treat any file with a password in it.
+
+
+## The App tab
+
+The preferences about BakaLoader and this computer, moved here whole in 1.2.6. Each of
+them writes itself as you move it.
+
+![The App tab: four switches about this computer, then Messages to players, and a Language section holding Interface language and Text size](images/settings-app-tab.png)
+
+Save Config is not on this tab, and neither is the unsaved band at the foot of the hall. Both
+belong to the Server tab, where a form waits to be written; nothing here waits for anything.
+
+`Start BakaLoader with Windows` adds an entry under the Windows Run key for your own account, which is a per user setting and needs no administrator rights: another account on this PC has its own switch and its own entry, and nothing you do here changes theirs. It is applied the moment you flip it, and a save of any other row on this tab writes nothing to the registry at all. Moving or renaming BakaLoader's folder is fine. The first launch from the new place points the entry at it, and writes the entry again if it has gone missing altogether, so the switch and Windows cannot drift apart. That last part cuts both ways: while the switch is on, an entry you delete by hand is written again at the next launch, so turn the switch off if you want it gone rather than removing the entry and expecting it to stay removed.
+
+Six things can put a note under the switch, and each of them is a case where the switch alone would tell you something untrue. An entry for every account on this PC that names this copy, which happens when a version before 1.2.5 was run as administrator with this switched on: the note says how to take it away. An entry for every account that names a different copy: the note gives the path, because that copy is what Windows will start whatever this switch says. Your own entry naming another copy that is still installed: BakaLoader leaves it where it is, because choosing between two copies you have is yours to make, and the note gives the path, so turn this switch off and then on again to point Windows at the copy you are reading this in. That same entry of yours standing beside a machine wide entry for the copy you are in, which is the one case where off and on again cannot help: both the save and the launch ask Windows to take your stale entry away, so one still standing is one Windows refused to remove, and the note sends you to the Startup tab in Task Manager instead. A write Windows refused, which leaves the switch on while nothing would start. And your own entry still standing with the switch off, which is what a removal Windows refused leaves behind: Windows goes on starting BakaLoader, and the Startup tab in Task Manager clears that one without administrator rights. Each note is worked out again every time you open this tab, so none of them is a sentence you can only catch in the moment you move the switch, and the sentence a save shows you is the same one you find when you open the card again.
+
+Two of them can stand at the same time, one under the other, because the machine wide entry and your own account's entry are separate things and both can be wrong at once: the machine one is shown first, and whatever your own account is doing is shown under it rather than hidden by it. Your own entry is also kept right whatever that machine wide one says. If it names a different copy, BakaLoader still writes and repairs your account's entry, so the copy you are in starts as well. If it already names this copy, BakaLoader writes nothing for your account, because two entries would start BakaLoader twice, and it takes away an entry of your own that named some other copy so only this one is left. See [Troubleshooting](Troubleshooting).
+
+`Start minimized` opens the window minimized to the taskbar. There is no tray icon, so it waits on the taskbar rather than in the notification area.
+
+`Share anonymous usage stats` controls the heartbeat. Every five minutes: a one way hash of your MAC address and machine name, the app version, whether a server is running, and, new in 1.2.6, how many times each command was pressed since the last beat, counted per realm under a one way key. Counts and nothing else: a number of kicks travels and never a name, never an argument, and never the realm's own name. Turn it off and nothing is sent at all. See [Privacy and network](Privacy-and-network).
+
+`Show Norse names` keeps the Norse caption under each plain label. Turn it off for plain English only.
+
+![The Dashboard with Norse names off](images/screen-dashboard-plain.png)
+
+`Messages to players` is a dropdown rather than a switch, new in 1.2.0. The line under it says what it covers: the language of the in-game restart countdown and of the Discord posts. It offers `Same as the interface`, which is the default, English, which is in the list without a download because it is built into the app, and every language you have a pack for. Your own window follows the globe in the title bar instead, so the two are independent: you can read English while the people on your server are counted down in Japanese. Your players install nothing, because Valheim draws the chat itself. See [Languages](Languages).
+
+
+### Language
+
+`Interface language` is the same choice the globe in the title bar opens, written out where
+you look for a setting rather than for an icon. It lists English, which is built into the
+app, and every language you already have a pack for. The globe is still the one that offers
+a **download** for a language that is not here yet, because that is a fetch rather than a
+setting, and it is still in the title bar. See [Languages](Languages).
+
+### Text size
+
+New in 1.2.6, and the answer to a window whose smallest words are ten and eleven pixels of
+mono. `Normal`, `Large` and `Extra large`. It takes effect the moment you choose it, with no
+restart, and it is remembered.
+
+The whole window is one page, so this is the page's zoom rather than a second set of font
+sizes: `Large` is a fifth bigger and `Extra large` is getting on for half again, and the
+text, the boxes around it and the gaps between them all grow together, which is the only way
+a size setting stays laid out. The map's own labels grow with it as well: the chart is drawn
+through the same ratio of screen pixels to CSS pixels that the zoom raises, so its text follows
+without anything scaling it twice. See [Map](Map-(Atlas)).
+
+Because zooming the page makes the window smaller from the layout's side, BakaLoader raises
+the smallest size the window can be dragged to by the same factor: about 1230 by 820 at
+`Large` and about 1485 by 990 at `Extra large`, against 1024 by 680 at `Normal`. On a display
+too small to hold that, the minimum is clamped to what the screen has and the halls fold the
+way they do at their narrowest, so the setting is never a window you cannot fit.
+
+Two things it does not change. The size of the text a PLAYER reads in the game is Valheim's
+own and nothing here touches it. And the sizes in the rail and on the pills under a Russian
+interface are already a step up from the English ones, measured against the longest word in
+the language, so those stay where they are and this zooms them with everything else.
+
+### Contrast
+
+Not a setting, but it belongs beside the one above. 1.2.6 measured every colour a word is
+drawn in against every background it can sit on and lifted five of them: the second reading
+tier, the quietest one, the blue, the red and the bronze a rune beside a card heading was
+drawn in were all under the accessibility floor for text on the lighter cards, and the
+quietest one was under it everywhere. Every word in the window is now at 4.5 to 1 or better
+wherever it lands, and the ten pixel sizes that carried words came up to eleven. It is
+measured on every build rather than looked at, so a colour edited back down does not ship.

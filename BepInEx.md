@@ -465,6 +465,26 @@ A Thunderstore that did not answer is deliberately not one of those. Nothing was
 
 A write you press is answered with a toast rather than a standing row, because you are looking at it, and it says which of the five things happened: the version moved and where the old files went, a saved copy was put back, the pack was already the current one, an install already matched the pack so only the note was written, or a rule refused and why.
 
+## Why the notice shows once
+
+The bar goes up once per fact, not once per restart.
+
+A scheduled restart window asks BepInEx whether there is anything to do every time it runs, which on a server with a nightly restart is several times a day. On an install whose loader BakaLoader did not put down, every one of those windows declines for the same reason, and until 1.2.6 each one stood the bar up again: the same sentence about a decision you had already taken, waiting to be closed after every launch.
+
+From 1.2.6, closing the bar writes the fact down. A fact is the outcome, the reason, the pack that was on offer and the loader version on disk. The next window over an unchanged install names that same fact and says nothing. A different fact is news and is shown once, properly:
+
+* a different reason
+* a new pack soaking
+* a write, with its own moment
+* a write that was undone
+* a write that failed
+
+The log follows the same rule. The line that says a window left BepInEx as it was is written at Information the first time a server ends a window on a reason, and at Debug for every window after that which ends the same way. A change of reason is Information again. Turn on **Detailed log** in Settings to see the repeats.
+
+Nothing is lost by closing it. The loader row on the **Mods** page keeps saying what the install is, with its own pill and its own sentence, for as long as that stays true. The bar is one window's report; the row is the standing fact.
+
+For the four reasons a press cannot help with (another mod manager drives this install, the loader here is not this framework, the loader here is newer than the pack, a repair whose files did not match) the bar carries a link to this page inside the sentence and one button, Close. The reasons where a press does work keep their button: a pack still soaking or a pre-release offers **Install it now**, a locked file offers **Try again**, and a repair whose pack has been taken down offers **Update to the current pack**.
+
 ## Questions people ask
 
 **I updated and I already have BepInEx. What just happened to it?** Nothing. Not one byte is written until you answer the question with a yes, and if you answer no, or never answer at all, BakaLoader never touches it. From 1.2.1 it does not ask Thunderstore anything either until that yes.

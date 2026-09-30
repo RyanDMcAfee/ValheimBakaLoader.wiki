@@ -45,6 +45,8 @@ A dismissed row is not raised again every few hours for the same release. Only a
 
 At launch, during the splash, before any window is shown. Then a timer ticks every hour while the app is open, and a tick asks GitHub only if it has been at least six hours since the last time. Most ticks cost nothing.
 
+The launch step carries a clock, like every step on the splash, and this one's clock is set from what the download inside it is allowed to take rather than from the ordinary forty five seconds. It has to be: a release zip is four megabytes, and on any line slower than about ninety kilobytes a second a forty five second step was given up on every single time, while the work behind it carried on and armed a watchdog that could then do nothing but give up. So the splash can be held for a minute or two while a new BakaLoader genuinely comes down, which is the point of it. A site that goes quiet does not hold it anywhere near that long: the download's own header deadline and its window with nothing arriving end a dead read inside a minute. Both halves are new in 1.2.6.
+
 That six hour floor is new in 1.0.7. It used to be a day, so a release published while you were hosting could wait until your next launch.
 
 Every tick reads `Check for BakaLoader updates` fresh, so turning it off in Upkeep stops the next one with nothing else to do. Those two, the launch check and the hourly timer, are the only things that go looking for a release on their own. An update that is actually being installed asks GitHub again at that moment, so what goes in is the release that is there then.
@@ -101,7 +103,8 @@ A line under the body says why, in a sentence rather than a code.
 | "Update checking is off in Upkeep. Turn it back on and BakaLoader can fetch this." | `Check for BakaLoader updates` is off, so nothing may reach out. |
 | "BakaLoader just checked. Give it a minute and try again." | The sixty second cooldown on an update you asked for. |
 | "Nothing newer came back. BakaLoader is already on the newest release it can see, or the release has not finished publishing yet." | GitHub answered and had nothing newer, or the release has no files on it yet. |
-| "BakaLoader could not reach GitHub. Check the connection and try again." | The request failed. |
+| "The download did not arrive whole, so nothing was installed. BakaLoader is still on the version it was, and trying again in a little while is safe." | The release was found and is newer, and the file that came down did not match the size, or the digest, the release published. Nothing was written over. |
+| "BakaLoader could not reach GitHub. Check the connection and try again." | The request failed, or one of the download's clocks ran out. |
 | "BakaLoader could not fetch the update right now. Try again later." | Anything else. |
 
 One of them is said before you press anything. With `Check for BakaLoader updates` off, the button is disabled the moment the dialog opens, its tooltip reads "Update checking is off in Upkeep.", and the sentence is already written, rather than waiting for a click that was always going to fail.
@@ -147,12 +150,19 @@ Whether you pressed the button or an unattended run decided to install, the work
 1. Read both switches.
 2. Ask GitHub for the latest release and compare the tag with the running version.
 3. Take the release asset named `ValheimBakaLoader-<version>-win-x64.zip`. A release also carries the language packs, which are zips too, so a name that is not that one falls back to the first zip that does not start with `lang-`. (From 1.2.0 to 1.2.1 the updater took the first zip it found and got a language pack; that was fixed in 1.2.2.)
-4. Make `%TEMP%\BakaLoaderUpdate` and download the zip into it.
-5. Open the zip and confirm it really contains `ValheimBakaLoader.exe`.
-6. Work out the folder the running app lives in.
-7. Start the watchdog described below.
+4. Make `%TEMP%\BakaLoaderUpdate` and download the zip into it, under three clocks: a wait for the headers, a wait for the whole body, and a window with nothing arriving in it. The last one starts again on every byte, so a slow line is never mistaken for a dead one.
+5. Count the bytes that arrived against the size GitHub published for that file, and, when the release carries a digest, take the SHA256 of what landed and compare it too. A download that does not match is refused here, and the version you are on is left exactly as it was.
+6. Open the zip and confirm it really contains `ValheimBakaLoader.exe`.
+7. Work out the folder the running app lives in.
+8. Ask one more time whether arming the watchdog is still the right thing, and start it only if it is. Step 4 can take minutes on a slow line, and by the end of it the launch may have gone on without this step and opened a window. The swap works by closing the app, and a window that is open may be holding a live server, so once the windows are up this refuses itself: the zip is left where it is, the log says so, and the update goes in the next time you start BakaLoader. New in 1.2.6.
+
+9. Start the watchdog described below.
 
 Only when all of that has worked is the update staged, and only then does BakaLoader close. Nothing has been written to the install yet: the download is sitting in a temp folder. Anything that throws anywhere in there is reported as a connection problem, and nothing is touched.
+
+Step 5 is new in 1.2.6, and until then there was nothing of the kind. GitHub reports the size of every file on a release and BakaLoader read that number and never used it, so a zip that arrived short went into step 6, which reads only the archive's own table of contents and passed it. The watchdog then unpacked it, wrote a truncated library, and returned success; the app that came back could not load its own code and the window never reappeared. What you were told, meanwhile, was that BakaLoader was already on the newest release it could see.
+
+The size catches a body that arrived short. The digest is the only thing that catches one that arrived at the right length with the wrong bytes in it, which is what a rewriting proxy or a broken cache object produces, and it is compared when the release publishes one. A release that publishes neither is still held to the archive's own readability, exactly as before.
 
 ### Closing every window
 
@@ -170,11 +180,16 @@ The swap cannot be done by the app, because the app is the thing being replaced.
 2. Look again. If the process is still there, exit and write nothing at all.
 3. Extract the zip fresh.
 4. Find the folder inside it that actually holds the exe, since a zip may nest it one level deep.
-5. Copy everything except `ValheimBakaLoader.exe` into the install folder, then copy the exe last.
-6. Start the updated app.
-7. Delete the temp working folder.
+5. Copy everything already in the install folder aside, so there is something to put back.
+6. Copy everything except `ValheimBakaLoader.exe` into the install folder, and read whether robocopy could do it.
+7. When it could not, put the files from step 5 back, write down why where BakaLoader can read it, start the app it did not replace, and stop.
+8. Otherwise copy the exe last.
+9. Start the updated app.
+10. Delete the temp working folder.
 
-Step 2 is new in 1.0.7 and it is the one that matters. Writing over an app that is still holding its own files replaces the unlocked ones and fails on the locked exe, and what is left on disk is half one version and half the other. Skipping costs you nothing, because the update is staged again the next time BakaLoader looks.
+Steps 5 to 7 are new in 1.2.6. robocopy says what it did with its exit code, anything from 8 up means files it could not write, and PowerShell's own error handling never sees a native exit code at all: the script walked straight past a failed copy, copied the exe anyway, and started the app on an install that was half one version and half the other, with nothing written down anywhere. The note it leaves now is read and reported the next time BakaLoader starts, so a failed update is something you are told about rather than something you find.
+
+Step 2 is from 1.0.7 and it is the other half of the same idea. Writing over an app that is still holding its own files replaces the unlocked ones and fails on the locked exe, and what is left on disk is half one version and half the other. Skipping costs you nothing, because the update is staged again the next time BakaLoader looks.
 
 The copy goes into the folder BakaLoader runs from, which is why that has to be a folder you can write to. Program Files is not. See [Install and first run](Install-and-first-run).
 

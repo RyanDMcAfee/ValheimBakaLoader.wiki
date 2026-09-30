@@ -185,3 +185,12 @@ The source and the built DLLs are in the repository under `ValheimBakaLoader/Res
 **Valheim updated. Do I have to do anything about these?** Update BakaLoader and start the server once. The release carries the rebuilt plugins and each server takes its copy at its next start. If a Valheim update ever does break one of them again, the fix arrives the same way.
 
 **I already run a third party RCON mod.** Whichever binds the port first serves the requests. The Commander logs that it stayed dormant and steps aside. Both speak the same protocol.
+
+## The one that is not bundled
+
+**BakaLoaderUncheat**, new in 1.2.6, is built by the same script against the same copy of the
+game's assemblies as the five above, and read by the same gate afterwards, so a game update can
+never leave it behind. It is not installed by BakaLoader and never goes on a server: it runs on a
+CLIENT and clears the cheat mark off the items that player's own character is carrying, which is
+the one place the server-side sweep cannot reach. It ships as its own release asset in the
+Thunderstore layout. See [Client companion](Client-companion).

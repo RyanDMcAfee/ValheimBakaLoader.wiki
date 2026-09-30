@@ -36,9 +36,9 @@ That is the whole of it. Everything else about the site is behind a switch you h
 
 ## Turning it on
 
-Go to the [Dashboard](Dashboard-(Hearth)), click the Upkeep card header to expand it, and find `Also check Hexium`. From 1.2.0 it sits between `BepInEx kept up to date by BakaLoader` and `Start BakaLoader with Windows`, which makes the card nine switches. The BepInEx switch that moved in above it has nothing to do with this one, and it never reaches this site: see [BepInEx](BepInEx).
+Go to the [Dashboard](Dashboard-(Hearth)), click the Upkeep card header to expand it, and find `Also check Hexium`. From 1.2.6 it is the last row of that card, under `BepInEx kept up to date by BakaLoader`, which makes the card five switches and nothing else: the card is about updates now, and the test button went to the Connection card with the switches it belongs to. The BepInEx switch that moved in above it has nothing to do with this one, and it never reaches this site: see [BepInEx](BepInEx).
 
-![The Also check Hexium switch in the Upkeep card](images/hexium-upkeep-switch.png)
+![The Also check Hexium switch, the last row of the Upkeep card](images/hexium-upkeep-switch.png)
 
 The paragraph under the switch is the whole of the disclosure, word for word:
 

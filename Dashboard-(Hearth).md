@@ -54,6 +54,13 @@ That chart is worth glancing at. Save times climbing steadily means the world is
 
 See [Worlds, backups and restore](Worlds-backups-and-restore).
 
+Both halves of this card are that realm's, and they agree with each other. The time beside
+`last rune-check` and the chart under it are read from one set of numbers, kept per realm, so
+switching realm and coming back brings that realm's own write times back rather than a blank
+chart under the other realm's clock. A realm that has never saved says `not yet` in the header
+and shows the empty state in the body, both at once. New in 1.2.6: the header kept the
+previous realm's measurement while the body said nothing had been measured.
+
 ## The Network card
 
 Your public address, your LAN address, the local address and the RCON binding, each with a `COPY` chip. A crossplay invite line appears when the server publishes one. A custom domain line appears above them all if you set one up.
@@ -76,13 +83,37 @@ The number of mods loaded through BepInEx, with an amber pill when some have upd
 
 That count is Thunderstore updates. A mod installed from [Hexium](Hexium) is deliberately left out of it, because BakaLoader will not replace that one on its own and a number promising otherwise would be a lie.
 
+The count is read off the plugin folder, so it is filled in whether or not you have opened
+the Mods screen on this realm. New in 1.2.6: it read `-` until the first scan, while the Mods
+screen counted the same mods perfectly well one click later.
+
 ## The CPU and RAM card
 
 Two sparklines, sampled from the server process itself, not the whole machine. A modded Valheim server on a fresh world sits around 2 GB. An old world with a lot built on it and ten players can reach 10 to 12 GB. CPU is usually the quiet one.
 
+Uptime is counted from the moment the server process came up, not from the moment this window
+first looked at it, so switching realm and coming back shows the true uptime. New in 1.2.6: a
+world that had been up all evening read as freshly started after every switch.
+
+That holds for a server BakaLoader did not start, too. Close the window over a running world
+and open it again and BakaLoader adopts the server it finds; the uptime is read off the
+process, so an evening old world reads as an evening old rather than as freshly found. If
+Windows will not answer for that process, which happens when it has already gone, the count
+starts from the adoption, which is the old behaviour and the only honest fallback.
+
 ## The Upkeep card
 
-Click the header to expand it. Twelve switches, a button and one dropdown, in reading order. 1.1.0 added a switch, 1.2.0 added another one plus the dropdown at the bottom, 1.2.3 added the `Connection` block with two switches and the test button, and 1.2.4 added a third switch to that block.
+Click the header to expand it. Five switches, in reading order, and every one of them is
+about keeping something current. 1.1.0 added one and 1.2.0 added another.
+
+**1.2.6 moved nine rows off this card**, which is what the list below adds up to. It had grown to twelve switches, a button and a
+dropdown, which meant a host who opened it to look for an update read past the Windows
+proxy, the detailed log, the startup entry and the interface language to get there. The
+three connection switches and the test are their own [Connection card](#the-connection-card)
+beside this one, and the preferences that are about BakaLoader rather than about updates are
+on the Settings screen's [App tab](Settings-(World)#the-app-tab). Every one of them does
+exactly what it did, is saved by exactly the same means, and keeps the name it had; only
+where it stands has changed.
 
 ![The Upkeep card expanded](images/dashboard-upkeep.png)
 
@@ -110,11 +141,20 @@ Turning that switch on is the agreement. There is no second notice anywhere, no 
 
 Nothing is ever installed from there on its own, and a mod you did install from there sits out `Update all`, the waiting updates count and every unattended restart. The whole of it is on [Hexium](Hexium).
 
-![The Also check Hexium switch, between scheduled mod updates and Start with Windows](images/hexium-upkeep-switch.png)
+![The Also check Hexium switch, the last row of the Upkeep card, under BepInEx kept up to date](images/hexium-upkeep-switch.png)
 
-### The Connection block
+## The Connection card
 
-Under the Hexium switch is a small block headed `Connection`, new in 1.2.3. It is about how BakaLoader reaches Thunderstore, GitHub, the language packs and BepInEx, and the line under the heading says to leave both switches off unless the test tells you otherwise.
+Its own card beside Upkeep since 1.2.6, and a block at the foot of Upkeep before that.
+Click the header to expand it: it arrives folded, so on a window wide enough for the six column
+Dashboard this card costs no height at all. It shares the last row with Upkeep and the Recent
+log, and all three fit across six columns. Below 1264px the Dashboard drops to four columns,
+Upkeep and Connection take a row between them, and the Recent log moves down to a row of its
+own, so there the Dashboard is one row taller than it was before this card existed. It is about how BakaLoader reaches Thunderstore, GitHub, the
+language packs and BepInEx, and the line under the heading says to leave both switches off
+unless the test tells you otherwise.
+
+![The Connection card open: the two switches, Detailed log, and the Test connection button](images/dashboard-connection.png)
 
 `Do not use the Windows proxy for Thunderstore` sends requests straight out instead of through the proxy settings Windows holds. `Connect over IPv4 only` asks for IPv4 addresses and nothing else. Both are off until you move them, and both apply to everything BakaLoader fetches rather than to Thunderstore alone.
 
@@ -122,17 +162,9 @@ Under the Hexium switch is a small block headed `Connection`, new in 1.2.3. It i
 
 `Detailed log` is new in 1.2.4 and is the one row here that changes nothing about how BakaLoader reaches anything. With it on, every web request writes a line when it goes out and a line when it comes back: the address and the proxy in front of it on the way out, then the status, the size of the answer and how long the answer took to start arriving, or the exception when it failed. It takes effect the moment you move it, with no restart. Leave it off unless you are chasing a problem, because the lines arrive fast. Starting `ValheimBakaLoader.exe --verbose` holds it on for the whole session whatever the switch says, and while that is in force the row is drawn on, cannot be moved, and says underneath that the command line set it. See [Troubleshooting](Troubleshooting).
 
-`Start BakaLoader with Windows` adds an entry under the Windows Run key. It is applied the moment you flip it, and it moves itself if you move the app.
-
-`Start minimized` opens the window minimized to the taskbar. There is no tray icon, so it waits on the taskbar rather than in the notification area.
-
-`Share anonymous usage stats` controls the heartbeat. Exactly three fields, every five minutes: a one way hash of your MAC address and machine name, the app version, and whether a server is running. Nothing else. See [Privacy and network](Privacy-and-network).
-
-`Show Norse names` keeps the Norse caption under each plain label. Turn it off for plain English only.
-
-![The Dashboard with Norse names off](images/screen-dashboard-plain.png)
-
-`Messages to players` is the dropdown at the bottom of the card, new in 1.2.0, and it is the only row here that is not a switch. The line under it says what it covers: the language of the in-game restart countdown and of the Discord posts. It offers `Same as the interface`, which is the default, English, which is in the list without a download because it is built into the app, and every language you have a pack for. Your own window follows the globe in the title bar instead, so the two are independent: you can read English while the people on your server are counted down in Japanese. Your players install nothing, because Valheim draws the chat itself. See [Languages](Languages).
+The five rows that used to follow this block are on the Settings screen's
+[App tab](Settings-(World)#the-app-tab) now, with the interface language beside them and
+`Text size` under it. What each of them does is written there.
 
 ## The Recent log card
 
@@ -190,4 +222,4 @@ Later the server empties. You open Mods, press `Update all (2)`, then `Restart` 
 
 **Uptime reset but I did not restart.** Check the log for a crash. A crash with relaunch on will restart the server and the uptime starts again. The condition bar will have said so.
 
-**Can I hide the Norse names?** Yes, `Show Norse names` in Upkeep.
+**Can I hide the Norse names?** Yes, `Show Norse names` on the Settings screen's [App tab](Settings-(World)#the-app-tab).

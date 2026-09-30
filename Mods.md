@@ -11,6 +11,11 @@ Nothing here loads while the server is running. BepInEx reads the plugins folder
 `Add from Thunderstore` opens a box for a link. See [Installing from a link](#installing-from-a-link).
 
 `Scan Thunderstore` reads the plugins folder and checks every mod against the community index.
+While a scan is out the button reads `Scanning…` and cannot be pressed, and a press that
+arrives another way while one is already running says `A scan is already running. Wait for it
+to finish, then press Scan again.` rather than doing nothing at all. New in 1.2.6: the button
+was greyed out for the length of a scan but went on reading `Scan Thunderstore`, which is
+exactly what a broken button looks like.
 
 `Update all (2)` updates every mod with a newer version. The number in the button is how many.
 
@@ -164,6 +169,8 @@ Only Thunderstore's own domain is ever contacted. Every address in that list is 
 
 Pressing it twice in a row is still one trip out to each site. A second press inside a minute reuses what the first one just read, because there is nothing newer to find in the time it takes to click twice. Ordinary background checks read a held list for fifteen minutes; the button is what walks past that window.
 
+From 1.2.5 the button, and `Try again` on the failed panel, are the only things that do. Walking into the Mods screen, switching realm, and the re-scan that follows an install, an update or a removal all read the list BakaLoader is holding, so a machine that cannot reach the site is not sent back out to it just because you opened a screen.
+
 **Adding from a link asks Thunderstore too.** A link with no version on it asks the package's own address for the newest build before it falls back to any list. That is the part that made the original report so confusing: removing a mod and adding it again looked like the most thorough thing you could do, and it quietly put the old version back. A link that names a version is fetched exactly as named, with no lookup at all, which is why pasting a versioned link worked all along and still does.
 
 ## Before the first scan
@@ -182,9 +189,11 @@ with an `Install BepInEx` button under it. See [BepInEx](BepInEx).
 
 ## When Thunderstore does not answer
 
-From 1.2.3 a scan that could not reach the site says so, instead of leaving the screen on the panel that means nothing has been scanned yet. It offers `Try again` and `Test the connection`, which opens the Upkeep card's connection test on the [Dashboard](Dashboard-(Hearth)).
+From 1.2.3 a scan that could not reach the site says so, instead of leaving the screen on the panel that means nothing has been scanned yet. It offers `Try again` and `Test the connection`, which opens the Connection card's connection test on the [Dashboard](Dashboard-(Hearth)).
 
-A scan gives up after a minute, and a failed read is remembered: the next check waits 30 seconds, then a minute, then two, five, ten and fifteen, rather than every installed mod paying for its own stalled trip to the site. Pressing `Scan Thunderstore` clears that wait and tries again straight away. On a machine that cannot reach thunderstore.io through .NET at all, this is the difference between a scan that costs seconds and one that ran for ninety minutes and found nothing. See [Troubleshooting](Troubleshooting).
+A scan gives up after a minute, and a failed read is remembered: the next check waits 30 seconds, then a minute, then two, five, ten and fifteen, rather than every installed mod paying for its own stalled trip to the site. Pressing `Scan Thunderstore`, or `Try again` on the failed panel, clears that wait and tries again straight away. On a machine that cannot reach thunderstore.io through .NET at all, this is the difference between a scan that costs seconds and one that ran for ninety minutes and found nothing. See [Troubleshooting](Troubleshooting).
+
+Nothing else clears it. Until 1.2.5 opening the Mods screen or switching realm inside that wait asked the site again, which is exactly what the wait exists to prevent. Now those keep the rows you already have, mark the Status column `Not checked`, and say how long is left before the site is asked again.
 
 ## Updating
 
@@ -204,7 +213,13 @@ A mod that fails says so in its own row, with the reason, and the others carry o
 
 To update a single mod, right click it and pick `Update mod`. It runs the same way, with that one row moving through the same states, and it is greyed when the mod is already current.
 
-Per mod, an update downloads the package to a temp folder, copies the current mod folder to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{stamp}\`, empties the live folder and copies the new files in. If anything throws part way through it puts the backup back and logs "Restored previous version of {mod}." If even that fails, the error names the folder your old files are still sitting in.
+Per mod, an update downloads the package to a temp folder, counts the bytes that arrived against the size Thunderstore published for that version, copies the current mod folder to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{stamp}\`, empties the live folder and copies the new files in. If anything throws part way through it puts the backup back and logs "Restored previous version of {mod}." If even that fails, the error names the folder your old files are still sitting in.
+
+The size check is new in 1.2.6. Neither the install path nor the update path was held to anything at all, while the Hexium path in the same file had always been held to the size that site lists and the BepInEx installer to the size and the digest. A package damaged in transit raised no exception when it was unpacked, so your working mod was backed up, cleared, and replaced by a file BepInEx would fail to load, with nothing anywhere saying why. Now the bytes are counted first and a download that does not match leaves the folder exactly as it was.
+
+Where the size comes from is worth knowing, because it is the difference between a check that runs and a check that cannot. Thunderstore publishes a per version size on its community listing and not on the package page, and the package page is the address BakaLoader asks first, because it is never behind. So the page says which version, and the listing is then asked what that version weighs. The answer is only used when the listing's newest version is the very version the page named: a size belongs to one archive, and a size from a different build would turn every install into a failed check. When the listing is behind, or could not be read, or carries no size, the install goes ahead and the log says what came down was checked against nothing. A link that names its own version is fetched as named, and neither address publishes a size for anything but the newest build, so that one is unheld too.
+
+The download itself carries three clocks, like every other download in the app: a wait for the headers, a wait for the whole body, and a window with nothing arriving in it. Before 1.2.6 a site that answered its headers and then stopped sending held this step for good, and on the mod step of a scheduled restart that meant the world stayed down. See [Troubleshooting](Troubleshooting).
 
 Config files are not touched. They live in `BepInEx\config`, and nothing in the update path goes near that folder.
 
@@ -226,6 +241,8 @@ A link without a version installs the latest. A link with one installs exactly t
 
 New in 1.1.0, with `Also check Hexium` turned on, a `hexium.gg` mod page address works in this same box, and the dialog body says so. It never installs straight from the paste. BakaLoader looks the package up, shows you what the download would be, and asks. With the switch off the paste is turned down, and the toast tells you where the switch is. See [Hexium](Hexium).
 
+A failed install now says which part of the work failed. The reason used to be whatever exception came out plus a hint pointing at the mod's Versions page, and that hint was added to every failure from the download onward: a package whose bytes did not all arrive handed you ".NET's End of Central Directory record could not be found" and then sent you to a page that had nothing to tell you. The hint is only added for a failure that happened while the version was being asked for, which is the only case it is true of. An archive that would not unpack says so and suggests trying again, and the raw exception goes to the log where it belongs.
+
 Bad links get a specific message rather than a generic failure. "Paste a Thunderstore link first." for an empty box, "That doesn't look like a link (missing https:// or ror2mm://).", "Not a thunderstore.io link.", "Download links need owner, mod name, and version, for example /package/download/denikson/BepInExPack_Valheim/5.4.2333/." and a few more in the same shape.
 
 New in 1.2.0, a paste with no BepInEx installed is no longer simply refused. Once you have answered yes to BakaLoader looking after BepInEx, it fetches the loader first, shows you how far along it is, and then carries on and installs the mod you pasted, so you do not paste the link a second time. Before you have answered, and after a no, it asks first, in a dialog that shows the address it would fetch from so you can change it, and only then continues. Paste the loader's own Thunderstore link while BepInEx is yours to keep and it is installed as the loader rather than added as a mod, and the toast says so; paste it while BakaLoader is looking after BepInEx and nothing is fetched, because there is nothing there for you to put in by hand, and a notice says where the switch is instead. See [BepInEx](BepInEx).
@@ -235,6 +252,27 @@ New in 1.2.0, a paste with no BepInEx installed is no longer simply refused. Onc
 ## Removing a mod
 
 Right click the row, `Remove mod…`.
+
+**The server has to be stopped.** From 1.2.6 a removal is refused while a server on this
+install is up, and the confirm opens with its button off and the reason on it, naming the
+realm to stop: Windows will not let a plugin that is loaded be deleted, so the folder comes
+half away and the install is left in a state nobody asked for. Before this it was a warning
+you could walk straight past.
+
+It is the install that matters, not the window. Realms get their own isolated install unless
+you tell the wizard otherwise, so a realm running on a different install holds none of these
+plugins open and does not block the removal: leave one world up all evening and you can still
+take a mod off another realm. Two realms pointed at one install do block each other, because
+it is one folder however many realms name it. The page asks the host side which realm, if any,
+is holding the folder, so the button you see and the answer you get on pressing it are the
+same answer.
+
+One kind of mod is the exception, and it is worth knowing why. An isolated install copies its
+`plugins` folder, which makes it that realm's own, but it links its `patchers` folder to the
+install it was made from, which makes that one shared. So a mod that has a part under
+`patchers` is refused while any realm on the linked install is up, even a realm you are not
+looking at, because the folder the removal would delete from is the folder that realm has
+loaded. A mod with no patcher part is never held up by another realm.
 
 ![Removing a mod](images/modal-remove-mod.png)
 

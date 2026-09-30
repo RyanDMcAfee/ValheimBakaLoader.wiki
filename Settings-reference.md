@@ -65,13 +65,13 @@ Server name must not equal the world name. Password rules apply when password va
 | Update mods at scheduled restarts (Upkeep) | `autoUpdateMods` | installs waiting Thunderstore updates during a scheduled restart, and once the server has been empty for ten minutes | Immediately, read fresh each time |
 | BepInEx kept up to date by BakaLoader (Upkeep) | `bepInExMaintained` | what your answer was to the question about looking after the loader. Never read on its own: see below | Immediately, read fresh at every start and at every restart window |
 | (the switch again, the other half of it) | `bepInExMaintenanceAsked` | whether there is an answer at all. False means nobody has been asked yet | The same |
-| Messages to players (Upkeep) | `playerMessageLanguage` | the language of the in-game restart countdown and of the Discord posts. `same` follows the interface, `en` pins it to English, and a language code pins it to that language | Immediately, read fresh when a sentence is written |
+| Messages to players (App tab) | `playerMessageLanguage` | the language of the in-game restart countdown and of the Discord posts. `same` follows the interface, `en` pins it to English, and a language code pins it to that language | Immediately, read fresh when a sentence is written |
 | (the globe in the title bar) | `language` | the language the interface is shown in: `en`, or the code of a pack you have installed | Immediately, with no reload |
-| Start minimized (Upkeep) | `startMinimized` | the window opens minimized to the taskbar | Next app launch |
+| Start minimized (App tab) | `startMinimized` | the window opens minimized to the taskbar | Next app launch |
 | Require a 5 character password (Settings) | `enablePasswordValidation` | stops a start whose password breaks Valheim's own rule, rather than letting the game turn it down | Next server start |
-| Start BakaLoader with Windows (Upkeep) | `startWithWindows` | writes or removes the Windows Run entry | Immediately |
-| Share anonymous usage stats (Upkeep) | `shareAnonymousStats` | allows the heartbeat | Immediately, read fresh on every beat |
-| Show Norse names (Upkeep) | `plainTerminology`, inverted | swaps Norse labels for plain English | Immediately |
+| Start BakaLoader with Windows (App tab) | `startWithWindows` | writes or removes the Windows Run entry for your own account | Immediately, and only when this switch itself moved |
+| Share anonymous usage stats (App tab) | `shareAnonymousStats` | allows the heartbeat | Immediately, read fresh on every beat |
+| Show Norse names (App tab) | `plainTerminology`, inverted | swaps Norse labels for plain English | Immediately |
 | Logs folder (Log settings) | `logsFolderPath` | where both log kinds are written. Blank is the default. | Immediately for the app log, next session for a server log |
 | Keep BakaLoader's own log (Log settings) | `writeApplicationLogsToFile` | writes `ApplicationLogs_<date>.txt` | Immediately |
 | Discord fields and toggles | `discordSharingEnabled`, `discordShareAddress`, `discordSharePassword`, `discordEventPosts`, `discordWebhookUrl`, `discordWebhookThreadId` | see [Discord](Discord-(Herald)) | Immediately |
@@ -109,7 +109,7 @@ These are real and they work. They just have no switch at the moment.
 
 ## Where else things are written
 
-The Windows Run key, `SOFTWARE\Microsoft\Windows\CurrentVersion\Run`, holds a value named after the app when Start with Windows is on. BakaLoader tries the machine wide key first and falls back to the per user one, which is the usual outcome. If you move the app, the stale entry is replaced with the new path.
+The Windows Run key, `SOFTWARE\Microsoft\Windows\CurrentVersion\Run`, holds a value named after the app when Start with Windows is on. From 1.2.5 BakaLoader writes that value under `HKEY_CURRENT_USER` and nowhere else, because the setting belongs to your account and needs no administrator rights, and it goes near the registry only when this switch itself moved, so an ordinary save of the App tab writes nothing there at all. It reads both `HKEY_CURRENT_USER` and `HKEY_LOCAL_MACHINE`, read only, so it can tell you when an entry written by an elevated run before 1.2.5 is still in the machine wide key. If you move or rename the app's folder, the next launch replaces the stale entry with the new path, and it writes the entry again when the switch is on and there is none at all. It does that only when the copy the entry names has gone from disk: if that copy is still installed the entry is left alone and a note on the App tab names it instead, so opening an old copy once cannot take startup back from the one you moved to. Every road that cannot finish what the switch says puts a note under it rather than going quiet, a write Windows refused and a removal Windows refused among them, and the App tab works those notes out again each time it is opened rather than showing them once. Two can stand together, the machine wide key's and your own account's, because both can be wrong at the same time.
 
 `analytics.json`, beside `userprefs.json`, is the statistics journal. See [Statistics](Statistics-(Skald)).
 
@@ -136,3 +136,18 @@ kept, plus the copy of the BepInEx you had before BakaLoader, which is kept for 
 **Which settings apply without a restart?** All the app wide ones. None of the per server ones, because the running server was handed those on its command line when it launched. Every one of them is picked up by the next restart though, automatic ones included, so a stop and a start is no longer the only way in.
 
 **Where is the setting for X?** If it is not on the Settings screen or in Upkeep, check the list of keys with no control above. Some real behaviour has no switch yet.
+
+## Added in 1.2.6
+
+| Setting | Where | Default | What it does |
+| --- | --- | --- | --- |
+| `Text size` | Settings, App tab | Normal | Zooms the whole window: Normal, Large, Extra large. Raises the window's smallest size by the same factor. |
+| `Clear cheat marks when the realm is next empty` | Players | off | Per realm. Runs the cheat-mark sweep once the realm has been empty for a minute, then turns itself off. |
+
+Nothing was renamed and nothing was removed. Nine rows moved off the Dashboard's Upkeep card
+in 1.2.6, which is the number the list below adds up to: the three connection switches and the
+test are their own Connection card on the Dashboard, and `Start BakaLoader with Windows`,
+`Start minimized`, `Share anonymous usage stats`, `Show Norse names` and `Messages to players`
+are on the Settings screen's [App tab](Settings-(World)#the-app-tab) with the interface language
+and `Text size`. Each of them
+keeps its name, its default and what it does.

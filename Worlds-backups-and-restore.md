@@ -42,6 +42,28 @@ If the world has never saved you get "world files not found yet, they are create
 
 ![The World Saves dialog before anything has been saved](images/empty-saves.png)
 
+## When a world's files disagree with its own index
+
+A Valheim 1.0 world keeps an index naming every chunk file and how many objects each one
+holds, and then writes the files themselves. The two are a statement and its evidence, so when
+a file's own header declares fewer records than the index claims for it, the world on disk has
+lost exactly the difference.
+
+From 1.2.6 BakaLoader compares the two. When they disagree it says so in two places, naming
+each chunk file with both numbers: as a dialog in front of a start, once per world per
+session, and as a panel on the [Settings](Settings-(World)) screen under the World field, so a
+host who never presses Kindle still finds out. The panel follows the world the field is
+pointed at: pick another world, or switch realm, and it is cleared and asked again, so it can
+never leave one realm's warning sitting on another realm's card. The files themselves are read
+once per world per session, however many times the panel is painted.
+
+    00_01__0_40.chunk . index says 812, file holds 4
+
+Nothing is stopped over it. The world still loads, the note has a `Start anyway` button, and
+the start goes ahead once you have read it. The reason it is loud is timing: a backup taken
+before the loss still holds what is missing, and every save from here on writes over a little
+more of it, so the Barrow is the first place to go.
+
 ## The Barrow
 
 `Backups` in the World Saves dialog, `World backups` in the command palette, or the Backups button on a failed backup notice all open the same overview. It lists every world BakaLoader can see across every profile, with the owning profile, the number of layers, the total size on disk, and when it last changed. A world another profile is running shows a green marker beside it.
@@ -51,6 +73,8 @@ If no worlds have been found at all: "No worlds found on disk. BakaLoader looks 
 ![The backup manager with no worlds](images/empty-barrow.png)
 
 Click a world and you get its own panel: the live world at the top, then every layer with its kind badge, size, in game day, and age. Each layer row has `RESTORE` and a red delete chip.
+
+Until 1.2.6 the first realm on a machine was an exception to all of that, and not a small one. Every one of its worlds read as unclaimed, a world it was running right then never showed the green marker, and `Delete` was offered for a world the host side would refuse the moment you had typed its name into the confirm box. The reason was that the first realm keeps no save folder of its own by design, it uses the app wide one, and the overview compared that blank against the folder it was walking, which can never match. The delete gate had always applied the fallback the blank means; the overview did not. It does now, so the realm every host starts on is listed exactly as an added one is.
 
 ![The backup overview, listing every world on disk](images/modal-barrow.png)
 

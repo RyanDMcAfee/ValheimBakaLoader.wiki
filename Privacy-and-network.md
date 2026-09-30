@@ -54,7 +54,7 @@ Turning the switch back off stops it immediately. See [Hexium](Hexium).
 
 New in 1.2.0. English is built into the app and needs no file, so a window that has never been near the globe in the corner asks for nothing here and downloads nothing. Everything below is about a window that has picked another language, and the last paragraph is the one request BakaLoader makes here without being asked.
 
-Open the globe, or expand the Upkeep card, and BakaLoader makes two reads, both to the addresses already listed above. First it asks the GitHub API for the release matching the version you are running, because the manifest is an asset found on that release by name rather than an address somebody typed into the source. Then it downloads that manifest, `lang-manifest.json`, which is the list of published packs with a size and a checksum for each. The manifest is taken at its word for six hours rather than fetched on every glance, the same floor the update check keeps, and a copy is kept on disk so a machine with no network still draws the menu out of what it saw last time.
+Open the globe, or open the Settings screen's App tab, and BakaLoader makes two reads, both to the addresses already listed above. First it asks the GitHub API for the release matching the version you are running, because the manifest is an asset found on that release by name rather than an address somebody typed into the source. Then it downloads that manifest, `lang-manifest.json`, which is the list of published packs with a size and a checksum for each. The manifest is taken at its word for six hours rather than fetched on every glance, the same floor the update check keeps, and a copy is kept on disk so a machine with no network still draws the menu out of what it saw last time.
 
 Pressing a language makes the third request: the pack file itself, from the same release, checked against the size and the checksum the manifest published before anything is written. A pack that does not weigh or hash what was promised is not installed.
 
@@ -70,19 +70,30 @@ The unattended one is this. If you are reading a language other than English and
 
 ## The heartbeat
 
-Every five minutes while the app is open, starting twenty seconds after launch, BakaLoader sends three fields:
+Every five minutes while the app is open, starting twenty seconds after launch, BakaLoader sends three fields, and since 1.2.6 a fourth when you have pressed anything since the last beat:
 
 ```
-{ "deviceHash": "...", "appVersion": "1.2.0", "serverRunning": true }
+{
+  "deviceHash": "...",
+  "appVersion": "1.2.6",
+  "serverRunning": true,
+  "commands": { "8f2a1c4e9b70d356": { "kick": 3, "restart": 1, "modUpdate": 2 } }
+}
 ```
 
 `deviceHash` is a one way hash of your MAC address and machine name. It cannot be turned back into either. `appVersion` is the version of the app. `serverRunning` is a true or false.
+
+`commands` is how many times each host command was pressed since the last beat, per realm. Pressed, not ran: the count is taken when the button is pressed, so a command the server refused is still one press. Counts and nothing else. The realm is a one way key over a random value this install keeps to itself and the realm name together, sixteen characters of a SHA-256, so two realms on one machine are told apart without either NAME leaving it, and the same realm name on two machines is two different keys. That random value is made once, the first time a count is taken, kept in `userprefs.json` as `analyticsSalt`, and never sent anywhere. Until 1.2.6 the key was salted with `deviceHash` instead, which travels in the same beat as the counts: anybody holding one beat held the salt and could hash a list of server names against it until one matched, so the counts were anonymous and the key beside them was not. A key whose salt is published beside it is not a one way key. The command names are a fixed short list of BakaLoader's own (`kick`, `cleanse`, `restart`, `modRemove` and so on), never an argument: a count of kicks travels and never who was kicked. A console line you type yourself is counted under its VERB and nothing after it, so `rcon.baka_spawn` travels and the prefab, the coordinates and the player name do not. That verb is the only key a host types, so it is held to plain ASCII letters, digits, underscores and dots, cut to twenty four characters: a line whose first word carries any other character is not counted at all rather than counted with that character taken out, because most of a name is still a name and Valheim names are very often written in a script that is not ASCII. At most sixty four different keys per realm, so a line you mistyped all evening cannot grow the beat. A command that names its own realm (a config write, a start, a realm save) is counted against THAT realm rather than against whichever one the window happens to be showing.
+
+The counts live in memory and nowhere else. Closing BakaLoader throws away whatever had not been sent, and only a beat the backend actually accepted clears them. With the switch off nothing is counted at all, not held back for later.
+
+It is there so there is some idea of which parts of the window anybody uses, which is what decides where the next release's work goes.
 
 No addresses, no server name, no world name, no passwords, no player names, no world data. Nothing else is in the request.
 
 It exists so there is some idea of how many people are running which version, which is the thing that decides whether a version has to keep being supported.
 
-Turn it off with `Share anonymous usage stats` in the Upkeep card on the [Dashboard](Dashboard-(Hearth)). The switch is read fresh on every beat, so turning it off stops it immediately.
+Turn it off with `Share anonymous usage stats`, on the Settings screen's [App tab](Settings-(World)#the-app-tab) since 1.2.6 and in the Dashboard's Upkeep card before that. The switch is read fresh on every beat and again on every press, so turning it off stops both the sending and the counting immediately.
 
 If the send fails, nothing happens. It is logged at debug level and never shown to you.
 
@@ -158,7 +169,7 @@ Check the download against the release page, read the source if you want to, and
 
 ## Questions people ask
 
-**Does it phone home with my server details?** No. The heartbeat is three fields and none of them are about your server beyond whether one is running.
+**Does it phone home with my server details?** No. The heartbeat is three fields, plus a count of button presses per realm under a one way key, and none of them are about your server beyond whether one is running.
 
 **Can I run it fully offline?** Mostly. Mod scanning and updates need Thunderstore, the update check needs GitHub, and the public address line needs ipify. Everything else works with no network at all.
 

@@ -42,7 +42,7 @@ Symptoms, likely causes and what to check. If none of this covers it, the log us
 
 ## Thunderstore cannot be reached
 
-**A scan says Thunderstore could not be read, or the app sat there for a long time and found nothing.** Open the Upkeep card on the [Dashboard](Dashboard-(Hearth)) and press `Test connection`. It asks thunderstore.io the same questions BakaLoader asks it, one at a time: what the Windows proxy settings make of the address, whether the name resolves, whether port 443 opens, whether the secure handshake completes, and then it reads the package index three ways, the ordinary way and once with each of the two switches. The last line says which combination worked and which switch to turn on.
+**A scan says Thunderstore could not be read, or the app sat there for a long time and found nothing.** Open the Connection card on the [Dashboard](Dashboard-(Hearth)) and press `Test connection`. It is its own card from 1.2.6, below Upkeep; before that the same three switches and this button were the bottom half of Upkeep. It asks thunderstore.io the same questions BakaLoader asks it, one at a time: what the Windows proxy settings make of the address, whether the name resolves, whether port 443 opens, whether the secure handshake completes, and then it reads the package index three ways, the ordinary way and once with each of the two switches. The last line says which combination worked and which switch to turn on.
 
 **`Do not use the Windows proxy for Thunderstore`.** BakaLoader follows the proxy settings Windows holds, including automatic detection, and `curl` does not. A proxy entry nothing is listening on, or an automatic lookup that never answers, makes every request sit and wait while `curl` on the same machine goes straight out. With this on, BakaLoader goes straight out too.
 
@@ -54,7 +54,7 @@ Both switches are off unless you turn one on, and both apply to everything BakaL
 
 **`Detailed log`.** The third switch on that card, and the only one that changes nothing about how BakaLoader reaches the internet. With it on, every web request BakaLoader makes writes a line when it goes out and a line when it comes back, the connection test's own four reads included: the address and the proxy in front of it on the way out, then the status, the size of the answer and how long the answer took to start arriving, or the exception when it failed. With `Connect over IPv4 only` on there is a third line for the address that was actually dialled. No header, no body, no query string and no webhook key goes in with any of them. It is off by default and worth turning on only while you are chasing a problem, because the lines arrive fast on a busy install. There is more on it under [Reading the app log](#reading-the-app-log) further down this page, and a short answer in the [FAQ](FAQ).
 
-**A scan says the site could not be read and names a reason.** Since 1.2.4 the failure panel says what kind of failure it was, in words: the site did not answer in time, the connection could not be opened, the secure handshake did not complete, the answer could not be read, the site answered with something that was not its package list, or another scan was already holding its turn. Under that it says how long BakaLoader will leave the site alone before it asks again. That wait is worded from the moment the site can next be asked, each time the panel is drawn, and once that moment has passed the line says the site can be asked again. It does not tick down on its own while you sit and watch it, and coming back to the Mods hall does not refresh the panel: opening the hall starts a scan straight away, which asks the site again without waiting it out. Pressing `Try again` does the same.
+**A scan says the site could not be read and names a reason.** Since 1.2.4 the failure panel says what kind of failure it was, in words: the site did not answer in time, the connection could not be opened, the secure handshake did not complete, the answer could not be read, the site answered with something that was not its package list, or another scan was already holding its turn. Under that it says how long BakaLoader will leave the site alone before it asks again. That wait is worded from the moment the site can next be asked, each time the panel is drawn, and once that moment has passed the line says the site can be asked again. It does not tick down on its own while you sit and watch it. From 1.2.5 coming back to the Mods hall leaves the wait alone: opening the hall, switching realm, and the re-scan that follows an install, an update or a removal all read the list BakaLoader is already holding, so the rows stay where they are with `Not checked` beside them. `Scan Thunderstore` and `Try again` on the failed panel are the only two things that clear the wait and ask the site straight away.
 
 ## Mods
 
@@ -180,6 +180,20 @@ Then there is a second reason for an empty looking table, and it is the intended
 
 **It says another BakaLoader is already running.** Only one instance can own the server, because closing one would kill it. The dialog offers to close the new window.
 
+**BakaLoader still starts with Windows after I turned the switch off.** The entry that starts it was written while BakaLoader was running as administrator, so it sits in the machine wide part of the registry, and an ordinary run cannot take that one away. From 1.2.5 a note under the switch says so, on the Settings screen's [App tab](Settings-(World)#the-app-tab) since 1.2.6 and in the Dashboard's Upkeep card before that. Either run BakaLoader as administrator once with the switch off, or open Task Manager, go to the Startup tab, and turn the BakaLoader entry off there. Task Manager lists startup apps by what is written on the file rather than by the name of the registry value, so look for `ValheimBakaLoader`, published by `RyanDMcAfee`. The Startup apps page in Windows Settings shows the same list if you prefer it. BakaLoader now only ever writes the entry for your own account, so this cannot happen to an entry it made itself. If that machine wide entry names a different copy of BakaLoader, turning the switch off leaves it exactly where it is, because it belongs to a copy whose switch you did not touch: the note gives its path, and the Task Manager route is the way to clear it.
+
+**BakaLoader stopped starting with Windows after I moved or renamed its folder.** The entry still names the folder it was written for, which is now empty, so Windows starts nothing and the switch goes on reading on. From 1.2.5 the first launch from the new folder puts the entry right on its own, so opening BakaLoader once from where it now lives is the whole fix. It repairs an entry under your own account only, and only when the switch is on: with the switch off nothing is looked at, and a machine wide entry is left alone because an ordinary run cannot write that one. From 1.2.5 it also writes the entry again when there is none at all and the switch is on, which is what a cleanup tool, a preferences file carried to another machine or a second Windows account leaves behind.
+
+**The log is full of `Could not read the startup entry under HKEY_LOCAL_MACHINE`.** Harmless, and gone in 1.2.5. Every read of the startup setting used to ask Windows for write access to the machine wide key, which a normal account is always refused, and the refusal was written down as though something had failed. It happened on every save of the card the switch was on, because that card posts all of its switches together. Reads are read only now, so nothing is logged for them, and a save that did not move that switch writes nothing to the registry. Both keys are still READ every time the App tab is opened and every time you save it, which is how it knows whether to put a note under the switch, and a read of either key is something an ordinary account is allowed to do.
+
+**The note says Windows starts a different copy of BakaLoader.** You have more than one copy installed, and the startup entry names one that is not the one you are reading this in. BakaLoader does not move it for you, because which copy Windows should start is a choice only you can make. If the entry is your own account's, the note names the path and turning this switch off and then on again points Windows at the copy you are in. If it is the machine wide one, an ordinary run cannot rewrite it either: turn the BakaLoader entry off in the Startup tab in Task Manager, or on the Startup apps page in Windows Settings, or run that other copy as administrator once with its own switch off. Your own account's entry is still written and kept right while that one stands, so BakaLoader starts the copy you are in as well as the one the machine wide entry names, and both notes are shown at once rather than the machine one hiding the other.
+
+**The note says Windows starts a different copy as well as the copy this PC starts for every account.** This is the same two copies, with one difference: the machine wide entry already starts the copy you are in for everybody, so your own account needs no entry at all and BakaLoader asks Windows to remove the stale one on every save and at every launch. An entry still standing over that is one Windows would not let go of, which is why this note does not tell you to turn the switch off and on again: that walks straight back into the same refusal. Turn the BakaLoader entry off in the Startup tab in Task Manager, or on the Startup apps page in Windows Settings, which shows the same list. Neither needs administrator rights, and the copy you are in goes on starting with Windows either way.
+
+**The note says Windows refused to write the start entry.** Something on this machine would not let BakaLoader write to `HKEY_CURRENT_USER`, usually a policy set by whoever manages the PC or a security tool watching the Run key. The switch stays on in BakaLoader because that is what you asked for, but nothing will start with Windows until the write goes through, so the note is there rather than a switch that reads on and does nothing. The application log carries the reason Windows gave, which is the thing to show whoever manages the machine. The note is worked out again every time the card opens, so it is still under the switch after a restart, not only in the moment you moved it.
+
+**The note says the switch is off but Windows is still set to start BakaLoader for this account.** Usually the same wall, on the way out: BakaLoader asked Windows to take your account's entry away when you turned the switch off and Windows said no, and the application log carries one line about that per run. A preferences file that was reset, or carried over from another machine, leaves the same entry behind without any refusal in it, which is why the note names the state rather than guessing at the cause. Open Task Manager, go to the Startup tab and turn the BakaLoader entry off there, which needs neither administrator rights nor a restart, or turn the switch on and then off again to let BakaLoader try once more. Task Manager names startup apps by what is written on the file, not by the name of the registry value, so look for `ValheimBakaLoader`, published by `RyanDMcAfee`; the Startup apps page in Windows Settings shows the same list. Until 1.2.5 this said nothing at all: the switch simply read off and BakaLoader kept starting itself.
+
 ## Updating BakaLoader itself
 
 **The app closed for an update and came back on the old version.** The part that swaps the files waits up to two minutes for BakaLoader to close, allows it one more second, and then checks whether the process has really gone. If it is still there it stops and writes nothing at all, which is why you are back on the version you had rather than on half of each. Nothing is damaged and there is nothing to clean up. Check that no BakaLoader window is still open, including one behind another window and one opened by a profile set to start with the app, then open the update dialog again from the pill or the sidebar version and take it again. With `Auto-update BakaLoader` on, it stages the same update again by itself the next time it looks.
@@ -206,7 +220,7 @@ The first line of every session says how much detail the log is going to carry a
 
 Two ways, and either one is enough.
 
-**The switch.** `Detailed log` sits on the Upkeep card on the [Dashboard](Dashboard-(Hearth)), under the two connection switches. It takes effect the moment you move it, with no restart, and the log says which way it went: `Log level Verbose (Detailed log turned on)` or `Log level Debug (Detailed log turned off)`.
+**The switch.** `Detailed log` sits on the Connection card on the [Dashboard](Dashboard-(Hearth)), under the other two connection switches and above `Test connection`. That card was the bottom half of Upkeep until 1.2.6. It takes effect the moment you move it, with no restart, and the log says which way it went: `Log level Verbose (Detailed log turned on)` or `Log level Debug (Detailed log turned off)`.
 
 **The command line.** Start `ValheimBakaLoader.exe --verbose` and the detailed log is on for the whole session whatever the switch says. Use this when the thing that will not work is the window itself, or when you want one detailed session without changing a saved setting. While it is in force the switch on the card is drawn on, cannot be moved, and says underneath that the command line set it; your saved preference is left exactly as it was.
 
@@ -231,6 +245,90 @@ The address is written as the scheme, the host and the path, and nothing else: n
 Turn it back off when you are done. It is a lot of lines.
 
 For a quick copy without opening a file: filter the Log screen, search for what you need, and press `copy`. It copies exactly what is visible.
+
+## What changed in the log in 1.2.6
+
+Four lines a host reads were saying the wrong thing, and all four are fixed.
+
+**`RCON connected to 127.0.0.1:25575` is written once.** The roster poller opens a fresh RCON
+connection every few seconds for as long as a server runs, and every one of those used to
+write that line at Information. On a machine that leaves a world up all evening it was ninety
+two percent of the whole application log, and the Recent log card showed nothing else. Now it
+is one line when the connection comes up, one `RCON lost` line when it goes away, and the
+routine re-connects in between go to the detailed level where they belong.
+
+**Names and paths are written once, not wrapped in their own quotes.** Lines read
+`Provisioning isolated install for '"Walk 1.2.5"'` and
+`Installed "Smoothbrain-Sailing" v"1.1.8" to "D:\...\Smoothbrain-Sailing"""`. Every sentence
+in the app already puts its own quotes or its own context around a value, and the logger was
+adding a second set on top. It writes the value as itself now.
+
+**The connection test prints its verdict.** The result line read
+`Connection test for "thunderstore.io": "ok" (hearth.upkeep.connection.verdict.ok)`, with the
+raw name of the sentence where the sentence should be. It carries the sentence now.
+
+**The routine language pack check does not report a failure it expects.** BakaLoader asks
+GitHub for the release page of the version it is running, and for a version whose page is not
+up yet the answer is 404 every time. That was written as a red failure line, followed by a
+silent fallback to the newest release that does carry packs. It now writes
+`No release page yet for this version; using the newest pack available.` at the detailed
+level, and the ordinary failure line is untouched for every other answer.
+
+**A realm switch says what it really did.** The Saga wrote
+`[Thunderstore] reading the community listing index` on every switch, while the application
+log recorded no request at all: the listing already held was reused, which is what a switch is
+meant to do. The line now says that is what happened, and the network wording is kept for a
+press of Scan, which really does ask the site.
+
+## A download that stops half way
+
+**BakaLoader opened and then nothing happened: no window, no server, and the only way out was
+Task Manager.** That was a stalled download on the splash screen, and it is fixed in 1.2.6. The
+self-update check is one of the steps the window waits for, and the download it makes had no
+clock that covered the case where a site answers its headers and then stops sending. The five
+minute ceiling BakaLoader set is released the moment the first line comes back, so the read
+simply never ended and the window never opened.
+
+Every download in the app is held to three clocks now.
+
+| The clock | What it bounds | Why it is separate |
+|---|---|---|
+| The header wait | How long the first line back may take | A site that will not speak at all is a different failure from a slow one, and it should cost seconds. |
+| The whole-body wait | How long the download may take from the first byte to the last | A ceiling over everything, so a download that keeps trickling for an hour still ends. |
+| The idle window | How long the body may go with nothing arriving | This is the one that catches the real failure. It starts again on every byte, so a large pack on a slow line is never cut off for being slow, and a connection that has stopped delivering is over in seconds. |
+
+Each of the splash screen's launch steps also has a deadline of its own. A step that runs over
+writes one line into the application log and the window opens without it, so a slow site delays
+your window by seconds rather than for good.
+
+**A scheduled restart left the world down.** The restart window stops the server, moves the
+loader on, applies the mod updates, and starts it again. Both of those middle steps promised in
+their own documentation that a failure was logged and the restart carried on, and both kept
+that promise only for a step that FAILED. A step that HUNG was different: the relaunch sits
+behind it, so one stalled download held the world down with nothing in the log after
+`Applying pending mod updates before restart`. Both steps now have a ceiling, and when one runs
+over the log says so and the world comes back up with what is on disk.
+
+The ceiling STOPS the step rather than walking away from it, which matters more than it sounds.
+Both of those steps write into the install: the mod one takes the mods one at a time and for
+each one it copies the folder aside, empties it and copies the new files in, and the loader one
+replaces the loader core beside the server. Starting the server while that was still going was the worse of the two
+outcomes, because Windows locks a library the moment the server loads it, so an emptying folder
+half succeeds and the mod is left broken. The step is told to stop when the ceiling is reached,
+it stops between mods and before any folder is touched, and the relaunch waits for it to let go.
+Everything already replaced stays replaced and the log names the mod it stopped at.
+
+**A mod scan never came back, and `Scan` said a scan was already in progress for the rest of the
+session.** That was the second mod site's index read, which had the same shape of problem plus
+one more: the one turn to read the index was taken with no deadline, so every caller queued
+behind a stalled read waited the whole of it out. The read is bounded now, so is the wait for a
+turn, and a failed read writes the memo the other callers are answered from.
+
+**`Install the mods BakaLoader needs` went out through a proxy I had switched off.** That
+button built its own web client rather than asking the app for one, so the Connection card's two
+switches, the fifteen second connect timeout and the `Detailed log` all missed it, and it held
+the entire download in memory with no size limit. It goes out on the app's own client now and
+writes to a file under a limit.
 
 ## Reporting something
 

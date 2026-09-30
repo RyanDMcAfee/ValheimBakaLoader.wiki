@@ -16,6 +16,26 @@ The chips down the left of the sidebar are your servers. Click one to switch.
 
 **World** defaults to a safe version of the name. Leave it and a new world is created with that name.
 
+**Realm password** is this realm's own, and it is required. `Roll one` fills the box with a
+random password made of letters and digits that do not look like each other, which is worth
+using when somebody else has to read it off a screen and type it. The rules are the game's:
+at least five characters, and it may not contain the realm name or the world name. BakaLoader
+says which rule a password breaks before anything is created rather than at the first start.
+
+New in 1.2.6. Before this the form had no password box at all, and the new profile was seeded
+from whichever realm you happened to be standing on, so it came up on that realm's password.
+A realm you had never told anybody the password of was reachable by everybody who knew the
+other one's.
+
+**List in the community browser** is off, and it stays off however the realm you are standing
+on is set. On, the game lists this realm in its public server browser and anyone can find it
+and try the password. Off, players join it by address or through the invite the Dashboard
+hands you. This was inherited from the standing realm too, so a realm forged from a listed one
+went up listed with nobody asking.
+
+The RCON password is generated fresh for every new realm. Two realms sharing one would mean
+the secret you hand out for one of them opens the other as well.
+
 **World seed** only applies to a world that does not exist yet. A world's seed is fixed forever once it is created.
 
 Three switches, all on by default.
@@ -24,11 +44,29 @@ Three switches, all on by default.
 
 **Copy this server's mods to start** seeds the new install with the mods the current server has. It turns itself off when Separate install is off, because there would be nothing to copy into.
 
-**Separate save folder (own worlds/backups)** puts this server's worlds in `<save folder>\servers\<name>` instead of the shared one.
+**Separate save folder (own worlds/backups)** puts this server's worlds in `<save folder>\servers\<name>` instead of the shared one. Off means the SHARED folder, which is the only other thing it can honestly mean.
+
+That last sentence is new in 1.2.6 and it used to be untrue. The new profile is seeded from the settings of the realm you are standing on, and turning this switch off left that field alone, so founding a realm from an isolated one with the switch off pointed the new realm at THAT realm's private folder: not its own and not the shared one. The worlds were written into the other realm's folder, its world list showed the other realm's worlds, the note under the Directories boxes said their worlds never mix, and from then on neither realm could be deleted with its files because each named the other as sharing the folder. The collision warning stayed silent because it only fired when the two realms also shared a world NAME. Off now clears the field, so the new realm falls back to the app wide folder, and a realm pointed at another realm's private folder is warned about whether or not the world names happen to match.
+
+If you leave the realm name empty the form says `Give the realm a name.` under the box and
+marks it, rather than moving the cursor and saying nothing.
 
 Ports are picked for you and the field note shows what they will be. `Forge realm` creates it.
 
 A new profile never has Autostart on, so a server you just made never surprises you by starting on the next launch.
+
+## Duplicating one
+
+`Duplicate…` on the chip menu opens the same form with the realm it came from behind it. From
+1.2.6 it says so: the heading reads `Duplicate <name>` and the button reads `Duplicate realm`,
+so a form that is about to copy a realm no longer looks like the form that founds a new one.
+The password box and the community-listing switch arrive filled in from the source realm, so
+you can see what the duplicate is about to keep before you create it, and change either.
+
+Whether the source world can be copied is asked the moment the dialog opens. If that realm is
+running it right now, or the world is not in its save folder any more, the copy switch is
+already off with the reason under it. Before this the copy was attempted at the end, failed
+there, and left a stack trace in the log.
 
 ## What "separate install" actually does
 
@@ -41,6 +79,8 @@ Inside `BepInEx`, `core` and `patchers` are junctions too. `plugins`, `config` a
 The loose files in the root, including the exe itself, are hard linked if they are on the same drive, or copied if not.
 
 So two servers with separate installs share the game and share nothing that matters: installing a mod on one never touches the other, and each has its own configs.
+
+Three things deliberately do not travel into a new install, all of them from 1.2.6. `items.json` is the item list BakaLoader's indexer plugin writes at the BepInEx root, and it describes the mod set of the install it sits in: a realm provisioned with no mods inherited the other realm's list, so the spawn picker offered mods this realm does not have and a spawn was accepted for a prefab the server has never heard of. A realm writes its own list at its first start, and until it has, the picker says so. `LogOutput.log` is the loader's record of what it loaded, and a new realm opening its loader log to read a copy of another realm's session is the same kind of lie. And `.bakaloader-bepinex-backups` is bookkeeping about the BASE install's loader, tens of megabytes of it, which nothing in an instance will ever read, restore or prune.
 
 One honest exception, worth knowing before you remove anything. Because `patchers` is a junction and not a copy, there is only one of it behind all of your separate installs. A patcher mod sitting in there is there for every server, and removing a patcher mod on one server removes it for all of them. Plugins, configs and cache are real per server copies and behave the way you would expect. See [Patcher mods](Mods#patcher-mods).
 

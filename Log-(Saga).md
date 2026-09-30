@@ -64,6 +64,8 @@ The server's raw output is noisy. Three kinds of line are dropped before you see
 
 Each line is tagged by severity, and BakaLoader's own lines are prefixed with `[BakaLoader]` or the subsystem that wrote them, like `[Thunderstore]` or `[Herald]`.
 
+The lines themselves are English on every install, whichever [language](Languages) the window is in. A log line is a record of what happened on this machine, so it reads the same for you as it does for whoever you paste it to, and the server's own output is English regardless. The screen around the log, the pills, the search box, the buttons and the settings dialog, follows your language like the rest of the window.
+
 The output is read as UTF-8. Until 1.2.0 BakaLoader never said how to read it, and a redirected stream with nothing said about it is decoded with whatever code page the machine is set to, so a line carrying a name written in Greek, Cyrillic or Japanese arrived as one accented Latin character per byte, here and everywhere this stream feeds. Names in any alphabet now read on this screen the way they were written. See [Players](Players-(Vikings)).
 
 ## When there is nothing yet
@@ -71,6 +73,14 @@ The output is read as UTF-8. Until 1.2.0 BakaLoader never said how to read it, a
 "No log lines yet. BakaLoader and the server both write here. Start the server and the first lines arrive within seconds." with a `Start the server` button.
 
 ![The log before anything has been written](images/empty-log.png)
+
+New in 1.2.6, there is a second one. A pill and the search box between them can hide every
+line, and the screen used to go to about thirteen hundred pixels of black with no word on it,
+which reads as broken rather than as narrow. It now says "No lines match" with a
+`Show every line` button that empties the search box and puts the pill back on All. It stays
+up while the server keeps writing, because the lines that arrive are hidden by the same pill
+and the panel is still empty; the moment a line arrives that the pill does show, the note goes
+and the line is there.
 
 ## How the roster and the timings are read from this log
 

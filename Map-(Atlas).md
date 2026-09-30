@@ -109,3 +109,17 @@ For what changed in the Deep North and Ashlands terrain, and how the cache works
 **My map looks nothing like my world.** A mod that changes world size or biome placement will do that. The pill in the toolbar says whether one was detected. If nothing is detected and the map is still wrong, open an issue with the seed.
 
 **How long does a redraw take?** It depends on the pixel count and the CPU. Progress is reported as a percentage while it runs. Ashlands pixels are the expensive ones.
+
+## Text size and the map's own labels
+
+The `Text size` setting on the Settings screen's [App tab](Settings-(World)#the-app-tab) zooms
+the whole window, and the map's own labels come with it. The chart is drawn on a canvas, and a
+canvas font is a number of CSS pixels, so it looks at first as though a zoom could not reach it.
+It does: zooming the page raises the ratio of screen pixels to CSS pixels by the same amount,
+and the chart is drawn through that ratio, so an eleven pixel label grows on screen exactly as
+an eleven pixel sentence beside it does. Nothing multiplies it a second time. The place names
+beside the pins, the portal tags, the build-site labels and the `unexplored` note in the fog all
+grow with everything else, and the chart is redrawn as the window's own size changes under it.
+
+The map's LINES, circles and pin dots are not scaled: they are the map rather than words about
+it, and a pin twice the size would cover the ground it is pointing at.

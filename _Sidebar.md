@@ -33,6 +33,7 @@
 [The condition bar](The-condition-bar)
 [Command palette and shortcuts](Command-palette-and-shortcuts)
 [Privacy and network](Privacy-and-network)
+[Client companion](Client-companion)
 
 **Reference**
 

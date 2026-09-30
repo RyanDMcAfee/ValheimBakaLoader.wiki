@@ -8,7 +8,7 @@ BakaLoader is a Windows app that runs your Valheim dedicated server. Start it, k
 
 ## The nine screens
 
-Each screen has a plain name with its Norse name as a caption. A `Show Norse names` switch in Upkeep hides the captions.
+Each screen has a plain name with its Norse name as a caption. A `Show Norse names` switch on the Settings screen's App tab hides the captions.
 
 | Screen | What it is for |
 |---|---|
@@ -24,7 +24,7 @@ Each screen has a plain name with its Norse name as a caption. A `Show Norse nam
 
 ## New in 1.2.0
 
-**BakaLoader can show itself in a language other than English.** A globe in the title bar lists every language it knows about, each written in its own name. Pick one and the window is in that language without reloading anything. English is built into the app; the four packs published with 1.2.0, Russian, Japanese, Simplified Chinese and Traditional Chinese, are downloaded once from the release they belong to, checked against the byte count and the checksum published with them, and kept beside your settings. Your players are a separate choice: **Messages to players** in Upkeep decides what language the in game restart countdown and the Discord posts are written in. See [Languages](Languages).
+**BakaLoader can show itself in a language other than English.** A globe in the title bar lists every language it knows about, each written in its own name. Pick one and the window is in that language without reloading anything. English is built into the app; the four packs published with 1.2.0, Russian, Japanese, Simplified Chinese and Traditional Chinese, are downloaded once from the release they belong to, checked against the byte count and the checksum published with them, and kept beside your settings. Your players are a separate choice: **Messages to players**, on the Settings screen's App tab, decides what language the in game restart countdown and the Discord posts are written in. See [Languages](Languages).
 
 **BepInEx can be looked after for you, once you say so.** A row above the mod table says whether the loader is installed, which version you have and whether BakaLoader is keeping it current. Nothing is written to your loader and nothing is downloaded for it until you have answered the question BakaLoader asks about it with a yes: it comes up as a dialog on your first Start press and stands as a row on the Dashboard until it is answered, and closing it is not an answer. After a yes it puts BepInEx in when it is missing, moves it to a newer pack inside any restart window, and fetches it first when you paste a mod link with no loader installed. A BepInEx you already have is brought into its care the same way, with a copy of everything replaced kept beside the install, while one another mod manager drives is left alone either way. One BepInEx is shared by every server on an install, so the row is the same on all of them and a write waits until they are all stopped. See [BepInEx](BepInEx).
 

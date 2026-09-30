@@ -87,7 +87,7 @@ Server restart cancelled.
 
 If an automatic mod update is riding along, each message gains " (2 mod updates pending)".
 
-Those are quoted in English because that is what everyone has by default. From 1.2.0 the words your players read are written in whatever `Messages to players` in the Upkeep card is set to, which follows your interface language unless you pick another one for them, and the same setting covers the Discord posts. The countdown chip on BakaLoader's own window is not part of it: that one is yours and follows the interface, so a restart counting down says the same thing twice at once, once in your players' language in the chat and once in yours on your window. Your players install nothing for this, because Valheim draws the chat itself. See [Languages](Languages).
+Those are quoted in English because that is what everyone has by default. From 1.2.0 the words your players read are written in whatever `Messages to players` on the Settings screen's App tab is set to, which follows your interface language unless you pick another one for them, and the same setting covers the Discord posts. The countdown chip on BakaLoader's own window is not part of it: that one is yours and follows the interface, so a restart counting down says the same thing twice at once, once in your players' language in the chat and once in yours on your window. Your players install nothing for this, because Valheim draws the chat itself. See [Languages](Languages).
 
 Pressing Restart again during a countdown skips to the end: it sends "Server restarting NOW!" and restarts. Cancelling sends the cancelled message instead.
 

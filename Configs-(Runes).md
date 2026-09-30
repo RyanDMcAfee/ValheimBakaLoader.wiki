@@ -38,6 +38,15 @@ The box narrows the list on screen and does nothing else. Opening, reading, savi
 
 Switching to a different file with unsaved changes asks the same "Discard changes?" question.
 
+Switching to a different **server** does too, since 1.2.6, and before that it was worse than a
+missing prompt. The editor holds the file name, the text and the unsaved mark; the list redrew
+for the new server while the unsaved text stayed in the box, because the editor deliberately
+does not re-read a file you are part way through editing. One press of `Save` then wrote the
+previous server's text into a file of the same name on the new server, with no prompt, no toast
+and nothing in the log. A switch away from an unsaved file now asks, and if you discard it the
+editor is emptied with the server it belonged to. A save also names the server the file was read
+from, and the host side turns down a write for any other, so the two locks are independent.
+
 ## When changes take effect
 
 BepInEx reads a config when the plugin loads, which is at server start. Some mods watch their config file and re-read it live, but most do not, and you cannot tell which from here.
