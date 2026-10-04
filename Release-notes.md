@@ -2,6 +2,59 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.7
+
+**The RCON line no longer floods the log.** The roster poller reconnects every five seconds for as
+long as a world is up. 1.2.6 moved the line it wrote each time from Information to Debug, but Debug is
+the level every install writes at, so `RCON reconnected` was still half of the application log and
+most of the Saga on screen. It is written only while `Detailed log` is on now, and so is the retry
+against a world that is down. One `RCON connected` line when it comes up and one `RCON lost` when it
+goes away remain.
+
+**A bigger text size no longer takes the map's place names away.** The chart hides names once there
+is too little room to read them, and that decision was made in CSS pixels while `Text size` is a page
+zoom, so the same world in the same window drew every portal and altar name at `Normal` and none of
+them at `Large`. It is made in screen pixels now, so a chart of the same size on the glass shows the
+same names at every size. See [Map (Atlas)](Map-(Atlas)).
+
+**The Waypoints list says what a map-table pin is called.** Valheim stores the pins it drops for you
+as its own internal names, so the list printed `$enemy_gdking` and `$hud_pin_hildir1` two rows under
+an altar reading `The Elder`. They are words now, the same words the game uses, and a name BakaLoader
+has not met is made readable rather than printed raw. The altars group reads the same entry per place
+as the pins do, so in a language other than English the altar and the pin for one boss still say the
+same thing. See [Map (Atlas)](Map-(Atlas)).
+
+**A language pack older than the app is offered the newer one.** A host holding the 1.2.0 Japanese
+pack was told "newer sentences in English until the 1.2.6 pack is out" while BakaLoader was holding
+the published list that named the 1.2.6 pack with every line in it. The row says what is really
+there and carries an **Update** button, and the background refresh now asks about the language the
+window is reading rather than the one that was saved when it opened. That refresh shows itself while
+it runs: the row draws the same bar a pack you pressed draws, and no row offers an **Update** while
+a pack is being written, so a press can no longer be refused for a download nothing had mentioned.
+See [Languages](Languages).
+
+**Every switch says what it is to a screen reader, and the ones in dialogs answer a keyboard.** The
+window's switches said they were switches and which way they were set, and never what they were
+about. Each is tied to its own label now. The four switches in the new-realm dialog were still
+mouse-only, which meant a host working from the keyboard could not list a new realm publicly or stop
+it inheriting the mods of the realm they were standing on; every switch a dialog draws goes through
+the same road as the rest, and one a dialog has turned off because the server side refused it
+answers neither `Enter` nor `Space`.
+See [Command palette and shortcuts](Command-palette-and-shortcuts).
+
+**Smaller things.** The command palette's landings on `Text size`, `Interface language` and
+`Start with Windows` scroll the row into view, mark it and focus the control instead of leaving you
+to find it. The band naming the realm you are editing stands down on the Settings screen's App tab,
+where nothing belongs to a realm. The empty `World saves` chart keeps to its own row instead of
+pushing its rune onto the line above when the card is short. A scan that found one mod says `1 mod`.
+`3h ago at 0937` is written `3h ago at 09:37`, through the same clock format as everything else. The
+loader row reads `Shares this BepInEx with 3 other servers`. And the log went quieter: the three
+ways a restart window can end without updating BepInEx (another server up, the window ran out,
+another write already running) are written out loud once and at `Debug` on a repeat, the way that
+window's other three endings already were; and the note about a world with no readable header,
+which one start wrote nine times, is written once per start of that world, with the repeats inside
+one start going to `Detailed log` rather than being dropped.
+
 ## 1.2.6
 
 1.2.5 was never published on its own, so everything it fixed is in this release too and its

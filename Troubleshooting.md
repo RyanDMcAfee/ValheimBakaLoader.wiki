@@ -255,7 +255,10 @@ connection every few seconds for as long as a server runs, and every one of thos
 write that line at Information. On a machine that leaves a world up all evening it was ninety
 two percent of the whole application log, and the Recent log card showed nothing else. Now it
 is one line when the connection comes up, one `RCON lost` line when it goes away, and the
-routine re-connects in between go to the detailed level where they belong.
+routine re-connects in between are not written at all unless `Detailed log` is on. (1.2.6 had
+moved them to the Debug level, which is the level every install writes at, so they still filled
+half the log; 1.2.7 put them behind the switch.) The same goes for a world that is down: one
+`RCON lost` line, and the retry every five seconds is silent until the switch is on.
 
 **Names and paths are written once, not wrapped in their own quotes.** Lines read
 `Provisioning isolated install for '"Walk 1.2.5"'` and

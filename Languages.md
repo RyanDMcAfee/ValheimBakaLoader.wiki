@@ -20,7 +20,13 @@ Press the globe. You get a list of every language BakaLoader knows about, each o
 
 **Not downloaded, 497.4 KB** means there is a pack published for this version and that is what it weighs. The number is the pack's own byte count out of the published list, written the way your machine writes sizes. Press the row and it comes down.
 
-**Using the pack from 1.1.9** means you have a pack, but it was cut for an older BakaLoader. It still works. Anything added to the interface since that pack was made is still in English, and the note at the bottom of the menu says how many lines that is.
+**Using the pack from 1.1.9** means you have a pack, but it was cut for an older BakaLoader. It still works. Anything added to the interface since that pack was made is still in English, and the note at the bottom of the menu says how many lines that is. This row is for the case where nobody has cut a newer one yet; if one has been, you get the row below instead.
+
+**Pack from 1.1.9; the 1.2.7 pack is ready to download, 509 KB** means you are holding an older pack and a newer one has been published. There is an **Update** button on the row. Press it and the newer pack comes down and replaces the one you have, the same way a first download works: if anything goes wrong, nothing on your machine changes and the pack you had is where it was.
+
+Pressing **Update** on a language you are NOT reading fetches the pack and leaves the window in the language it is in; you asked for newer words, not for the window to change under you. Pressing it on the language you ARE reading reloads the words when the pack lands, because that is the only way the new sentences reach the screen.
+
+Until 1.2.7 that row did not exist. A host holding the 1.2.0 Japanese pack on BakaLoader 1.2.6 was told "newer sentences in English until the 1.2.6 pack is out" while the app was holding the list that named `lang-ja-1.2.6.zip`, with every line in it, and the only way to get that pack was to close BakaLoader and open it again with Japanese already saved. BakaLoader also looks for a newer pack for the language you are reading now whenever the menu or the Settings screen's App tab reads the release page, rather than once per launch for whichever language was saved when the window opened.
 
 **No pack published for this version yet** means nobody has cut one.
 
@@ -134,6 +140,10 @@ Everything. Packs live beside your settings, and your chosen language is a setti
 When BakaLoader updates itself, the pack you have was cut for the version before. It keeps working: the window comes up in your language, with the older pack's sentences, and anything added in the new version reads in English until a matching pack arrives. The menu and the dot in the corner tell you how many lines that is.
 
 If a new pack is published for the new version and nothing in the sentences actually changed, BakaLoader copies the pack you already have to the new version rather than downloading it again. A patch release usually costs you nothing.
+
+BakaLoader fetches the newer pack for the language you are reading on its own, in the background, with nothing to press. From 1.2.7 it decides that for whatever language the window is in at the time rather than once for the one that was saved when the window opened, so switching to Japanese mid-session asks about the Japanese pack too. `Check for BakaLoader updates` in the Dashboard's Upkeep card governs it: with that off, nothing is fetched on the app's own account and the **Update** button on the row is the only way a pack arrives.
+
+You can see that refresh while it runs. The row shows the same progress bar and the same **Cancel** a pack you pressed shows, and while any pack is being written no row offers an **Update**: the held button says which language is coming down. Only one pack is ever written at a time, so a second press would have been refused anyway, and before 1.2.7 that refusal was all you got, with nothing on screen that had said a download was running.
 
 Old packs are tidied up on start. The newest two versions of each language are kept, plus whichever one the running version needs, and fonts nothing refers to any more are deleted with them.
 

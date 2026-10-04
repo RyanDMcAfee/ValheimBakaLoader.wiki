@@ -112,6 +112,16 @@ It stands down while a dialog or the palette is open, and while you are already 
 
 Right click a player row, a mod row or a server chip for its own menu. The `⋯` button at the end of a player row opens the same menu, so a trackpad and the keyboard both reach it.
 
+## Switches, from the keyboard
+
+Every switch in the window is a tab stop. `Tab` walks to it, `Enter` and `Space` move it, the one that has the keyboard shows a ring, and each one tells a screen reader what it is and which way it is set. That has been true of the window's own switches since 1.2.6; from 1.2.7 it is true of the ones inside dialogs as well, which is where founding a realm happens: `List in the community browser`, `Separate install (own mods)`, the one that copies this server's mods to start, and `Separate save folder (own worlds/backups)` all answered a mouse and nothing else until then, so a host working from the keyboard could not list a new realm publicly or stop it inheriting the mods of the realm they were standing on.
+
+What a screen reader says also changed in 1.2.7. Thirty-one of the thirty-five switches told it they were switches and which way they were set, and never what they were about: they announced "switch, on" and nothing more, because the words beside a switch were only words beside it. The other four are the ones in the new-realm dialog described above, which did not say they were switches at all. Each one is tied to its own label now, so it is announced by the same sentence you can read next to it, in whatever language the window is in.
+
+A switch a dialog has turned off because the server side refused it, such as copying a world that cannot be copied, leaves the tab order and answers neither `Enter` nor `Space`. It stays on screen with the note that says why rather than disappearing.
+
+When the command palette lands on a named setting, `Text size`, `Interface language` or `Start with Windows`, it scrolls that row into the middle of the screen, marks it for a moment and puts the keyboard on the control, so there is nothing to hunt for afterwards.
+
 ## A worked example
 
 Someone is about to log off and you want to restart, but you are on the Map screen.

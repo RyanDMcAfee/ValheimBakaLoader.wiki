@@ -58,6 +58,10 @@ The note under the forecast says which clock it is anchored to. "Time stands sti
 
 **Waypoints** lists every altar, trader, portal and pin with its coordinates. Clicking one jumps the camera there.
 
+The last group of that list is the pins from your shared map tables. Some of those are pins somebody dropped and named themselves, and those read exactly as they were typed, with one exception below. The rest Valheim puts down for you, and it stores them as its own internal names rather than as words: the stone at Eikthyr's altar is stored as `$enemy_eikthyr`, and Hildir's three errands as `$hud_pin_hildir1` to `3`. Until 1.2.7 the list printed those names as they were stored, so a table pin read `$enemy_gdking` two rows under an altar reading `The Elder`. They are translated now, into the same words the game uses, and the boss pins read the same as the altars above them because both groups read one entry per place: in a language other than English, the altar and the pin for one boss still say the same thing.
+
+The exception for a name you typed is a name you began with a `$`. That is how Valheim writes its own names, and nothing in the file says which of you wrote it, so a pin called `$my spot` is made readable the same way one of the game's unknown names is: the `$` comes off, underscores become spaces and the first letter is capitalised, so it reads as `My spot`. Anything that does not start with a `$` is left exactly as typed.
+
 ## When the map cannot draw
 
 The terrain has one failure message: "The map could not be drawn. Set a seed or start the server once first." That means there is no `.fwl` yet, so there is no seed to draw from.
@@ -123,3 +127,13 @@ grow with everything else, and the chart is redrawn as the window's own size cha
 
 The map's LINES, circles and pin dots are not scaled: they are the map rather than words about
 it, and a pin twice the size would cover the ground it is pointing at.
+
+There is a second half to this that 1.2.6 got wrong. The chart hides place names once there is
+too little room to read them, which is right: at the whole-world view a name beside every portal
+is ink rather than information. That decision used to be made in CSS pixels, and `Text size` is a
+page zoom, so it changed the answer: the same world in the same window drew every portal and
+altar name at `Normal` and not one of them at `Large`. The decision is made in screen pixels now,
+so a chart of the same size on the glass shows the same names at every text size. What does still
+change is the pane: the halls around the map keep their own widths and so take up more of the
+glass at a bigger size, which leaves the chart physically smaller. Zoom in a step, with the wheel
+or by clicking a row in **Waypoints**, and the names come back.
