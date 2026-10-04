@@ -149,7 +149,7 @@ Whether you pressed the button or an unattended run decided to install, the work
 
 1. Read both switches.
 2. Ask GitHub for the latest release and compare the tag with the running version.
-3. Take the release asset named `ValheimBakaLoader-<version>-win-x64.zip`. A release also carries the language packs, which are zips too, so a name that is not that one falls back to the first zip that does not start with `lang-`. (From 1.2.0 to 1.2.1 the updater took the first zip it found and got a language pack; that was fixed in 1.2.2.)
+3. Take the release asset named `ValheimBakaLoader-<version>-win-x64.zip`. A release carries other zips too, the language packs and the client companion, so when nothing has that exact name the fallback is the app's own name SHAPE: `ValheimBakaLoader-` at the front and `-win-x64.zip` at the back, which a release cut under any version string still satisfies and which nothing else this project publishes does. When nothing matches either, the release is reported as carrying no app to install rather than installing whatever else was lying on it. (From 1.2.0 to 1.2.1 the updater took the first zip it found and got a language pack. 1.2.2 made the fallback "the first zip that is not a language pack", which was only right while the packs were the only other thing on a release; 1.2.6 put the client companion there, which sorts first by name and is not a language pack, and the name shape is what replaced it.)
 4. Make `%TEMP%\BakaLoaderUpdate` and download the zip into it, under three clocks: a wait for the headers, a wait for the whole body, and a window with nothing arriving in it. The last one starts again on every byte, so a slow line is never mistaken for a dead one.
 5. Count the bytes that arrived against the size GitHub published for that file, and, when the release carries a digest, take the SHA256 of what landed and compare it too. A download that does not match is refused here, and the version you are on is left exactly as it was.
 6. Open the zip and confirm it really contains `ValheimBakaLoader.exe`.
@@ -183,15 +183,31 @@ The swap cannot be done by the app, because the app is the thing being replaced.
 5. Copy everything already in the install folder aside, so there is something to put back.
 6. Copy everything except `ValheimBakaLoader.exe` into the install folder, and read whether robocopy could do it.
 7. When it could not, put the files from step 5 back, write down why where BakaLoader can read it, start the app it did not replace, and stop.
-8. Otherwise copy the exe last.
+8. Otherwise take the SHA256 of the launcher that arrived and of the one already installed, and copy it only when the two are different. When they match, nothing is written and a line is left saying so.
 9. Start the updated app.
 10. Delete the temp working folder.
+
+Step 8 is new in 1.2.8, and the watchdog is written by the version you are LEAVING rather than by the one arriving, so the first update that skips the launcher is the first one out of 1.2.8. There is more about what that means for the update into 1.2.8 under [The launcher never changes, from 1.2.8](#the-launcher-never-changes-from-128) below.
 
 Steps 5 to 7 are new in 1.2.6. robocopy says what it did with its exit code, anything from 8 up means files it could not write, and PowerShell's own error handling never sees a native exit code at all: the script walked straight past a failed copy, copied the exe anyway, and started the app on an install that was half one version and half the other, with nothing written down anywhere. The note it leaves now is read and reported the next time BakaLoader starts, so a failed update is something you are told about rather than something you find.
 
 Step 2 is from 1.0.7 and it is the other half of the same idea. Writing over an app that is still holding its own files replaces the unlocked ones and fails on the locked exe, and what is left on disk is half one version and half the other. Skipping costs you nothing, because the update is staged again the next time BakaLoader looks.
 
 The copy goes into the folder BakaLoader runs from, which is why that has to be a folder you can write to. Program Files is not. See [Install and first run](Install-and-first-run).
+
+### The launcher never changes, from 1.2.8
+
+`ValheimBakaLoader.exe` is not the program. It is a launcher the build tools generate, 353,280 bytes of generic startup code whose only job is to load `ValheimBakaLoader.dll` beside it, and that library is where all of BakaLoader actually lives. The only thing in the launcher that ever changed from one release to the next was the version number written inside it: the 1.2.6 and 1.2.7 launchers differ in fourteen bytes, and all fourteen are that number.
+
+Fourteen bytes was enough to cost somebody their server. On 2026-10-04 Windows Defender's local scoring model looked at a freshly written 1.2.7 launcher on a host's PC, decided it was a trojan, quarantined it, and took BakaLoader and the live world it was running down with it. The file had no history anywhere, it is not signed yet, a script had just written it, and a startup entry pointed at it, which is a shape that model does not like.
+
+So from 1.2.8 the launcher is frozen. Every release ships the same bytes, the ones from 1.2.6 that have been running on hosts' machines since the end of September with nothing said about them anywhere. And because every release ships the same launcher, step 8 above finds the two hashes equal and does not write the file at all: no new bytes, no new timestamp, nothing for a scoring model to form an opinion about. A future release that genuinely needs a new launcher hashes differently and is copied exactly as before.
+
+One update still writes the launcher, and it is the update into 1.2.8 itself. The script that swaps the files is written by the version that is installed, so what runs is 1.2.6's or 1.2.7's watchdog, and neither of those knows to compare hashes. Coming from 1.2.6 the launcher is copied once more: the same bytes over the same bytes, so the file ends up with a new write time and nothing else, and the hash on your disk never changes. Coming from 1.2.7 the frozen launcher replaces the 1.2.7 one, which is the last time that file changes at all, and the bytes it changes to are the ones that have been running everywhere since the end of September. From 1.2.8 on it is 1.2.8's watchdog that runs, and no update writes the file again.
+
+One thing to expect from this. Right click `ValheimBakaLoader.exe`, open Properties, look at Details, and the version it shows reads `1.2.6` whatever release you are on. That is the launcher's own version and the only place it appears. BakaLoader's version is the library's, and it is what the window shows, what the sidebar and the status bar read, what the log says, and what the update check holds against the newest release on GitHub. If you want to know which release you are on, read it in the app.
+
+BakaLoader is still not code signed. A signature is the proper answer to this whole class of trouble and it is a separate piece of work; freezing the launcher is what could be done now, for everybody, without waiting on it.
 
 ### The sixty second cooldown
 

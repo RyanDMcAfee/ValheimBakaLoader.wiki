@@ -2,6 +2,34 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.8
+
+**A launcher that never changes, so a virus scanner has nothing new to judge.** On 2026-10-04
+Windows Defender's local scoring model looked at a freshly self-updated 1.2.7
+`ValheimBakaLoader.exe` on a host's PC, called it `Trojan:Win32/Bearfoos.A!ml`, quarantined it and
+took BakaLoader and the live world it was running down with it, along with the Start with Windows
+entry and the taskbar pin. The exe is not the program: it is a launcher the build tools generate,
+whose only job is to load the library beside it, and the 1.2.6 and 1.2.7 copies of it differ in
+exactly fourteen bytes, all of them the version number written inside. So what was really scored
+was a brand new file nothing had ever seen, written by a script, unsigned, with a startup entry
+pointing at it.
+
+From 1.2.8 that file is frozen. Every release ships the same launcher, the 1.2.6 bytes that have
+been running on hosts' machines since the end of September with nothing said about them anywhere,
+and an update compares the launcher it downloaded with the one you have and does not write the file
+at all when they match. One qualification: the script that swaps the files is written by the version
+you are leaving, so the update INTO 1.2.8 copies the launcher one last time, and every update after
+that leaves it alone. The release is not code signed yet, which is the proper answer to this and a
+separate piece of work.
+
+Two things follow for anyone reading file properties. The exe's own version reads `1.2.6` whatever
+release you are on, because that is the launcher's version and the only place it appears, and
+BakaLoader's version is the library's: it is what the window, the sidebar, the status bar and the
+log show. And a host who was hit by this can get their copy back, with the steps written out under
+[Windows Defender quarantined BakaLoader after an update](Troubleshooting#windows-defender-quarantined-bakaloader-after-an-update).
+A pre-release or a draft on GitHub is still not something BakaLoader will update into, which is
+what kept the flagged 1.2.7 off every other machine the day it was found.
+
 ## 1.2.7
 
 **The RCON line no longer floods the log.** The roster poller reconnects every five seconds for as

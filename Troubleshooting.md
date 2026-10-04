@@ -204,6 +204,88 @@ Then there is a second reason for an empty looking table, and it is the intended
 
 **It says it could not reach GitHub.** The request went out and did not come back. Check the connection and whether anything on the machine blocks the app from reaching GitHub. A failed check stages nothing and changes nothing. [Privacy and network](Privacy-and-network) lists every address the app uses.
 
+## Windows Defender quarantined BakaLoader after an update
+
+**What this looks like.** BakaLoader vanishes. It had just updated itself, and the window and any
+world it was running are gone with it, because the app was ended under them rather than asked to
+close. Defender shows a notification naming a threat, often `Trojan:Win32/Bearfoos.A!ml`, in the
+file `ValheimBakaLoader.exe`. The Start with Windows entry and the taskbar pin have gone too, both
+because they pointed at a file that is no longer where they expected it.
+
+It is not a real detection. The `!ml` on the end of that name means it came from the local scoring
+model on your own PC rather than from a signature: no analyst saw this file, and nothing was
+reported to Microsoft about it. What the model scored was the shape of what had just happened. A
+file nothing had ever seen before, written to disk seconds earlier by a script, carrying no code
+signature, starting a child process, and named in a startup registry entry. The file itself was a
+launcher the build tools generate, whose only job is to load the library beside it, and the 1.2.6
+and 1.2.7 copies of it differ in fourteen bytes.
+
+### Getting your copy back
+
+1. Open Start, type `Windows Security` and open it.
+2. Go to `Virus & threat protection`.
+3. Under `Current threats`, click `Protection history`.
+4. Find the entry for `ValheimBakaLoader.exe`. It usually reads `Threat quarantined` and carries
+   the date and the threat name.
+5. Click the entry to open it, then open `Actions`.
+6. Choose `Restore` to put the file back where it was. On entries that offer it, `Allow on device`
+   is the one to pick: it both restores the file and tells Defender to leave it alone, so the same
+   scan does not take it again an hour later. When only `Restore` is offered, restore it, and read
+   the next paragraph.
+7. If Defender takes it a second time, exclude the folder: `Virus & threat protection` then
+   `Manage settings` under `Virus & threat protection settings`, scroll to `Exclusions`, then
+   `Add or remove exclusions`, `Add an exclusion`, `Folder`, and pick the folder BakaLoader is
+   unzipped into. Worth knowing what that costs: an exclusion covers everything in that folder
+   from then on, including mods you download later, so put it on the BakaLoader folder and not on
+   a whole drive.
+
+A restore is only possible for about thirty days, after which Defender deletes what it is holding.
+If the entry has gone, nothing is lost: download the release zip from the
+[releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases) and unzip it over your
+BakaLoader folder with the app closed. Your profiles, worlds, mods and language packs are not in
+that folder and are not affected by any of this.
+
+### Putting back what went with it
+
+**Start with Windows.** The registry entry pointed at the quarantined file, so it was removed.
+Starting BakaLoader once puts it back. Every launch reads the switch, and with the switch on and
+either no entry under your account or one naming a copy that is no longer on disk, the launch
+writes the entry again, naming whatever folder the exe is in now. The log says so:
+`The startup entry for this account was missing, so BakaLoader wrote it again`.
+
+The only thing worth checking by hand is the switch itself, on the Settings screen's App tab. The
+quarantine took the registry entry and left your settings alone, so it should still read on; if it
+reads off, turn it on. There is a note under the switch if Windows refuses the write.
+
+**The taskbar pin.** A pin is a shortcut to a file that was taken away, so Windows dropped it.
+Right click `ValheimBakaLoader.exe` in your BakaLoader folder and choose `Pin to taskbar`, or open
+the app and right click its taskbar button and pin it from there.
+
+**The server.** Nothing happened to your worlds. Start BakaLoader and start the server as usual.
+A profile with Autostart on brings it up by itself.
+
+### Why 1.2.8 makes this much less likely
+
+From 1.2.8 the launcher is frozen: every release ships the same `ValheimBakaLoader.exe`, the
+1.2.6 bytes that have been running on hosts' machines since the end of September with nothing
+said about them anywhere. So there is no new file for a local model to score, which is what the
+whole thing turned on.
+
+Updating INTO 1.2.8 still writes the launcher once, because the part of an update that swaps the
+files is written by the version you are leaving rather than by the one arriving. Coming from 1.2.6
+it writes the same bytes over the same bytes, so the file gets a new timestamp and nothing else.
+Coming from 1.2.7 it replaces the 1.2.7 launcher with the frozen one, which is the last time that
+file changes at all. From then on every update compares the two hashes, finds them identical, and
+does not write the file.
+
+That also means the exe's own file properties read `1.2.6` whatever release you are on. BakaLoader
+reads its version from the library beside the launcher, which is what the window, the sidebar, the
+status bar and the log all show. See
+[Updating BakaLoader](Updating-BakaLoader#the-launcher-never-changes-from-128).
+
+BakaLoader is not code signed yet. A signature is the proper answer to this and it is being worked
+on separately; freezing the launcher is what could be done straight away, for everyone.
+
 ## Reading the app log
 
 `Logs folder` on the [Log](Log-(Saga)) screen opens `%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader\logs\`.
