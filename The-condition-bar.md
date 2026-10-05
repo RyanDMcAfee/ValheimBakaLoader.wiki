@@ -6,11 +6,13 @@ So anything that is still true and still wants an answer goes into a bar above t
 
 ![A condition standing above the page](images/bar-mod-updates.png)
 
-The order it picks from, worst first: a held start; then the three errors, a failed world save, a failed backup and a crash; then the three rows about a loader that is wrong right now, a world running without its mods, BepInEx did not load and a BepInEx file is gone; then an update running and a plugin that did not install. After those come the notices, in this order: BepInEx is looked after, a BakaLoader update, the BepInEx question, BepInEx was left as it was, a BepInEx update waiting, what a restart window wrote, mods with updates and a restart pending.
+The order it picks from, worst first: a held start; then the three errors, a failed world save, a failed backup and a crash; then the three rows about a loader that is wrong right now, a world running without its mods, BepInEx did not load and a BepInEx file is gone; then an update running and a plugin that did not install. After those come the notices, in this order: BepInEx is looked after, a BakaLoader update, the BepInEx question, BepInEx was left as it was, a BepInEx update waiting, what a restart window wrote, a save folder an older build left behind, mods with updates and a restart pending.
 
 A held start comes first because nothing else matters while the server is refusing to come up. The errors outrank the update row on purpose: a world that failed to save is worth more of your attention than a download you can watch later.
 
-Two places in that order are worth explaining. `BepInEx is looked after` sits above the BakaLoader update because it is the one row here raised by a press you just made, and a standing BakaLoader update would otherwise leave that press with no answer at all. `BepInEx update waiting` sits below it because that row answers itself: the pack goes in at the next restart window with nobody pressing anything, and the row above the mod table says the same thing in the hall you would be looking at anyway. An app update needs a press.
+Three places in that order are worth explaining. A save folder an older build left behind is ranked by WHEN rather than by how bad it sounds. Most of what that row can say is a standing fact: worlds in two folders, or a folder the app reads that is there holding nothing, are states only you can end, with Explorer, and they sit there until you do. Both of them can be true while a server is up, so ranking the row above a world save that has just failed would mean the bar drew a sentence you had already read instead of the one with minutes of play still in memory behind it. It stays above the two rows that are only lists.
+
+The other two are the BepInEx pair. `BepInEx is looked after` sits above the BakaLoader update because it is the one row here raised by a press you just made, and a standing BakaLoader update would otherwise leave that press with no answer at all. `BepInEx update waiting` sits below it because that row answers itself: the pack goes in at the next restart window with nobody pressing anything, and the row above the mod table says the same thing in the hall you would be looking at anyway. An app update needs a press.
 
 The bar follows you across every screen, so a held start is not something you only see if you happen to be on the Dashboard.
 
@@ -55,6 +57,32 @@ The message names the first one in full, then counts the rest: "And 2 more plugi
 The server still starts. The feature that plugin powers is off, and BakaLoader tries again at the next start. The same names also appear on the [Mods](Mods) screen, in a line that cannot be dismissed, because the gap is still there after the bar has been waved away.
 
 Since 1.2.0 BepInEx itself is the first entry in that pass, because every plugin under it loads through the loader. So a start that tried to put BepInEx in and could not is named on this row like any other one, and the start still happens with whatever loader is there. See [BepInEx](BepInEx).
+
+## Save folder left behind by an older build
+
+Title `Save folder left behind by an older build`. Severity error, and added in 1.2.9. Raised when this server's worlds are sitting in a folder a build before 1.2.9 created from a path with an environment variable still in it, and the folder the app reads now is not there.
+
+> A build before 1.2.9 put this server's worlds in H:\VGame_Modding\ValheimBakaLoader\%USERPROFILE%\AppData\LocalLow\IronGate\Valheim\servers\Sulniel_Dev, because the save folder was stored as a name with a variable in it and nothing filled the variable in. BakaLoader reads C:\Users\you\AppData\LocalLow\IronGate\Valheim\servers\Sulniel_Dev now, so those worlds are out of its sight until that folder is moved.
+
+It is an error rather than a notice because a server started on an empty save folder generates a brand new world, and that is the state this row is warning you out of.
+
+`Move the folder` moves it, and that is the only thing that ever moves it: the row is raised by a read and nothing happens until you press. A move that cannot be a move is refused before anything is touched, and the reason is said in words, including the one case where a server is up and writing to one of the two folders. The move also takes away the empty directory chain it lifted the folder out of, as far up as the BakaLoader folder and no further, so the repair leaves nothing behind for the next check to find. The cards built on those worlds, the Worlds list and the Dashboard's world line, are read again straight after a move rather than waiting for the next server switch.
+
+When there are worlds in **both** folders the row says so, names both paths and offers no move. Merging two sets of worlds is a decision about worlds, so it is left to you with Explorer open, and `Check again` is how you tell the row you have done it.
+
+There is a third thing it can say, and it is the one with real loss in it: the worlds are in the folder the old build made, and the folder BakaLoader reads **is** there and holds no worlds at all, which is what a save folder the game has never written to looks like. No move, because moving into a folder that already exists would be a merge; the sentence names which of the two folders holds the worlds, and says that a start would come up on a brand new world. Move the contents across in Explorer with the server stopped.
+
+And a fourth, for an install that has been started from more than one working directory: the worlds are in **more than one** old folder. A shortcut carrying its own `Start in` and a service-style launch anchor a relative path in different places, so the old build left its mess wherever it happened to be running from each time. Every folder is named and nothing is moved, because moving one of them and leaving the other would look like a finished repair.
+
+A folder holding no worlds never raises this row, whichever of the two it is. An empty directory is what a move or a by-hand repair leaves behind, and a row over one of those would be a permanent row about nothing, sitting above every other row this server has.
+
+The bar is one row about the server on screen, so the log carries the rest: one line per server at startup for any whose worlds are in the old place, and a line after a start that refused over a missing save folder saying where that server's worlds are and which of the four shapes the bar will have a sentence for.
+
+It is checked on the first frame, after every server switch, and after a `Save Config`, because the stored save folder is a per-server field and a save can change it. A host who already moved the folder by hand never sees the row at all.
+
+`Check again` is on every one of the four, and it is the row's answer to "when does this go away": now, if you have just sorted the folders out. It asks the disk there and then and says what it found, so a disk that has not changed is not a button that looks broken. Dismissing the row is remembered for that exact state of the folders, which is what the unattended BepInEx notice does and for the same reason: three of the four things this row can say stand until somebody moves folders about, so a dismissal that only cleared the bar meant reading the same sentence after every launch, every server switch and every save. The moment the folders change, it is a different state and the row returns saying the new thing.
+
+Across drives is the ordinary case for this move rather than the odd one, since the folder it is moving from is inside the BakaLoader install and the one it is moving to is under the user profile. Same drive is a rename. Different drives copy, count what landed and only then delete, so a copy that fails part way leaves the worlds where they were and the row simply offers the move again. See [Troubleshooting](Troubleshooting) and [Settings (World)](Settings-(World)).
 
 ## World save failed
 

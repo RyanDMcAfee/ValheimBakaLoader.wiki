@@ -2,6 +2,71 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.9
+
+**A save folder written as `%USERPROFILE%` is a folder, not a name.** The app wide save folder is
+stored as `%USERPROFILE%\AppData\LocalLow\IronGate\Valheim` on every fresh install, and Windows only
+reads that as `C:\Users\<you>\...` once something fills the variable in. Until then it is a
+**relative** path. Some readers filled it in and some did not, and the ones that did not handed the
+raw text to the call that creates folders, which anchored it at whatever folder BakaLoader was
+running from. A tester who duplicated a server got a real directory called `%USERPROFILE%` inside his
+BakaLoader install with the copied world in it, after which the worlds list threw about a folder in
+LocalLow, adding an admin failed with a path through the install folder, and `Open` said
+`Folder not found: %USERPROFILE%\AppData\...`. There is one place now that turns a stored path into a
+folder: it trims it, fills in the variables and anchors anything left over, and every reader goes
+through it. The lines under the Directories boxes, the worlds list, the player lists, `Open`, the
+launch arguments and the folder a new server's own save folder is made at all answer the same place.
+What you typed is still what is stored, so a path with `%USERPROFILE%` in it stays portable between
+machines; a folder BakaLoader makes for a server of its own is written out in full, because it is a
+concrete place. See [Settings (World)](Settings-(World)#directories).
+
+**And the worlds a 1.2.8 install already put in the wrong place are offered a move.** Filling the
+variable in means the app looks in the real folder from here on, which leaves those worlds out of its
+sight rather than lost. On the first frame, after every server switch and after a `Save Config`,
+BakaLoader checks for exactly that shape and raises a row in the condition bar: it names the folder
+the worlds are in, names the folder it reads now, and offers one button. Nothing is moved until you
+press it, and the move takes the empty `%USERPROFILE%` directory chain away with the folder, as far
+up as the BakaLoader folder and no further. The row has four things it can say and only one of them
+has that button: worlds in the old folder with nothing at the new one is the button; worlds in **both**
+is said out loud with no move, because which set to keep is a decision about worlds; worlds in
+the old folder with the new one sitting there holding no worlds is said as an error, because a start
+would come up on a brand new world while the real one is on the same disk; and worlds in **more than
+one** old folder, which an install started from two different working directories can have, names
+every one of them and moves nothing, because moving one and leaving the other would look like a
+finished repair. A folder with no worlds in it never raises the row at all, whichever it is: an empty
+directory is what a repair leaves behind, and a row over one would stand for ever over nothing. The
+bar only ever speaks about the server on screen, so the log names any server whose worlds are
+in the old place at startup, and a start that refused over a missing save folder is followed by a line
+saying where that server's worlds are. A host who already moved the folder by hand sees no row. See
+[Troubleshooting](Troubleshooting#a-userprofile-folder-appeared-inside-the-bakaloader-folder).
+
+**That row is ranked by when rather than by how bad it sounds, and it remembers being dismissed.**
+Most of what it says is a standing fact: worlds in two folders, or a folder the app reads that is
+there holding nothing, are states only you can end with Explorer, and both of them can be true while
+a server is up. So the row sits below everything that is happening right now, a failed world save, a
+failed backup, a crash, an update, a held start, and above the two rows that are only lists. Ranked
+over them, the bar would have drawn a sentence you had already read instead of the one with minutes
+of play still in memory behind it. It also carries `Check again`, which asks the disk there and then
+and says what it found, because the row never goes away on its own and owes you a press that is
+faster than a relaunch. And dismissing it is remembered for that exact state of the folders, the way
+the unattended BepInEx notice remembers the fact it was about, so the same sentence is not stood back
+up after every launch, every switch and every save; the moment the folders change it is news again.
+A save that pointed a running server's worlds somewhere else now says so on the save that moved it,
+rather than on every save made afterwards while the server is still up.
+
+**Two paths written differently are one folder to every rule that compares them.** The checks that
+ask "is another server using this folder" compared the stored text after anchoring it, so a server
+holding `%USERPROFILE%\...` and one holding the same folder written out read as two different places.
+That was the wrong answer in the two places a wrong answer costs something: the clash check in front
+of a start, which would let two servers load one world, and the guard that stops deleting a server's
+files when another server keeps its worlds in the same folder.
+
+**A save folder changed while the world is up says what is really true.** The save lands and
+BakaLoader follows the new folder from the next read on, while the server that is up was handed its
+save folder on the command line at launch and goes on writing its world to the old one until it
+restarts. The toast after the save says both of those out loud rather than confirming the save and
+leaving the two to disagree in silence.
+
 ## 1.2.8
 
 **A launcher that never changes, so a virus scanner has nothing new to judge.** On 2026-10-04

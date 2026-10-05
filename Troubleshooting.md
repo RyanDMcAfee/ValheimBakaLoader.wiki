@@ -120,6 +120,33 @@ Then there is a second reason for an empty looking table, and it is the intended
 
 **A mod I installed from Hexium is not being updated.** That is deliberate and there is nothing to fix. A Hexium install sits out `Update all`, the waiting updates count, the scheduled restart and the empty server restart. If Thunderstore later moves past it, the row says `newer on Thunderstore` and the row menu offers `Install the Thunderstore build`, which asks before it replaces anything and hands the mod back to the ordinary update path.
 
+## A %USERPROFILE% folder appeared inside the BakaLoader folder
+
+On 1.2.8 and earlier, duplicating a server or adding one with its own save folder could make a real folder literally called `%USERPROFILE%` inside the folder BakaLoader runs from, with `AppData\LocalLow\IronGate\Valheim\servers\<server name>` under it and the new server's worlds in that. Nothing was lost and nothing was corrupted: the worlds are in there and they are readable.
+
+**Why it happened.** The app wide save folder is stored as `%USERPROFILE%\AppData\LocalLow\IronGate\Valheim`, which Windows only reads as `C:\Users\<you>\...` once something fills the variable in. Until then it is a **relative** path, so a folder created from it is created wherever the program happens to be running from. The place that made a new server's folder was handed the path with the variable still in it.
+
+**What 1.2.9 does about it.** Every reader fills the variable in now, which means the app looks in the real folder from here on and your server's old worlds are out of its sight rather than lost. On the first frame after the update, and after every server switch, BakaLoader checks for exactly this shape and raises a row in the condition bar: it names the folder the worlds are in, names the folder it reads now, and offers one button that moves the folder. Nothing is moved until you press it. The button also takes away the empty `%USERPROFILE%` directory chain it moved the folder out of, so nothing is left behind for the next check to find.
+
+The row sits below everything that is happening right now, and above the two rows that are only lists. A failed world save, a failed backup, a crash, an update and a held start all come first, because those are about this minute and most of what this row can say is about what a build from last month did. It is still an error, and it is still there under them.
+
+The row has four things it can say, and only the first of them has the move button. Every one of them also carries `Check again`, which asks the disk now:
+
+- **The worlds are in the old folder and the folder BakaLoader reads is not there at all.** One button, which moves it. This is the shape the tester had.
+- **There are worlds in both folders.** The row says so, names both paths and offers no move. That is deliberate: which set of worlds to keep is not a decision the app should make for you. Move or delete the worlds in one of them in Explorer, with the server stopped, then press `Check again`.
+- **The worlds are in the old folder, and the folder BakaLoader reads is there holding no worlds at all.** No move, because moving into a folder that already exists would be a merge. This is the one worth acting on today: a start would come up on a brand new world while the real one sits in the old folder on the same disk. Move the contents across in Explorer with the server stopped, then press `Check again`.
+- **The worlds are in more than one old folder.** Possible when BakaLoader has been started from more than one working directory, which a shortcut carrying its own `Start in` and a service-style launch do: the old build made its folder wherever it happened to be running from each time. Every folder is named and nothing is moved, because moving one of them and leaving the other would look like a finished repair. Sort them out in Explorer with the server stopped, then press `Check again`.
+
+A folder with no worlds in it never raises the row, whichever of the two it is. An empty directory is what a move or a by-hand repair leaves behind, so counting it would mean a row that stands for ever over nothing.
+
+If you already moved the folder by hand, there is nothing to tell you and nothing to press: the worlds are where the app reads, so no row is raised.
+
+**When the row goes away.** Not on its own, and the row does not pretend otherwise. It goes when the folders agree: after the move, or after you have tidied them up in Explorer. Press `Check again` and it asks the disk there and then, and the press says what it found either way, so a disk that has not changed is not a button that looks broken. It is also asked again on the next launch and on the next server switch. Dismissing the row is remembered for that exact state of the folders, so the same sentence is not stood back up after every launch; the moment the folders change, it is news again and the row returns saying the new thing.
+
+**Doing it by hand instead.** Stop the server. Move `<BakaLoader folder>\%USERPROFILE%\AppData\LocalLow\IronGate\Valheim\servers\<server name>` to `C:\Users\<you>\AppData\LocalLow\IronGate\Valheim\servers\<server name>`. Delete the now empty `%USERPROFILE%` folder, which nothing needs but which is untidy. Start the server. You do not need to change anything in Settings: the stored path was always meant to mean the real folder, and now it does.
+
+**The log names every server, not just the one on screen.** The condition bar is one row about the server you are looking at, and a server set to start with BakaLoader is launched before the window has asked anything. So the log writes one line per server at startup naming any whose worlds are in the old place, and a start that refused over a missing save folder is followed by a line saying where its worlds actually are and which of the four shapes the bar will have a sentence for. See [Log (Saga)](Log-(Saga)).
+
 ## Backups and worlds
 
 **A world vanished from the list.** Its name may match the backup naming test, so it is being shown as a layer under another world. Or a legacy `.fwl` and `.db` pair is being shadowed by a 1.0 folder of the same name. Open the save folder and look. See [World file formats](World-file-formats).
