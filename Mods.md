@@ -17,6 +17,8 @@ to finish, then press Scan again.` rather than doing nothing at all. New in 1.2.
 was greyed out for the length of a scan but went on reading `Scan Thunderstore`, which is
 exactly what a broken button looks like.
 
+`Mod folder`, in the Mods header, opens the realm's BepInEx plugins folder in Explorer, so you can look at what is installed or drop a file in by hand. It follows the realm you are looking at. It is greyed out until BepInEx is installed, because until then there is no plugins folder to open, and the tooltip says so. It only opens the folder; nothing is scanned or changed. New in 1.2.10.
+
 `Update all (2)` updates every mod with a newer version. The number in the button is how many.
 
 With `Also check Hexium` on, both buttons say what they actually do instead: `Scan mod sites` and `Add from link`, because with that switch on they reach both sites and not only Thunderstore. With it off they read as above, and the second site's name appears nowhere on this screen.

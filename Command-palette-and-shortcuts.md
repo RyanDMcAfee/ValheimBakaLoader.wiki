@@ -26,6 +26,8 @@ The question offers three:
 
 Whatever you pick, the toast afterwards is what the server actually said and not what the button hoped: the three counts when the sweep finished, a line saying the sweep is still walking and its result will land in the log when it is too big to finish inside the answer, the counts it did reach when it threw part way through, and a refusal when it was refused. Every reply also goes into the [log](Log-(Saga)) in the server's own words.
 
+**Clear ground items** opens the same dialog as the button in the Dashboard's World upkeep group: two switches, `Keep gear` and `Keep items near players`, and a radius in metres that starts at 32. It clears dropped items across the whole world and never touches buildings, chests, item stands, carts, ships, creatures, fish or eggs. The toast afterwards is what the server answered, with the counts. See [Clear ground items](Dashboard-(Hearth)#clear-ground-items).
+
 **Broadcast message…** opens a box and shows what you type to everyone in game.
 
 ![A text prompt](images/modal-prompt.png)
@@ -64,7 +66,7 @@ Press Enter and it goes straight to the server over RCON. So the palette doubles
 
 An entry that cannot work right now is greyed with a reason in its tooltip.
 
-Save world now, Kill all monsters, Broadcast message and Send console command all need the server running, so they say "Server not running, so there is nothing to send the command to".
+Save world now, Kill all monsters, Clear ground items, Broadcast message and Send console command all need the server running, so they say "Server not running, so there is nothing to send the command to".
 
 Update server needs an update actually waiting, an install BakaLoader can update, and the server stopped.
 
@@ -81,6 +83,8 @@ Start, Stop and Restart follow whether the server can currently be started or st
 `playerlist` lists online players and their positions.
 
 `baka_killall` kills hostile mobs only, sparing players, pets and allies. Clicking that row does not send it: it opens the same question the palette's **Kill all monsters** opens, with the same three scopes and the same reading of what the server answers. There is one way to start a sweep and it asks first. Typing a line into the box yourself is still your own line, so `baka_killall near <player> <radius>` and `baka_killall <PrefabName>` typed there go straight out.
+
+`baka_cleardrops [keepgear=0|1] [radius=<m>]` clears dropped items across the whole world. Clicking that row opens the Clear ground items dialog instead of sending, so one tap on a list row does not sweep the world.
 
 `broadcast center <message>` shows a banner to everyone online.
 

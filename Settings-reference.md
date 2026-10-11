@@ -142,7 +142,7 @@ kept, plus the copy of the BepInEx you had before BakaLoader, which is kept for 
 | Setting | Where | Default | What it does |
 | --- | --- | --- | --- |
 | `Text size` | Settings, App tab | Normal | Zooms the whole window: Normal, Large, Extra large. Raises the window's smallest size by the same factor. |
-| `Clear cheat marks when the realm is next empty` | Players | off | Per realm. Runs the cheat-mark sweep once the realm has been empty for a minute, then turns itself off. |
+| `Clear cheat marks when the realm is next empty` | Dashboard, World upkeep | off | Per realm. Runs the cheat-mark sweep once the realm has been empty for a minute, then turns itself off. |
 
 Nothing was renamed and nothing was removed. Nine rows moved off the Dashboard's Upkeep card
 in 1.2.6, which is the number the list below adds up to: the three connection switches and the

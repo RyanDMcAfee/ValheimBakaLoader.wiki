@@ -241,7 +241,7 @@ Two paths, both needing `Auto-update BakaLoader` on.
 
 **The update button is greyed out.** `Check for BakaLoader updates` is off in Upkeep. The dialog says so in the line under the body and in the button's own tooltip.
 
-**It closed for an update and came back on the old version.** The watchdog waits two minutes for the app to exit and then refuses to write anything if the process is still there. That is the safe outcome rather than a broken one, and nothing was half written. Try again, and if it keeps happening look for a window or a server process that is not going away.
+**It closed for an update and came back on the old version.** The watchdog waits four minutes for the app to exit and then refuses to write anything if the process is still there. That is the safe outcome rather than a broken one, and nothing was half written. Try again, and if it keeps happening look for a window or a server process that is not going away.
 
 **Where does the download go?** `%TEMP%\BakaLoaderUpdate`. The watchdog deletes it when it is finished.
 

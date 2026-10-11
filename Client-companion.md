@@ -12,9 +12,9 @@ a marked ingredient marks what comes out, a marked weapon marks what it kills an
 drops. While a marked item sits in somebody's inventory the game pauses their achievement
 progress, and nothing in the game ever takes a mark back off.
 
-1.2.0 stopped marking new spawns, and `Clear cheat marks` on the
-[Players screen](Players-(Vikings)#clearing-the-marks-that-are-already-out-there) takes the marks
-off the WORLD: creatures, buildings, crafting stations, station queues, chests, and items on the
+1.2.0 stopped marking new spawns, and `Clear cheat marks` in the Dashboard's
+[World upkeep](Dashboard-(Hearth)#world-upkeep) group takes the marks off the WORLD (the
+[Players page](Players-(Vikings)#clearing-the-marks-that-are-already-out-there) has the detail): creatures, buildings, crafting stations, station queues, chests, and items on the
 ground or on a stand.
 
 What the server cannot reach is a player's own inventory. A character's items live in that
@@ -87,7 +87,7 @@ something BakaLoader spawned in 1.0.9 to 1.1.2. A player who never received a sp
 nothing to clear, and the plugin will say so and stamp them.
 
 **Do I need it on the server as well?** No, and it would do nothing there. The server's half is
-`Clear cheat marks` on the Players screen, which is already in BakaLoader.
+`Clear cheat marks` in the Dashboard's World upkeep group, which is already in BakaLoader.
 
 **Will it unban an item, or give anyone anything?** No. It clears a flag on items that are
 already in that player's hands and does nothing else at all.

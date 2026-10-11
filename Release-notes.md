@@ -2,6 +2,20 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.10
+
+**Clear ground items.** A new button in the Dashboard's World upkeep group removes dropped items across the whole world, not only the zones players are standing in: the arrows, trophies, wood and stone stacks that pile up over months and that the game never cleans away. It asks first. Build pieces, containers and what is inside them, item stands, carts, ships, creatures, fish and eggs are never touched. Two switches are on by default: `Keep gear`, so weapons, armour, tools, shields and anything crafted or upgraded stay where they lie, and `Keep items near players`, within a radius that starts at 32 metres. The toast counts what was removed and what was kept. On a big world the answer is that the sweep has started, and the result goes to the server log. It needs a running server. The command is `baka_cleardrops`, new in Commander 1.9.0, and a server still on an older Commander says unsupported until its next start installs the new one. See [Clear ground items](Dashboard-(Hearth)#clear-ground-items) and [The bundled plugins](Bundled-plugins).
+
+**Clear cheat marks moved.** The button and its armed switch were on the Players screen. They act on the world, not on a player, so they now sit in the World upkeep group beside the new button. What they do did not change. See [Players (Vikings)](Players-(Vikings)#clearing-the-marks-that-are-already-out-there).
+
+**Mod folder.** The Mods screen has a `Mod folder` button that opens the realm's BepInEx plugins folder in Explorer. It is greyed out until BepInEx is installed. See [Mods](Mods).
+
+**BakaLoader sits lighter behind the game.** The hearth flame on the Dashboard ran at the display's full frame rate whenever the window was visible, even behind the game, and the ember glow animations ran with it. Together they held about a tenth of a core each for the browser's renderer and its graphics process the whole session. The flame and the glow now pause while another window is in front, the flame runs at thirty frames a second when it does run, and the first frame after you come back is drawn at once.
+
+**The downloads badge on GitHub.** The badge on the README asked for the all-time total across every release, which took longer than GitHub's image proxy allows, so it often showed nothing and could not be clicked. It now shows downloads of the latest release and answers at once. The all-time total is still on the Releases page.
+
+**Language packs.** Catalog 9. The 1.2.10 packs for Japanese, Russian, Simplified Chinese and Traditional Chinese ship beside this release with the new strings translated. An install that keeps its 1.2.9 packs shows the new strings in English until it fetches the new ones. The launcher stays the frozen 1.2.6 host.
+
 ## 1.2.9
 
 **A save folder written as `%USERPROFILE%` is a folder, not a name.** The app wide save folder is

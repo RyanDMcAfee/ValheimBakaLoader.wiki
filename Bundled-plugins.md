@@ -106,6 +106,14 @@ From 1.2.0 spawned objects are **not** stamped with the game's "summoned through
 
 `baka_killall` kills hostile characters. From 1.2.0 it takes a scope: bare for everywhere, `baka_killall near <player> <metres>` for a radius around one online player, and `baka_killall <Prefab>` for every one of a single creature. It spares players, anything tamed, the Players, AnimalsVeg, Dverger, PlayerSpawned and TrainingDummy factions, and any faction this plugin has not met, so a faction a future game update adds is spared rather than swept. The reply opens with `KillAll complete` and carries three counts, slain, out of reach and spared, out of reach being everything nobody has loaded and so nothing could touch.
 
+`baka_cleardrops [keepgear=0|1] [radius=<m>]` is new in Commander 1.9.0 (BakaLoader 1.2.10). It removes items lying on the ground across the whole world and leaves build pieces, containers and their contents, item stands, carts, ships and creatures alone. `keepgear` defaults to 1, which keeps weapons, armour, tools, shields, utility items and anything upgraded or crafted. `radius` defaults to 32 metres and keeps every item within that distance of a connected player; 0 turns that rule off. An item whose data cannot be read is kept. The reply is one line:
+
+```
+cleardrops: removed N · kept G gear · kept P near players · scanned Z objects
+```
+
+On a world too big to finish inside one RCON answer the reply says the sweep has started and how many items it is walking, and the result goes to the server log. A Commander older than 1.9.0 does not know the verb, and BakaLoader reads that as unsupported until the next server start installs 1.9.0. See [Clear ground items](Dashboard-(Hearth)#clear-ground-items).
+
 Anything it does not recognise is forwarded to `Console.instance.TryRunCommand` with silent fail and the allowed check skipped, so a devcommands mod is not needed for the rest.
 
 ### What the spawn plugins do with the fourth number

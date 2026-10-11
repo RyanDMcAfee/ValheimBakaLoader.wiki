@@ -14,6 +14,36 @@ The status pill reads Running, Starting, Stopping, Stopped or Crashed.
 
 Top right of the page, `Copy join info` puts everything a friend needs on the clipboard in one block: server name, world, address, password and crossplay code. Paste it into Discord and you are done. This is the button you will use most.
 
+## World upkeep
+
+Just left of `Copy join info`, behind a thin line, sits a small group labelled World upkeep. It holds the tools that act on the world itself rather than on the server process or on a person: the things a host does every so often to keep a long lived world tidy.
+
+- `Clear ground items` clears the items lying on the ground across the whole world. It asks first, and by default it keeps gear and anything near a player. It needs a running server and is greyed out, with a tooltip saying why, when there is none. New in 1.2.10. Details are in [Clear ground items](#clear-ground-items) below.
+- `Clear cheat marks` takes the cheat mark that BakaLoader 1.0.9 to 1.1.2 put on things it spawned back off the world. It asks first and needs an empty server. How it works, what it reaches and what it cannot is on the Players page, under [Clearing the marks that are already out there](Players-(Vikings)#clearing-the-marks-that-are-already-out-there).
+- `Clear cheat marks when the realm is next empty` is a switch that arms the same sweep and leaves it: once the realm has been empty for a minute it runs, writes what it cleared to the Saga log and turns itself off. It belongs to the server you are looking at, so switching servers shows that server's own setting. See [Arming it for the next quiet moment](Players-(Vikings)#arming-it-for-the-next-quiet-moment).
+
+The two cheat mark controls stood at the top right of the Players screen until 1.2.10. They moved here because they act on the world, not on a player; they work exactly as they did, and the command palette still reaches all three.
+
+### Clear ground items
+
+**How to use it.** Press `Clear ground items`. A dialog opens and says what goes and what stays. It has two switches and one box:
+
+- `Keep gear` is on by default. Weapons, armour, tools, shields and utility items stay where they lie, and so does anything upgraded or made by a player.
+- `Keep items near players` is on by default. Anything within the radius of a player who is online stays, so a stack somebody just put down is not swept away.
+- `Radius in metres` starts at 32. The dialog takes a number above 0 and up to 1000. To stop the near player rule from applying, switch `Keep items near players` off. Over RCON, a radius of 0 does the same.
+
+Press `Clear` and read the toast. It counts how many items were removed, how many pieces of gear were kept, how many items were kept for being near a player, and how many objects the sweep looked at in all. When nothing needed clearing it says so and still gives the kept counts.
+
+What goes is items lying on the ground anywhere in the world, whether anybody has that part of the map loaded or not: dropped stacks, loot nobody picked up, bones, resin and the rest. What never goes is build pieces, containers and everything in them, item stands and armour stands, carts, ships, creatures, fish and eggs.
+
+The button needs a running server, because the sweep runs inside it. Without one the button is greyed out and the tooltip says so.
+
+**How it works.** The button sends `baka_cleardrops` to the Commander plugin over RCON, with `keepgear=0|1` and `radius=<metres>` taken from the dialog. The Commander walks every object the server knows about, not only the zones players are standing in, and treats an object as a ground item when its prefab carries the game's item component. Anything else is left alone. An item whose data cannot be read is kept, and the toast says how many were left for that reason.
+
+On a small world the answer comes back at once and the toast carries the counts. On a big world the sweep takes longer than one answer allows, so the Commander answers that it has started and says how many items it is walking. The result then goes to the server log, which is the Saga log or the console log depending on how you view it. If you press the button while a sweep is running, the toast says to wait. If the sweep stops part way, the toast says so and gives what it had cleared by then.
+
+A Commander older than 1.9.0 does not know the command and answers that it is unsupported. The toast then tells you to restart the server. BakaLoader puts Commander 1.9.0 in place at the next server start, and the button works after that. See [The bundled plugins](Bundled-plugins). The same action is in the [command palette](Command-palette-and-shortcuts) as `Clear ground items`.
+
 ## The Server card
 
 The big one on the left, with the fire in it. The fire is the server state, drawn as a fire because it is easier to read across a room than a word.

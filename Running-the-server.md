@@ -45,7 +45,7 @@ The heading reads "Vikings are still online" when someone is on, "The server is 
 
 Buttons: `Save & shut down` and Cancel.
 
-Choosing to shut down stops every server and waits, checking four times a second, for up to 60 seconds. That deadline is deliberate. A wedged server should not be able to trap you in a window that refuses to close. If anything is still running when the 60 seconds are up, the app closes and the job object takes the rest.
+Choosing to shut down stops every server the same way `Stop` does, save first included, and waits, checking four times a second. The wait is the save wait described under Stopping plus 60 seconds, so 90 seconds for most worlds and never more than three minutes. That deadline is deliberate. A wedged server should not be able to trap you in a window that refuses to close. If anything is still running when the time is up, the app closes and the job object takes the rest.
 
 Closing during a server update is refused instead: "An update is running. BakaLoader will close when it finishes." It then closes by itself once the update is done. A second close click within ten seconds insists and closes anyway, unless steamcmd is writing files at that moment, which is the one thing that will not be cut short. steamcmd is also started outside the job object, so even a crash of BakaLoader leaves it running to the end rather than splicing two builds together.
 
@@ -56,6 +56,12 @@ A crash of BakaLoader itself skips all of that. The job object fires, the server
 `Stop` issues `taskkill` on the server process **without** `/F`. That is a close request, not a termination, which gives Valheim the chance to write a final save on its way down. It is not forceful on purpose, and it should stay that way.
 
 There is no timeout after that request on this path. The process exits when it has finished saving.
+
+### The save on stop
+
+How to use it: turn RCON on for the server in the World hall and press Stop or Restart as usual. The Dashboard shows the server as stopping while it saves. If the Saga then says the server stopped without reporting a world save, and the condition bar says the last stop ended without a save, the world may be up to one save interval behind what the players last saw. Close the row once you have read it. It also goes away by itself the next time this server starts and saves.
+
+How it works: with RCON on, Stop, Restart and closing the app first send `save` to the running server, then wait for the save line in the log ("World save (5/5) done", or "World saved" on a server from before 1.0). The wait is 30 seconds, or three times the last save the server reported when that is longer, and never more than two minutes. The close request goes out as soon as the line arrives, at once when the server answers that it could not run the save, or when the wait runs out, and the reason is written to the application log whenever no save was confirmed. With RCON off there is nothing to ask with, so the close request goes out at once as it always did. Either way BakaLoader watches the log from the moment you pressed Stop, and a save line from before that moment does not count. A server that was adopted from outside BakaLoader is not watched, because its log never reaches the app.
 
 ## Restarting
 
@@ -135,7 +141,7 @@ RCON, which is how every command reaches a running server. How that works, and t
 
 **I closed BakaLoader and the server kept running.** It should not. If it did, it was started outside BakaLoader. Open BakaLoader and it will offer to adopt or kill it.
 
-**Does Stop save the world?** It asks the server to close rather than killing it, and Valheim writes a final save on the way down. A hard kill, including the job object firing after a BakaLoader crash, does not.
+**Does Stop save the world?** Yes. With RCON on it asks for a save first and waits for it, and either way it asks the server to close rather than killing it, so Valheim writes a final save on the way down. If no save line appears, the Saga and the condition bar say so. A hard kill, including the job object firing after a BakaLoader crash, does not save.
 
 **Can I run two servers at once?** Yes, with separate profiles on separate ports. See [Multiple servers](Multiple-servers).
 

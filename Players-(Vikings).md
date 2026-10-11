@@ -149,7 +149,9 @@ Letting BakaLoader look after BepInEx does not put either file at risk. That wor
 
 ### Clearing the marks that are already out there
 
-From 1.2.3 there is a way back. `Clear cheat marks`, at the top right of the Players screen and in the [command palette](Command-palette-and-shortcuts), goes over every object in the world and takes the mark off: creatures, buildings, crafting stations, the queues in smelters and cooking stations, everything in chests, and items lying on the ground or on a stand. The server has to be empty, because a chest somebody has open will not reload its contents while they are in it.
+From 1.2.3 there is a way back. `Clear cheat marks`, in the World upkeep group at the top right of the [Dashboard](Dashboard-(Hearth)#world-upkeep) and in the [command palette](Command-palette-and-shortcuts), goes over every object in the world and takes the mark off: creatures, buildings, crafting stations, the queues in smelters and cooking stations, everything in chests, and items lying on the ground or on a stand. The server has to be empty, because a chest somebody has open will not reload its contents while they are in it.
+
+Until 1.2.10 the button and its switch stood at the top right of this screen. They moved to the Dashboard because they act on the world rather than on a player, and they work exactly as they did.
 
 **What a player is carrying cannot be reached from the server.** That inventory lives in their
 character file on their own machine, not in the world. Two ways round it. Ask everyone to put
@@ -163,7 +165,7 @@ The toast afterwards counts what it did: world objects, containers rewritten, it
 
 **On a big world it now runs in slices.** In 1.2.3 the whole sweep was one uninterrupted pass, and on a world that has been lived in for months that pass can take longer than the RCON connection is willing to wait: the host was told nothing had come back while the work went on and finished, and the server did not tick for as long as it took. From 1.2.4 the sweep takes about eight milliseconds of each frame and then hands the server back, so the world keeps running while it works.
 
-You press the same button and read the same toast. What changed is underneath: `baka_cleanse` answers as soon as it knows how much there is to walk, with `Cleanse started: N objects to check.`, and a second command, `baka_cleanse_status`, answers with `Cleanse running: X of N objects checked.` while it works and with the final counts once it has landed. The Players screen does that waiting for you, asking twice a second, and writes each count it is told into the [Saga log](Log-(Saga)) as it arrives, so you can watch the sweep move; it shows the final counts when they land. A world small enough to finish inside the first slice still answers with its counts in one reply, exactly as it did before.
+You press the same button and read the same toast. What changed is underneath: `baka_cleanse` answers as soon as it knows how much there is to walk, with `Cleanse started: N objects to check.`, and a second command, `baka_cleanse_status`, answers with `Cleanse running: X of N objects checked.` while it works and with the final counts once it has landed. The window does that waiting for you, asking twice a second, and writes each count it is told into the [Saga log](Log-(Saga)) as it arrives, so you can watch the sweep move; it shows the final counts when they land. A world small enough to finish inside the first slice still answers with its counts in one reply, exactly as it did before.
 
 The button greys out while the window is waiting, and so does the `Clear cheat marks` row in the command palette, because on a big world nothing else on screen moves for a while and the obvious thing to do is press it again. If you do reach it anyway, it says a cleanse is already running instead of answering with nothing. A second sweep over the same snapshot would count every mark twice, so the plugin refuses one as well: send `baka_cleanse` a second time from the console or from another tool while one is walking and it answers `Cleanse is already running: N objects still to check.`, and the window says the same thing back to you rather than treating it as a result. That holds whichever plugin started the sweep, so a cleanse typed at the server console and one started from the app cannot run over each other.
 
@@ -173,7 +175,8 @@ Two endings are worth knowing about. If somebody connects while it is running, t
 
 The button needs you at the window at a moment when nobody is playing, and on a server people
 actually use that moment is four in the morning. From 1.2.6 there is a switch beside it:
-`Clear cheat marks when the realm is next empty`.
+`Clear cheat marks when the realm is next empty`. Both sit in the Dashboard's World upkeep
+group.
 
 Turn it on and leave it. BakaLoader watches the player count, and when the realm has been empty
 for a minute it runs the same sweep the button runs, poll and counts and all, writes what it
