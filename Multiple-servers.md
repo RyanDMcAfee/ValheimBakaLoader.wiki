@@ -134,6 +134,8 @@ BakaLoader refuses to delete the last remaining server. Archive it instead. It a
 
 When it does delete an isolated install, junctions are unlinked rather than followed, so the shared game files behind them are never touched even though they appear to live inside the folder being deleted.
 
+Before 1.2.11 a delete with files could leave a folder behind and still say it had worked. Deleting the realm you were standing on, which is where Duplicate leaves you, kept that realm's save folder, because the check that protects the shared save folder read "shared" off the realm on screen and so took the realm's own folder for it. Now the check reads the app wide folder, the realm's server is let go of before its files are touched, and after the delete BakaLoader looks at the disk. If a folder is still there, the realm is kept and the dialog names the folder: "These folders of 'Dup' are still on disk, so the realm was kept". Close whatever has a file open in it and press Delete again. A realm made later under the same name gets its plain folder back rather than one ending in -2.
+
 ## Bringing one back
 
 The arrow under `+` opens the restore dialog.

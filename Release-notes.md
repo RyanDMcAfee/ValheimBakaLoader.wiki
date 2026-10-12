@@ -2,6 +2,18 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.11
+
+**A mod profile code on the Discord post.** The Discord tab takes the code players paste into their mod manager, with a choice between a Thunderstore code and a Gale code, and the status post carries it as a copyable line beside the mod count. The code belongs to the realm, so each server can carry its own, and a blank box means no line. See [Discord (Herald)](Discord-(Herald)).
+
+**Duplicate opens on the source world's own settings.** With Copy the world on, the five dials start on the source world's values, Normal is sent as a real choice so it can bring a Casual or Hard source back to Normal, and a dial or field changed away from the source is marked in the highlight colour with the source value named under it. Switch the copy off and the dials return to plain Normal. See [Multiple servers](Multiple-servers).
+
+**A delete with files says what it left behind.** Deleting the realm currently on screen kept its own save folder in silence, because the check meant to protect the shared folder was reading the on-screen realm's folder as the shared one. That is fixed, the realm's session is let go before any file is touched, and when a folder survives the delete refuses with a sentence naming it and keeps the realm so you can press Delete again. See [Multiple servers](Multiple-servers).
+
+**Mods and Configs follow a changed Server Executable directory.** Saving a different path re-reads both lists, and both pages carry a refresh control that reads the disk again. See [Mods](Mods) and [Configs (Runes)](Configs-(Runes)).
+
+**Language packs.** Catalog 10. The 1.2.11 packs for Japanese, Russian, Simplified Chinese and Traditional Chinese ship beside this release with the new strings translated. The launcher stays the frozen 1.2.6 host.
+
 ## 1.2.10
 
 **Clear ground items.** A new button in the Dashboard's World upkeep group removes dropped items across the whole world, not only the zones players are standing in: the arrows, trophies, wood and stone stacks that pile up over months and that the game never cleans away. It asks first. Build pieces, containers and what is inside them, item stands, carts, ships, creatures, fish and eggs are never touched. Two switches are on by default: `Keep gear`, so weapons, armour, tools, shields and anything crafted or upgraded stay where they lie, and `Keep items near players`, within a radius that starts at 32 metres. The toast counts what was removed and what was kept. On a big world the answer is that the sweep has started, and the result goes to the server log. It needs a running server. The command is `baka_cleardrops`, new in Commander 1.9.0, and a server still on an older Commander says unsupported until its next start installs the new one. See [Clear ground items](Dashboard-(Hearth)#clear-ground-items) and [The bundled plugins](Bundled-plugins).

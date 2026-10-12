@@ -46,6 +46,12 @@ The two optional fields have their own switches.
 
 The post also disables mentions entirely, so nothing in a server name, a world name or a player name can ping your channel.
 
+## The mod profile code
+
+If your players use a mod manager, the post can carry the code that sets them up with the same mods as the server. Under the password switch there is a box called **Mod profile code** and two choices under it, **Thunderstore code** and **Gale code**. In r2modman or the Thunderstore app, export your profile as a code and paste what it gives you. In Gale, use its share code (the six character one) or the sync id. Pick the manager the code came from, then click out of the box or press Enter. The line under it tells you what the post will show, for example "The post carries it as a Thunderstore code field, for this realm only." Players paste it into their own manager and get the same mods.
+
+How it works: the code belongs to the realm you have open, not to the whole app, because each realm can run a different set of mods. Switch realms and the box shows that realm's code, or nothing. It is saved in that realm's profile, and the post shows the code of the realm the post is about, as one field straight after Mods, in a code box so it copies in one go. The field is named for the manager you picked. While another realm's server is running and this one's is not, the post is about that other realm, so the line under the box says your code is saved and names the realm the post is showing instead. With Discord sharing switched off it says the code is saved and there is no post to carry it. A new realm starts with no code, even when it is made from one that has one, because it may not run the same mods. An empty box means no field at all, and switching the manager or clearing the box edits the post on the next refresh like any other change. The check is light: a code has to be letters, digits and dashes, the way the manager shows it. Anything else gets "That does not look like a mod profile code; paste it exactly as your mod manager shows it." and is not saved. BakaLoader never asks Thunderstore or Gale whether a code is real, and the code goes nowhere but your Discord post. Event posts do not carry it.
+
 ## The post
 
 `Publish now` creates the post, or refreshes it immediately if it already exists.
@@ -94,10 +100,10 @@ The post appears. Somebody joins, and within a couple of seconds the Players onl
 
 **Will it spam my channel?** Not the status post. That is one message, edited in place. Event posts are separate messages and are off unless you turn them on.
 
-**Can I have several servers post to one channel?** Yes. Each profile has its own webhook setting, so point them all at the same channel and each keeps its own post.
+**Can I have several servers post to one channel?** Yes. The webhook is one setting for the whole app, and the status post follows the realm whose server is running, so point them all at the same channel and each keeps its own post.
 
 **The post stopped updating.** The webhook was deleted, or the master switch is off. Press `Publish now` and read the status line.
 
-**Can I change what the post looks like?** No. The layout is fixed, and the only choices are the join address, the password and event posts.
+**Can I change what the post looks like?** No. The layout is fixed, and the only choices are the join address, the password, the mod profile code and event posts.
 
 **Does the password field show my password to Discord?** Only if you turn that switch on, and only to whoever can read that channel. Discord itself receives it either way as part of the message body.

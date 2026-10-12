@@ -34,6 +34,8 @@ The box narrows the list on screen and does nothing else. Opening, reading, savi
 
 `Reload` re-reads the list and the open file from disk. If you have unsaved changes it asks first: "Discard changes?" with the file named, and a `Discard & reload` button.
 
+A Save Config that changes the Server Executable reads the list again from the new install's `BepInEx\config` by itself, and if a file open here has unsaved changes it asks first, because those changes belong to the old install. New in 1.2.11.
+
 `Save` writes the open file. It asks for a second click first: the button changes to `Confirm save?` for three seconds, then goes back to `Save` if you do not press it again. A config file is a live server's behaviour, and a stray click on the wrong file is worth one more press.
 
 Switching to a different file with unsaved changes asks the same "Discard changes?" question.
