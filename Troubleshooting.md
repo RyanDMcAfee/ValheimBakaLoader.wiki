@@ -504,6 +504,35 @@ switches, the fifteen second connect timeout and the `Detailed log` all missed i
 the entire download in memory with no size limit. It goes out on the app's own client now and
 writes to a file under a limit.
 
+## Running a second copy for testing (maintainers)
+
+A test copy of BakaLoader normally shares everything with the copy you play on: the same
+preferences, logs, player cache and language packs, the same default Valheim save folder and
+the same update folder. Three environment variables move those, so a test copy started from a
+shell that sets them never reads or writes your real data:
+
+- `BAKALOADER_DATA_DIR` moves the BakaLoader data folder (normally
+  `%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader`): `userprefs.json`, `logs`,
+  `players-cache.json`, `analytics.json`, `languages` and the interface cache marker. It also
+  moves everything BakaLoader keeps under `%LOCALAPPDATA%` into a `local` folder inside it: the
+  browser profile, the map cache, SteamCMD, the last update report, the shared install copies
+  and, unless `BAKALOADER_UPDATE_DIR` says otherwise, the self-update work folder.
+- `BAKALOADER_VALHEIM_SAVE_DIR` moves the default Valheim save folder a fresh profile points at
+  (normally `%USERPROFILE%\AppData\LocalLow\IronGate\Valheim`).
+- `BAKALOADER_UPDATE_DIR` moves the self-update work folder (normally
+  `%LOCALAPPDATA%\BakaLoaderUpdate`). The updater is BakaLoader started again, so it inherits
+  the same value.
+
+Each one has to be a full path, such as `D:\vbl-test\data`, to a folder that exists or can be
+made and that BakaLoader can write to. A relative path, a blank value or a folder it cannot
+write is ignored and the normal folder is used, so leaving them unset changes nothing. While
+`BAKALOADER_DATA_DIR` is in effect, Start with Windows is treated as off and the Windows startup
+entry is never written or removed, so a test copy cannot register itself or take your real
+copy's entry away; the app log says so once. With `BAKALOADER_DATA_DIR` set, nothing under
+`%LOCALAPPDATA%\ValheimBakaLoader`, `%LOCALAPPDATA%\BakaLoader` or
+`%LOCALAPPDATA%\BakaLoaderUpdate` is read or written either, so the test copy has its own
+browser profile, map cache and SteamCMD and never sees your real copy's install copies.
+
 ## Reporting something
 
 Open an issue on the repository with the log lines around the problem, or post in Discussions. What helps most: what you pressed, what you expected, what happened, the BakaLoader version from the status bar, and the relevant part of the log.

@@ -2,6 +2,18 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.14
+
+**A server can follow a Gale profile.** Paste a synced profile's id once in the Mods screen. BakaLoader reads the profile's mod list from the Gale sync service when it starts, when the Mods screen opens and on Check now; when the profile has changed and there is something to add or update, a row in the condition bar says so, Review lists each mod with the profile's version against the server's, unticks are remembered, and Install runs the Mods screen's own download per mod at the profile's version. Nothing is ever removed and disabled mods are not installed. See [Gale profiles](Gale-profiles).
+
+**The Herald post has a face.** A display name, an avatar (BakaLoader's logo by default), a title, a status line, and an author line linking to the BakaLoader page, all on the Discord tab. A changed name or picture re-creates the status post once, because Discord fixes those when a post is made. The Discord mod code accepts every Gale id shape. See [Discord (Herald)](Discord-(Herald)).
+
+**Long sweeps tell you how they ended.** Clear ground items, Kill all and Clear cheat marks on a big world used to finish in silence, because BepInEx console output is off on the server. The page now follows the sweep until it ends and shows the counts, the plugin echoes its final line through the game's own log so the Saga carries it, and the ground-items radius box says what it keeps. Commander 1.9.2 and KillAll 1.8.2 go on at the next server start. See [Dashboard (Hearth)](Dashboard-(Hearth)).
+
+**The spawner finds the exact name first.** Searching "Iron" puts Iron at the top, then the names that start with it, then the rest.
+
+**Language packs.** Catalog 13. The launcher stays the frozen 1.2.6 host.
+
 ## 1.2.13
 
 **The self update is the app's own work.** A self update used to be carried out by a PowerShell script that wrote files beside the launcher, started the launcher and left a startup entry in place, the shape antivirus heuristics score as a dropper. From this release the app downloads and checks the release itself, unpacks it into an update-pending folder beside the install, and starts a second copy of itself through the Microsoft-signed dotnet host to swap the files and start the app again, through the launcher when it is there and unchanged, otherwise through dotnet. A small window shows the steps, no startup entry is ever written by an update, and the next start's Saga says what happened. A release that carries SHA256SUMS.txt is checked against it first. See [Updating BakaLoader](Updating-BakaLoader).

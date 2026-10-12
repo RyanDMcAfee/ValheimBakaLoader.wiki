@@ -78,7 +78,7 @@ Actions that need a mod on the server are greyed with "requires the RCON mod" or
 
 ![The item picker](images/modal-spawn.png)
 
-Type part of a name. The list shows the display name, the category and the prefab name. Pick one, set `Amount` (1 to 9999), set `Level` or `Quality` if that item has either, then press `Spawn`.
+Type part of a name. The list shows the display name, the category and the prefab name. The exact name comes first, then the names that start with what you typed, then the ones that only contain it, so typing `Iron` puts plain Iron at the top. Pick one, set `Amount` (1 to 9999), set `Level` or `Quality` if that item has either, then press `Spawn`.
 
 The box beside Amount changes its label with whatever you picked. A creature gets `Level`, which is the star count, counting from 0 for a plain one, and the box allows up to 2. A piece of equipment that can be upgraded gets `Quality`, which counts from 1 for a base item, and the box allows up to 5. Everything else leaves the box disabled, because most things in the game, a mead, a pile of wood, a trophy, have one quality and there is nothing to ask for.
 

@@ -116,6 +116,20 @@ cleardrops: removed N · kept G gear · kept P near players · scanned Z objects
 
 On a world too big to finish inside one RCON answer the reply says the sweep has started and how many items it is walking, and the result goes to the server log. A Commander older than 1.9.0 does not know the verb, and BakaLoader reads that as unsupported until the next server start installs 1.9.0. See [Clear ground items](Dashboard-(Hearth)#clear-ground-items).
 
+**The status verbs** (Commander 1.9.2, BakaLoader 1.2.14). Each of the three sweeps that can outlast its own answer has a verb that says how far it has got: `baka_cleardrops_status`, `baka_killall_status` and `baka_cleanse_status`. All three answer in one shape while the sweep is walking:
+
+```
+cleardrops: running: scanned 5000 of 184220, removed 412 so far
+killall: running: scanned 812 of 4120, removed 300 so far
+cleanse: running: scanned 80000 of 240000, removed 12 so far
+```
+
+Scanned counts what the sweep has looked at out of what it set out to walk: ground items for cleardrops, creatures in scope for killall, every object in the world for cleanse. Removed is items cleared, hostiles slain, or cheat marks taken off. Once the sweep is done the verb answers with its result line, the same line a small world gets at once, and keeps answering with it until the next sweep of that kind starts. On a server where none has run since it came up, it answers `<verb>: nothing is running`. The window asks the status verb every two seconds after a "started" answer, for up to ten minutes, and toasts the result when it comes. A cleanse status from a plugin older than 1.9.2 opens `Cleanse running:` instead, and BakaLoader reads both.
+
+The result line of every one of these sweeps is also written through Unity's own log, which a dedicated server prints on its output, behind the tag `[BakaLoader Commander]` and the sweep's name, for example `[BakaLoader Commander] killall: KillAll complete: 37 hostiles slain, 4 out of reach, 162 spared (players, pets & allies)`. Until 1.9.2 the line went only to the BepInEx log file, and BepInEx ships with its console logging off, so BakaLoader never saw it. BakaLoader reads the tagged line off the server's output and shows it in the Saga log.
+
+KillAll 1.8.2 carries the same sweeps, so `baka_cleanse_status` typed at the server console answers in the new shape too. It does not write the tagged line; only the Commander does.
+
 Anything it does not recognise is forwarded to `Console.instance.TryRunCommand` with silent fail and the allowed check skipped, so a devcommands mod is not needed for the rest.
 
 ### What the spawn plugins do with the fourth number

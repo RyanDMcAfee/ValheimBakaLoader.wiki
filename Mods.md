@@ -23,6 +23,8 @@ exactly what a broken button looks like.
 
 `Update all (2)` updates every mod with a newer version. The number in the button is how many.
 
+`Follow a Gale profile`, the box under the BepInEx row, keeps this server's mods in step with a Gale profile: paste the profile's code, review what it would add or update, and approve it. Nothing is installed without your say and nothing is removed. See [Gale profiles](Gale-profiles).
+
 With `Also check Hexium` on, both buttons say what they actually do instead: `Scan mod sites` and `Add from link`, because with that switch on they reach both sites and not only Thunderstore. With it off they read as above, and the second site's name appears nowhere on this screen.
 
 ## The line under the heading

@@ -6,7 +6,7 @@ So anything that is still true and still wants an answer goes into a bar above t
 
 ![A condition standing above the page](images/bar-mod-updates.png)
 
-The order it picks from, worst first: a held start; then the three errors, a failed world save, a failed backup and a crash; then the three rows about a loader that is wrong right now, a world running without its mods, BepInEx did not load and a BepInEx file is gone; then an update running and a plugin that did not install. After those come the notices, in this order: BepInEx is looked after, a BakaLoader update, the BepInEx question, BepInEx was left as it was, a BepInEx update waiting, what a restart window wrote, a save folder an older build left behind, mods with updates and a restart pending.
+The order it picks from, worst first: a held start; then the three errors, a failed world save, a failed backup and a crash; then the three rows about a loader that is wrong right now, a world running without its mods, BepInEx did not load and a BepInEx file is gone; then an update running and a plugin that did not install. After those come the notices, in this order: BepInEx is looked after, a BakaLoader update, the BepInEx question, BepInEx was left as it was, a BepInEx update waiting, what a restart window wrote, a stop that ended without a save, a save folder an older build left behind, a Gale profile that changed, mods with updates and a restart pending.
 
 A held start comes first because nothing else matters while the server is refusing to come up. The errors outrank the update row on purpose: a world that failed to save is worth more of your attention than a download you can watch later.
 
@@ -177,6 +177,12 @@ With update checking off:
 The row is redrawn whenever the answer behind it changes: on every server start and stop, when either Upkeep switch is flipped, and after the dialog's own actions. When a later check finds nothing newer, it is cleared outright.
 
 The whole of it, including what the dialog offers in each state, is on [Updating BakaLoader](Updating-BakaLoader).
+
+## Gale profile changed
+
+Title `Gale profile changed`. Severity information. Only for a server that follows a Gale profile, and only when a check found mods to add or update that you have not unticked and the profile has changed since you last approved or dismissed it. The message gives both counts, for example `2 to add, 1 to update.` `Review` opens the approval dialog. A check that could not reach Gale never raises it, and takes down one an earlier check raised.
+
+Unlike the other rows, dismissing this one is written to the server's profile: it holds until the profile changes in Gale again, across a reload and a restart. See [Gale profiles](Gale-profiles).
 
 ## Mod updates
 

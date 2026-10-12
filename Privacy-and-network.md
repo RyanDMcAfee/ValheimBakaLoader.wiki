@@ -28,6 +28,8 @@ Once you have said yes, the version question goes out inside each restart window
 
 **`https://heartbeat-production-766c.up.railway.app/heartbeat`**, an anonymous heartbeat, covered below.
 
+**`gale.kesomannen.com`**, only for a server you have pasted a Gale profile code into, and only at three moments: once after the window opens, when you open the Mods screen, and when you press `Check now`. It reads that profile's mod list and nothing is sent but the code in the address. See [Gale profiles](Gale-profiles).
+
 That is the complete list.
 
 ## The second mod site

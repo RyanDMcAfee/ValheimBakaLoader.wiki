@@ -10,6 +10,7 @@
 [Mods](Mods)
 [BepInEx](BepInEx)
 [Hexium](Hexium)
+[Gale profiles](Gale-profiles)
 [Configs (Runes)](Configs-(Runes))
 [Settings (World)](Settings-(World))
 [World modifiers](World-modifiers)
