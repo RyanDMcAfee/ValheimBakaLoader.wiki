@@ -313,6 +313,51 @@ status bar and the log all show. See
 BakaLoader is not code signed yet. A signature is the proper answer to this and it is being worked
 on separately; freezing the launcher is what could be done straight away, for everyone.
 
+### The launcher keeps disappearing
+
+**What this looks like.** `ValheimBakaLoader.exe` is gone from your BakaLoader folder, often
+right after an update, and comes back only to vanish again. On 2026-10-11 it was Defender's
+cloud check, naming it `Trojan:Win32/Bearfoos.B!ml`, and it took the file again each time it was
+restored. The exe is only the launcher. BakaLoader itself is `ValheimBakaLoader.dll` beside it,
+and nothing about your worlds, profiles or mods lives in either file.
+
+**Start BakaLoader.cmd instead.** It sits in the same folder as the exe and starts the same app
+through `dotnet`, the host Microsoft signs, with no launcher involved. A console window shows for
+a moment as it starts and closes on its own; BakaLoader closes it rather than hiding it, because
+starting a hidden console is one of the things antivirus heuristics count against a program. If
+it says the .NET 6 Desktop Runtime is missing, install it from
+[Microsoft's download page](https://dotnet.microsoft.com/download/dotnet/6.0) and start it again.
+From 1.2.12 BakaLoader leans on the same route by itself:
+
+- An update whose downloaded launcher is gone, or held by a scanner so it cannot be read, keeps
+  the launcher you already have and installs the rest rather than rolling back. An update into a
+  folder whose launcher is already gone installs the rest even when the new launcher cannot be
+  written there, and starts the app through `dotnet`. Either way the next launch says so in the
+  Saga.
+- Every launch without the launcher writes one line in the Saga saying it is running through
+  `dotnet` and naming `BakaLoader.cmd`.
+- With **Start with Windows** on, a launch through `dotnet` points the startup entry at `dotnet`
+  and the library, so the next sign in still starts BakaLoader with the launcher gone. The entry is
+  plain `"dotnet.exe" "ValheimBakaLoader.dll"`, so the same console flashes once when you sign in.
+
+**Getting the launcher back.** Open `Windows Security`, then `Virus & threat protection`, then
+`Protection history`. Open the entry for `ValheimBakaLoader.exe`, choose `Actions`, then
+`Restore`, or `Allow on device` when the entry offers it. The steps above under
+[Getting your copy back](#getting-your-copy-back) go through it screen by screen.
+
+**Tell Microsoft it is a false positive.** That is what clears the detection for everybody, not
+just for your PC. Go to the [Microsoft file submission page](https://www.microsoft.com/en-us/wdsi/filesubmission),
+sign in, choose `Home customer`, pick `Microsoft Defender Antivirus`, upload
+`ValheimBakaLoader.exe` (or the release zip it came in), and answer that you believe it is
+incorrectly detected. Put the detection name from Protection history in the box and say it is the
+launcher from the BakaLoader release on GitHub. The answer comes back by email, usually within a
+few days.
+
+**For maintainers.** Before a release goes up, `bash scripts/release/defender_scan.sh <staging folder> <zip>`
+asks Defender's own scanner about every file without letting it act, and also prints any earlier
+detection of the same file names on that PC, since a verdict scored from behaviour can pass a
+static scan. It changes no Defender setting.
+
 ## Reading the app log
 
 `Logs folder` on the [Log](Log-(Saga)) screen opens `%USERPROFILE%\AppData\LocalLow\BakaLoader\ValheimBakaLoader\logs\`.

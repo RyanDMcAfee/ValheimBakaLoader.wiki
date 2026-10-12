@@ -2,6 +2,14 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.12
+
+**BakaLoader keeps running when an antivirus takes the launcher.** On 2026-10-11 Windows Defender's cloud heuristic began quarantining the launcher, ValheimBakaLoader.exe, the stock unsigned .NET launcher every release since 1.2.8 has shipped unchanged; a static scan of the file is clean and a false positive report is with Microsoft. Until it clears, the launcher is optional: BakaLoader.cmd beside the exe starts the app through the Microsoft-signed dotnet host, the self update relaunches through dotnet and no longer rolls back when the launcher is taken, Start with Windows survives a quarantine with a plain dotnet entry, and a Saga line at startup says the launcher is missing. See [Troubleshooting](Troubleshooting).
+
+**A Defender scan gate before every release.** The release script runs Defender's own scanner, read only and with remediation off, over the staging folder and the zip, and lists any file Defender has flagged on the author's PC before.
+
+**Language packs.** Catalog 11. The launcher stays the frozen 1.2.6 host.
+
 ## 1.2.11
 
 **A mod profile code on the Discord post.** The Discord tab takes the code players paste into their mod manager, with a choice between a Thunderstore code and a Gale code, and the status post carries it as a copyable line beside the mod count. The code belongs to the realm, so each server can carry its own, and a blank box means no line. See [Discord (Herald)](Discord-(Herald)).
