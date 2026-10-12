@@ -108,6 +108,8 @@ From 1.2.0 spawned objects are **not** stamped with the game's "summoned through
 
 `baka_cleardrops [keepgear=0|1] [radius=<m>]` is new in Commander 1.9.0 (BakaLoader 1.2.10). It removes items lying on the ground across the whole world and leaves build pieces, containers and their contents, item stands, carts, ships and creatures alone. `keepgear` defaults to 1, which keeps weapons, armour, tools, shields, utility items and anything upgraded or crafted. `radius` defaults to 32 metres and keeps every item within that distance of a connected player; 0 turns that rule off. An item whose data cannot be read is kept. The reply is one line:
 
+`baka_save` (Commander 1.9.1): asks the server to save the world the same way its own save timer does, on the main thread, and answers `save: started` or `save: refused <reason>` (world not loaded, not the server, saving switched off for this session, a world load error, or low disk space). BakaLoader sends it before every Stop, Restart and close, then waits for the game's own "World save (5/5) done" line.
+
 ```
 cleardrops: removed N · kept G gear · kept P near players · scanned Z objects
 ```

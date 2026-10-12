@@ -2,6 +2,12 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.13
+
+**The self update is the app's own work.** A self update used to be carried out by a PowerShell script that wrote files beside the launcher, started the launcher and left a startup entry in place, the shape antivirus heuristics score as a dropper. From this release the app downloads and checks the release itself, unpacks it into an update-pending folder beside the install, and starts a second copy of itself through the Microsoft-signed dotnet host to swap the files and start the app again, through the launcher when it is there and unchanged, otherwise through dotnet. A small window shows the steps, no startup entry is ever written by an update, and the next start's Saga says what happened. A release that carries SHA256SUMS.txt is checked against it first. See [Updating BakaLoader](Updating-BakaLoader).
+
+**Language packs.** Catalog 12. The launcher stays the frozen 1.2.6 host.
+
 ## 1.2.12
 
 **BakaLoader keeps running when an antivirus takes the launcher.** On 2026-10-11 Windows Defender's cloud heuristic began quarantining the launcher, ValheimBakaLoader.exe, the stock unsigned .NET launcher every release since 1.2.8 has shipped unchanged; a static scan of the file is clean and a false positive report is with Microsoft. Until it clears, the launcher is optional: BakaLoader.cmd beside the exe starts the app through the Microsoft-signed dotnet host, the self update relaunches through dotnet and no longer rolls back when the launcher is taken, Start with Windows survives a quarantine with a plain dotnet entry, and a Saga line at startup says the launcher is missing. See [Troubleshooting](Troubleshooting).

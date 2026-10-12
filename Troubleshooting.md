@@ -223,13 +223,28 @@ If you already moved the folder by hand, there is nothing to tell you and nothin
 
 ## Updating BakaLoader itself
 
-**The app closed for an update and came back on the old version.** The part that swaps the files waits up to four minutes for BakaLoader to close (long enough for the slowest world save a close can wait for), allows it one more second, and then checks whether the process has really gone. If it is still there it stops and writes nothing at all, which is why you are back on the version you had rather than on half of each. Nothing is damaged and there is nothing to clean up. Check that no BakaLoader window is still open, including one behind another window and one opened by a profile set to start with the app, then open the update dialog again from the pill or the sidebar version and take it again. With `Auto-update BakaLoader` on, it stages the same update again by itself the next time it looks.
+**The app closed for an update and came back on the old version.** Look at the top of the Saga first: the updater writes down what happened and the next start says it, see [What RESULT.txt says](#what-resulttxt-says) below. The updater waits up to four minutes for BakaLoader to close (long enough for the slowest world save a close can wait for), allows it one more second, and then checks whether the process has really gone. If it is still there it stops and writes nothing at all, which is why you are back on the version you had rather than on half of each. Nothing is damaged and there is nothing to clean up. Check that no BakaLoader window is still open, including one behind another window and one opened by a profile set to start with the app, then open the update dialog again from the pill or the sidebar version and take it again. With `Auto-update BakaLoader` on, it stages the same update again by itself the next time it looks.
 
 **It says a server is still running and I only have one.** It counts every server in every window, not the one in front of you, and it counts more than Running: a server that is stopping, one sitting between a restart's stop and its relaunch, a start the launch guard has not answered yet, and a held automatic start with its retry armed. A Valheim server update rewriting any install counts too. Stop what is up, answer whatever the condition bar is asking, then try again.
 
 **It says BakaLoader just checked.** An update you ask for goes out without waiting for the six hours the automatic checks keep, and there is a sixty second floor under that so it cannot be asked over and over. Wait a minute and press it again. The minute is shared by every window.
 
 **It says it could not reach GitHub.** The request went out and did not come back. Check the connection and whether anything on the machine blocks the app from reaching GitHub. A failed check stages nothing and changes nothing. [Privacy and network](Privacy-and-network) lists every address the app uses.
+
+### What RESULT.txt says
+
+From 1.2.13 the part of an update that copies the new files in is BakaLoader itself, started a second time as the updater in a small window titled `Updating BakaLoader`. Before it starts the app again it writes `RESULT.txt` in `%LOCALAPPDATA%\BakaLoaderUpdate`. The next time BakaLoader starts, it turns that file into lines at the top of the Saga and deletes it, so you normally never see the file itself. If BakaLoader did not come back after an update, open it in Notepad: it is a handful of `name: value` lines.
+
+- `result` is how the update ended. `updated` means it went in. `rolled_back` means a file could not be written, and every file the update had already replaced was put back, so you are on the version you had. `still_running` means BakaLoader had not closed four minutes after it was asked to, so nothing was written. `nothing_staged` means the updater found nothing waiting in `update-pending`, so nothing was written either.
+- `file` and `detail` name the file a `rolled_back` update stopped on and the reason Windows gave, often that another program is using it. A scanner checking the file, an editor holding it open, or a second BakaLoader still running are the usual causes. `unrestored` counts files that could not be put back; anything but `0` there means unzipping the release over the folder by hand, with the app closed.
+- `launcher_download` is what became of the launcher in the download. `kept` or `none` is the normal case, since every release ships the same launcher. `held` means the one in the download could not be read and `unwritable` that it could not be written into the folder, which is what a security tool doing it looks like; either way the launcher you already had was kept and the rest of the update went in. `launcher_detail` carries the reason.
+- `launcher` is the launcher in the folder once the update was done: `frozen` is the one every release ships, `missing` means it is not there, and `other` means a file with that name that is not the one BakaLoader knows, so the updater did not start it.
+- `start` is how BakaLoader was started afterwards: `launcher`, `dotnet`, `none`, or `skipped`. `start_problem` is empty when that went fine. `ended` means it stopped straight away, usually because the .NET 6 Desktop Runtime is missing, with the exit code in `start_detail`; `no_dotnet` means `dotnet` was not found at all; `failed` means Windows would not start it, with the reason; `nothing_to_start` means neither the launcher nor the library was in the folder. For any of those, install the [.NET 6 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/6.0) if it is missing and start `BakaLoader.cmd` in the BakaLoader folder.
+- `finished` is when the updater wrote the file, in UTC.
+
+The Saga says the same things in sentences, one ordinary line for an update that went in and a warning for each of the others. `update-pending` or `update-rollback` folders inside the BakaLoader folder are the updater's working space: the first is cleared at the next update, the second at the next start, and both are safe to delete with BakaLoader closed.
+
+**For maintainers.** The test suite runs the updater for real, always with `--no-window` and `BAKALOADER_UPDATER_NO_WINDOW=1`, so a test run never puts an `Updating BakaLoader` window on the desktop. BakaLoader itself never passes either, so a host always sees their update.
 
 ## Windows Defender quarantined BakaLoader after an update
 
@@ -330,7 +345,9 @@ it says the .NET 6 Desktop Runtime is missing, install it from
 From 1.2.12 BakaLoader leans on the same route by itself:
 
 - An update whose downloaded launcher is gone, or held by a scanner so it cannot be read, keeps
-  the launcher you already have and installs the rest rather than rolling back. An update into a
+  the launcher you already have and installs the rest rather than rolling back. From 1.2.13 the
+  update leaves the launcher out entirely when it is the one every release ships, which it always
+  is, so an update does not write that file at all. An update into a
   folder whose launcher is already gone installs the rest even when the new launcher cannot be
   written there, and starts the app through `dotnet`. Either way the next launch says so in the
   Saga.
