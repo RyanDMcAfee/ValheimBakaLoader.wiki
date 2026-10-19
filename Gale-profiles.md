@@ -16,6 +16,8 @@ Open the [Mods](Mods) screen. Under the BepInEx row there is a box called `Follo
 
 The mods go in one at a time, with the same progress line and the same messages the Mods screen shows when you paste a link. They load the next time the server starts.
 
+From 1.2.15 they also land in the same folders Gale puts them in on your players' machines: plugins, patchers, monomod, core and config, by the rule on [Where a package's files go](Mods#where-a-packages-files-go). Before that a server's folders and a Gale profile's never matched, because every package was unpacked whole into its plugins folder (issue 19).
+
 On a server with no BepInEx yet, a profile that carries the BepInEx pack gets it put in first, the way the Mods screen does, and pressing `Install` counts as your yes to that; if the profile does not carry it, `Install` stays off until you put BepInEx in from the BepInEx row. A mod whose pinned version is no longer on Thunderstore (the package was deprecated or that version removed) is reported by name and version, the rest still go in, and the next review marks it `not available` instead of offering it again.
 
 When the profile changes again, a row comes up on the [condition bar](The-condition-bar): `Gale profile changed`, with how many mods there are to add and to update, a `Review` button that opens the same dialog, and `Dismiss`.
@@ -55,6 +57,8 @@ The comparison is made against the server's own plugins folder, read the same wa
 
 Mods on the server that the profile does not have are left alone.
 
+A mod you switched off on the server (new in 1.2.15, see [Switching a mod off](Mods#switching-a-mod-off)) counts as installed at its version. Its manifest is still there, so it compares like any other, and the follow never installs it again or switches it back on; an update to it arrives switched off.
+
 The condition bar row comes up only when there is something to add or update that you have not unticked, and only when the profile's last change time is different from the one you last approved or dismissed. It sits under every row about something going wrong right now, under the unsaved stop and the stray save folder rows, and above the mod updates and restart pending rows.
 
 `Install` takes each ticked mod through the Mods screen's own install from Thunderstore, with the profile's version written into the address, so the download, its size check and its failure messages are the same ones you get from a pasted link. Dependencies are not resolved, the same as a pasted link: a profile from Gale normally lists them itself. Your unticks are saved first. When every ticked mod has gone in, the profile's change time is stored as approved and the row clears. If one fails, nothing is stored, so the row and the list stay for the ones still to do. The ones that did go in are read off the server's folder again straight away, without asking Gale, so they drop out of the counts and are not offered a second time.
@@ -68,7 +72,7 @@ Each server keeps three things in its profile: the code, the change time you las
 - It never installs into a plugins folder a running server has open.
 - It never asks Gale about a server that has no code pasted, and never asks at any moment other than the three above.
 - It never sends Gale anything about you, your server or your players. The code in the address is the whole request.
-- It does not touch config files. Gale profiles can carry configs; reading them is not part of this.
+- It does not read the profile's config files. Gale profiles can carry configs; reading them is not part of this. A package that ships config files of its own gets them into `BepInEx\config` on install, as any install does, and only where no file of that name is there yet, so a config you already have is never written over.
 
 ## Questions people ask
 

@@ -2,6 +2,28 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.15
+
+**The Atlas reads Valheim 1.0.20 worlds.** 1.0.20 writes world version 42, and the Map and the Dashboard's world card turned such a world down with "outside the supported chunked range 40-41". 42 changed what the cheated mark is and nothing about how a save is laid out, so a 1.0.20 world reads the way a 1.0.19 one does (issue 23). See [World file formats](World-file-formats#valheim-1020-worlds-world-version-42).
+
+**The three bundled plugins follow the game's new cheated mark.** 1.0.20 keeps the mark as a number and counts an object as cheated only when it is 2, so a spawn the host asked to mark came out unmarked. Commander 1.9.3, Kill all 1.8.3 and Spawn helper 1.5.1 write the number, and Clear cheat marks takes off either shape. They go on at the next server start. See [The bundled plugins](Bundled-plugins#what-valheim-1020-changed-about-the-cheated-mark).
+
+**Packages land the way a mod manager lays them out.** Each file goes by the first plugins, patchers, monomod, core or config folder in its path, the rule r2modman and Gale share, so a patcher package finally reaches `patchers` and a package's config reaches `BepInEx\config`. A config file already there is never written over, and Reinstall this version lays an old install out the new way (issues 19 and 20). See [Where a package's files go](Mods#where-a-packages-files-go).
+
+**A mod can be switched off and on.** From its row menu, with the server stopped: its plugin files are renamed `.dll.old`, the row reads Off, and nothing is removed. An update leaves it off. See [Switching a mod off](Mods#switching-a-mod-off).
+
+**Patchers belong to their realm.** A patcher installed on one realm is on that realm only. An older realm's shared patchers folder becomes its own the first time BakaLoader writes into it, with a line in the Saga. See [Multiple servers](Multiple-servers#patchers-belong-to-their-realm).
+
+**The Mods table reads better.** It rests on Name, A to Z, has Author, Installed on and Updated columns, says how it is sorted when it is not resting, puts the installed version in a pill that says where it came from, and calls its Latest column Thunderstore latest (issue 20). See [The table](Mods#the-table).
+
+**The Configs screen lists folders, and `.yaml`, `.yml`, `.json` and `.md` files.** Each file shows its folder first, and a mod's row menu has a Configs section that opens its files here (issue 20). See [Configs](Configs-(Runes)).
+
+**Smaller things from issue 20.** Settings rows with a button line up with the rest, the window's resize edge no longer sits over the scrollbar, and the Dashboard, Mods and Settings heads stay put while the page scrolls.
+
+**A realm chip can carry a rune and a colour.** `Customize look…` on the chip's menu (issue 20). See [The chip menu](Multiple-servers#the-chip-menu).
+
+**Language packs.** Catalog 15. The launcher stays the frozen 1.2.6 host.
+
 ## 1.2.14
 
 **A server can follow a Gale profile.** Paste a synced profile's id once in the Mods screen. BakaLoader reads the profile's mod list from the Gale sync service when it starts, when the Mods screen opens and on Check now; when the profile has changed and there is something to add or update, a row in the condition bar says so, Review lists each mod with the profile's version against the server's, unticks are remembered, and Install runs the Mods screen's own download per mod at the profile's version. Nothing is ever removed and disabled mods are not installed. See [Gale profiles](Gale-profiles).
@@ -12,7 +34,7 @@ The full notes for every release are on the [releases page](https://github.com/R
 
 **The spawner finds the exact name first.** Searching "Iron" puts Iron at the top, then the names that start with it, then the rest.
 
-**Language packs.** Catalog 13. The launcher stays the frozen 1.2.6 host.
+**Language packs.** Catalog 14. The launcher stays the frozen 1.2.6 host.
 
 ## 1.2.13
 

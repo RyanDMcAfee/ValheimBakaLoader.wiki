@@ -14,6 +14,16 @@ The `.ok` file is the important one. The game writes it last, once the rest of t
 
 BakaLoader uses the same rule everywhere. That is why the Barrow greys out a backup with "This snapshot holds no finished save, so there is nothing to restore from it yet." It is not being cautious for the sake of it. There genuinely is no finished world in that folder.
 
+## Valheim 1.0.20 worlds (world version 42)
+
+New in 1.2.15 (issue 23).
+
+**What you see.** Nothing different. A world saved by Valheim 1.0.20 shows on the [Atlas](Map-(Atlas)) and on the Dashboard's world card the same way a world saved by 1.0.19 does. Before 1.2.15 both turned it down with `world version 42 is outside the supported chunked range 40-41`.
+
+**How it works.** Every save file carries the version of the game's world format at its head: the `.db2`, the `.chunks` index and each chunk file. Valheim 1.0.7 to 1.0.19 wrote 41, and 1.0.20 writes 42, which the game calls `CheatCleanSlate`. What 42 changed is the shape of the cheated mark on an object (see [The bundled plugins](Bundled-plugins#what-valheim-1020-changed-about-the-cheated-mark)), not how a record is laid out, so BakaLoader reads a 42 file the way it reads a 41 one and accepts 40 to 42 at each of the three heads. A version past 42 is refused at whichever file carries it, with a sentence that names the range, rather than read as something it is not.
+
+A world that was saved by an older build and then by 1.0.20 can hold files of both versions for a while: the game writes 42 into the files it saves, and a chunk nobody has visited since can still carry 41 until the game rewrites it. That mix is normal and reads like any other world.
+
 ## What conversion does
 
 When a 1.0 server loads a world in the old format, the world still works. Nothing changes yet. The next time the server saves, the game rewrites the world as a 1.0 folder and renames the old `.fwl` and `.db` aside as `Midgard_backup_{stamp}.fwl` and `Midgard_backup_{stamp}.db`.

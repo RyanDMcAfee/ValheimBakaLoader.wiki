@@ -79,25 +79,35 @@ What you typed is held in the app rather than in the box, so a scan, an update o
 
 ## The table
 
-Five columns. The first four sort by clicking the header, again to reverse, and a third time to go back to the table's own order.
+Eight columns: Name, Author, Installed, Thunderstore latest, Installed on, Updated, Status and Possibly outdated. Every one but the last sorts when you click its header.
 
-They keep working for as long as the window is open. Before 1.2.1 all four stopped the first time you switched to another server, with the header still highlighting under the pointer and the rows not moving, and only closing and reopening BakaLoader brought them back. That was issue 14, and the eight headers on [Players](Players-(Vikings)) had it too.
+**The table rests on Name, A to Z.** Click a header to sort by it, click again to reverse, and a third click puts the table back on Name, A to Z. Switching to another server puts it back there too. The version and date columns start with the newest at the top, because that is the end anyone looks at first. New in 1.2.15: the table used to rest in the order the folder scan happened to find the mods, which is no order at all to a person reading it (issue 20).
 
-**Name** is the mod name in bold with the author under it, both read from the folder name in `BepInEx\plugins`, or in `BepInEx\patchers` for a patcher mod. See [Patcher mods](#patcher-mods).
+While the table is sorted any other way, the line under the title says so, for example `sorted by Author, descending`, and the line goes quiet again once the table is back at rest. So a table that looks out of order always tells you why.
 
-**Installed** is the version from that mod's `manifest.json`, or `unknown` if it has no manifest.
+The headers keep working for as long as the window is open. Before 1.2.1 they stopped the first time you switched to another server, with the header still highlighting under the pointer and the rows not moving, and only closing and reopening BakaLoader brought them back. That was issue 14, and the eight headers on [Players](Players-(Vikings)) had it too.
 
-**Latest** is the newest version on Thunderstore, or `-` if the mod could not be matched to a package. From 1.1.0 it can also carry a small mark, which is the second mod site saying it holds something else. See [Mods from the second site](#mods-from-the-second-site).
+**Name** is the mod name in bold, read from the folder name in `BepInEx\plugins`, or in `BepInEx\patchers` for a patcher mod. See [Patcher mods](#patcher-mods).
 
-**Status** is `Update` in amber when a newer version exists, `Current` in green, `held` in amber on a copy installed from the second mod site that something has since moved past (new in 1.1.0), `not listed` when a version list did come back and this package was not in it (new in 1.1.2), or `Not checked` in grey on every row at once when the scan never reached Thunderstore (new in 1.2.4). While an update is running this cell shows that mod's own progress instead: `Queued`, then `Updating`, then a green `✓ 1.9.5 → 1.9.7` when it lands or `Failed:` with the reason. The fresh scan that follows the run puts the plain pill back.
+**Author** is the part of the folder name before the dash. New in 1.2.15 it is a column of its own, so you can sort by it; it used to sit in small print beside the name. The search still reads it.
 
-`not listed` is its own answer on purpose. A row whose newest version nobody knows is not up to date and must not claim to be, so it reads `not listed` rather than `Current`, hovering the Latest column says `not listed on Thunderstore right now`, and no update is offered. Nothing is removed and nothing is rolled back; the next scan that finds the package clears the note. A list that never came back at all, or one that has been sitting unread long enough to be out of date, is a different thing, and the row says nothing rather than something wrong.
+**Installed** is the version from that mod's `manifest.json`, or `unknown` if it has no manifest. From 1.2.15 the number sits in a pill when BakaLoader knows which site the files came from: a grey outline for a Thunderstore install, and the blue of the Hexium chip for a copy from [Hexium](Hexium). Hover the pill and it says which. A folder you copied in by hand has no pill, because nothing recorded where it came from.
 
-`Not checked` is the whole-table version of the same rule, new in 1.2.4. When a scan reads your BepInEx folder and then cannot reach Thunderstore, the table is still your own install and it stays: every row keeps its name, its installed version and its menu, the Latest column has nothing in it, and Status reads `Not checked` rather than `Current`. The line under the title says `Thunderstore index not read yet`, a toast says the site was not read, and the [Saga log](Log-(Saga)) carries the whole reason: which kind of failure it was, and how long the site will be left alone before BakaLoader asks again. A `newer on Hexium` mark can still appear on a row while this is showing, because that answer comes from the other site and does not depend on Thunderstore at all. Up to 1.2.3 a scan like this emptied the table instead.
+**Thunderstore latest** is the newest version on Thunderstore, or `-` if the mod could not be matched to a package. The header used to read `Latest`, which left a host with a Hexium copy wondering why the two numbers differed; it names its site now, and hovering it says that Installed can be a Hexium copy while this column is always Thunderstore's. From 1.1.0 it can also carry a small mark, which is the second mod site saying it holds something else. See [Mods from the second site](#mods-from-the-second-site).
+
+**Installed on** is the day this mod's files were put on this server, from the note BakaLoader leaves in the folder when it installs a mod, or from the folder's own creation date when there is no note. **Updated** is the day the newest version on Thunderstore came out. Both read `YYYY-MM-DD` in your own time zone, hovering one shows the whole time, and a date nobody knows is a blank cell that sorts last. New in 1.2.15.
+
+**Status** is `Update` in amber when a newer version exists, `Current` in green, `Off` on a mod you have switched off (new in 1.2.15, see [Switching a mod off](#switching-a-mod-off)), `held` in amber on a copy installed from the second mod site that something has since moved past (new in 1.1.0), `not listed` when a version list did come back and this package was not in it (new in 1.1.2), or `Not checked` in grey on every row at once when the scan never reached Thunderstore (new in 1.2.4). While an update is running this cell shows that mod's own progress instead: `Queued`, then `Updating`, then a green `✓ 1.9.5 → 1.9.7` when it lands or `Failed:` with the reason. The fresh scan that follows the run puts the plain pill back.
+
+`not listed` is its own answer on purpose. A row whose newest version nobody knows is not up to date and must not claim to be, so it reads `not listed` rather than `Current`, hovering the Thunderstore latest column says `not listed on Thunderstore right now`, and no update is offered. Nothing is removed and nothing is rolled back; the next scan that finds the package clears the note. A list that never came back at all, or one that has been sitting unread long enough to be out of date, is a different thing, and the row says nothing rather than something wrong.
+
+`Not checked` is the whole-table version of the same rule, new in 1.2.4. When a scan reads your BepInEx folder and then cannot reach Thunderstore, the table is still your own install and it stays: every row keeps its name, its installed version and its menu, the Thunderstore latest column has nothing in it, and Status reads `Not checked` rather than `Current`. The line under the title says `Thunderstore index not read yet`, a toast says the site was not read, and the [Saga log](Log-(Saga)) carries the whole reason: which kind of failure it was, and how long the site will be left alone before BakaLoader asks again. A `newer on Hexium` mark can still appear on a row while this is showing, because that answer comes from the other site and does not depend on Thunderstore at all. Up to 1.2.3 a scan like this emptied the table instead.
 
 **Possibly outdated** reads `Yes` when this mod's newest Thunderstore version came out before Valheim was last updated, and is blank the rest of the time. It is a hint, not proof, and [Possibly outdated](#possibly-outdated) below explains exactly what it means and does not mean. The column folds away when the window is narrower than 1100 pixels, since it is the least important one.
 
-Right click a row for the row menu. Four entries are always in it: `Update mod`, `Check this mod now`, `Open Thunderstore page` and `Remove mod…`. With the second mod site turned on, a row can carry up to three more. See [Mods from the second site](#mods-from-the-second-site).
+Right click a row for the row menu. These are always in it: `Update mod`, `Check this mod now`, `Open Thunderstore page`, `Switch off` (or `Switch on`), a `Configs` section, and `Remove mod…`. `Reinstall this version` is there too on any Thunderstore mod with a version. With the second mod site turned on, a row can carry up to three more. See [Mods from the second site](#mods-from-the-second-site).
+
+The three that are new in 1.2.15 each have a section below: [Switching a mod off](#switching-a-mod-off), [Reinstall this version](#reinstall-this-version), and [The Configs section of the menu](#the-configs-section-of-the-menu).
 
 ![The mod row menu](images/mod-menu.png)
 
@@ -127,13 +137,15 @@ New in 1.0.6, the scan reads that folder as well, so patcher mods show up in the
 
 A mod that ships both halves, a plugin and a patcher, is still one row. The two folders are paired by name and the single row carries both, rather than the mod appearing twice.
 
-A mod that is only a patcher gets its own row, with a small `patcher` tag after the author, so you can tell the two kinds apart at a glance.
+A mod that is only a patcher gets its own row, with a small `patcher` tag after the name, so you can tell the two kinds apart at a glance.
 
 ![A patcher mod in the table, with its row menu open](images/mod-patcher-row.png)
 
-Installed and Latest still fill in for a patcher row when the folder name matches a Thunderstore package, so you can see when a newer version exists. What the row menu does not offer is the update itself. `Update mod` is always greyed on a patcher-only row, with the tip "Patcher mods are not updated here.", because the update path replaces a folder in `plugins` and a patcher-only mod has nothing there. `Open Thunderstore page` and `Remove mod…` both work exactly as they do on any other row. The `Possibly outdated` column stays blank on these rows for the same reason.
+Installed and Thunderstore latest still fill in for a patcher row when the folder name matches a Thunderstore package, so you can see when a newer version exists. What the row menu does not offer is the update itself. `Update mod` is always greyed on a patcher-only row, with the tip "Patcher mods are not updated here.", because the update path replaces a folder in `plugins` and a patcher-only mod has nothing there. `Open Thunderstore page` and `Remove mod…` both work exactly as they do on any other row. The `Possibly outdated` column stays blank on these rows for the same reason.
 
-Two folders in `patchers` are never listed and cannot be removed here: `denikson-BepInExPack_Valheim`, which is BepInEx itself, and `ValheimModding-HookGenPatcher`, which regenerates the MMHOOK assemblies at every launch. Removing either would break the framework, and it would break it for every server at once, because `patchers` is shared between your servers. See [Multiple servers](Multiple-servers).
+Two folders in `patchers` are never listed and cannot be removed here: `denikson-BepInExPack_Valheim`, which is BepInEx itself, and `ValheimModding-HookGenPatcher`, which regenerates the MMHOOK assemblies at every launch. Removing either would break the framework. On a realm made before 1.2.15 it would break it for every server at once, because that realm's `patchers` is still a link to the base install until BakaLoader first writes there. See [Multiple servers](Multiple-servers).
+
+Since 1.2.15 a patcher package really does reach `patchers`. Before that, a package that shipped a `patchers` folder was unpacked whole into `plugins`, so its patcher sat a level too deep, in the wrong folder, and did nothing. See [Where a package's files go](#where-a-packages-files-go).
 
 New in 1.2.0, `denikson-BepInExPack_Valheim` is left out of the table in `plugins` as well. A BepInEx pack unpacked there is the loader in the wrong place and loads nothing, so the BepInEx row above the table names that folder and offers to remove it, rather than the table carrying a mod row that would offer to update a folder nothing reads. See [BepInEx](BepInEx).
 
@@ -151,13 +163,13 @@ So treat a `Yes` as a shortlist of mods worth a look after a game update, then g
 
 New in 1.1.0, BakaLoader can also check Hexium, a second mod site, if you turn on `Also check Hexium` in the Upkeep card on the [Dashboard](Dashboard-(Hearth)). It is off on a fresh install and off after an upgrade, and while it is off nothing on this screen changes and no request is made. [Hexium](Hexium) is the whole story: what the switch says, what installing from there involves, and what BakaLoader can and cannot tell you about who published a file. This section is only what the table looks like once it is on.
 
-With the switch on, a scan checks Hexium after Thunderstore, never instead of it, and a row can pick up one mark beside the number in the Latest column. One at most, never two.
+With the switch on, a scan checks Hexium after Thunderstore, never instead of it, and a row can pick up one mark beside the number in the Thunderstore latest column. One at most, never two.
 
 `newer on Hexium 1.67.0` in blue means Hexium holds a version higher than both what is installed and what Thunderstore has, so the mark only ever appears when the other site really is ahead. `newer on Thunderstore` in amber means Thunderstore has moved past a copy you took from Hexium.
 
 Both marks are pressable, and pressing one opens the same offer the row menu carries. Both offers ask before a byte is fetched.
 
-A mod BakaLoader installed from Hexium carries a small `Hexium` chip after the author. Its Status pill reads `held` in amber, rather than `Current`, once either site has moved past it. Held is the honest word: something newer exists out there and BakaLoader is deliberately not taking it. A Hexium copy nothing has moved past is genuinely current and reads that way.
+A mod BakaLoader installed from Hexium carries a small `Hexium` chip after its name, and its installed version sits in a blue pill. Its Status pill reads `held` in amber, rather than `Current`, once either site has moved past it. Held is the honest word: something newer exists out there and BakaLoader is deliberately not taking it. A Hexium copy nothing has moved past is genuinely current and reads that way.
 
 The chip is on the row because that row sits out everything automatic. A copy installed from Hexium is not in `Update all`, not in the waiting updates count, and not touched by the scheduled restart or the empty server restart. Nothing replaces it on its own. Going back to the Thunderstore build is offered from the row menu as its own deliberate action, and it asks first.
 
@@ -219,7 +231,7 @@ A mod that fails says so in its own row, with the reason, and the others carry o
 
 To update a single mod, right click it and pick `Update mod`. It runs the same way, with that one row moving through the same states, and it is greyed when the mod is already current.
 
-Per mod, an update downloads the package to a temp folder, counts the bytes that arrived against the size Thunderstore published for that version, copies the current mod folder to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{stamp}\`, empties the live folder and copies the new files in. If anything throws part way through it puts the backup back and logs "Restored previous version of {mod}." If even that fails, the error names the folder your old files are still sitting in.
+Per mod, an update downloads the package to a temp folder, counts the bytes that arrived against the size Thunderstore published for that version, copies the mod's current folders to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{stamp}\`, empties them and puts the new files where [Where a package's files go](#where-a-packages-files-go) says they belong. If anything throws part way through it puts the backup back and logs "Restored previous version of {mod}." If even that fails, the error names the folder your old files are still sitting in.
 
 The size check is new in 1.2.6. Neither the install path nor the update path was held to anything at all, while the Hexium path in the same file had always been held to the size that site lists and the BepInEx installer to the size and the digest. A package damaged in transit raised no exception when it was unpacked, so your working mod was backed up, cleared, and replaced by a file BepInEx would fail to load, with nothing anywhere saying why. Now the bytes are counted first and a download that does not match leaves the folder exactly as it was.
 
@@ -227,7 +239,54 @@ Where the size comes from is worth knowing, because it is the difference between
 
 The download itself carries three clocks, like every other download in the app: a wait for the headers, a wait for the whole body, and a window with nothing arriving in it. Before 1.2.6 a site that answered its headers and then stopped sending held this step for good, and on the mod step of a scheduled restart that meant the world stayed down. See [Troubleshooting](Troubleshooting).
 
-Config files are not touched. They live in `BepInEx\config`, and nothing in the update path goes near that folder.
+Config files you already have are never touched. A package that ships its own config file gets it into `BepInEx\config` only when no file of that name is there yet, so the settings you changed are yours; see [Where a package's files go](#where-a-packages-files-go).
+
+An update of a mod you switched off leaves it switched off. The new files arrive as `.dll.old`, the same as the old ones, so an update never turns a mod back on behind your back.
+
+## Where a package's files go
+
+New in 1.2.15, and it is how every install lands: a pasted link, an update, `Update all`, a Hexium install and the [Gale](Gale-profiles) follow.
+
+**How to use it.** There is nothing to do. Install a mod and its files go where a mod manager such as r2modman or Gale would put them. A server you set up from BakaLoader and a player's Gale profile now hold the same files in the same folders.
+
+**How it works.** Each file in the package is placed by the first folder in its path that names a BepInEx folder, capitals ignored. Whatever came before that folder, such as a `BepInEx` folder or a packer's own top folder, is dropped. `Author-ModName` below is the package's own name.
+
+| The file's path in the package names | It lands in |
+|---|---|
+| `plugins` | `BepInEx\plugins\Author-ModName\` and the rest of its path |
+| `patchers` | `BepInEx\patchers\Author-ModName\` and the rest of its path |
+| `monomod` (or the file ends in `.mm.dll`) | `BepInEx\monomod\Author-ModName\` and the rest of its path |
+| `core` | `BepInEx\core\Author-ModName\` and the rest of its path |
+| `config` | `BepInEx\config\` and the rest of its path, with no package folder |
+| none of these | `BepInEx\plugins\Author-ModName\`, by its file name alone |
+
+So `plugins/Pets/RavenHeimPets.dll` lands as `plugins\JamesJonesTV-Pets\Pets\RavenHeimPets.dll`, `BepInEx/plugins/X.dll` as `plugins\Author-X\X.dll`, and `config/jamesjones.RavenHeimPets.cfg` as `config\jamesjones.RavenHeimPets.cfg`. The package's `manifest.json`, `icon.png`, `README.md` and `CHANGELOG.md` stay at the root of its plugins folder, which is where the table reads the version from.
+
+Two rules sit on top of that table. **A config file that is already there is never written over**, whatever the package ships; a new one is written. And before the new files go in, the package's own folders under `plugins`, `patchers`, `monomod` and `core` are copied to `BepInEx\.bakaloader-mod-backups` and emptied, so an old layout is replaced rather than added to. If anything fails part way, every folder it touched is put back and only the config files this install wrote new are taken away. On an isolated realm `core` is a link to the base install, so a package that would write into `core` there is refused before anything moves, because writing through that link would reach every realm.
+
+**Nested** is the name for the old layout. Up to 1.2.14 the whole package was unpacked as it came into `plugins\Author-ModName`, so a package that ships `plugins/X.dll` landed as `plugins\Author-ModName\plugins\X.dll`. BepInEx still finds a plugin buried like that, but a patcher or a config file in such a package never reached the folder it belongs in. BakaLoader counts a mod as nested when its folder holds a `plugins`, `patchers` or `BepInEx` folder of its own with a plugin file in it (a `.dll`, or a `.dll.old` on a mod that is switched off). A package that ships a `config` folder, or a folder of data with no plugin in it, is not nested. A nested mod is laid out the new way by its next update, or straight away by [Reinstall this version](#reinstall-this-version).
+
+## Switching a mod off
+
+New in 1.2.15 (issue 20).
+
+**How to use it.** Stop the server, right click the mod and pick `Switch off`. The row dims and its Status reads `Off`. Pick `Switch on` from the same menu to bring it back; it loads at the next start. Both are greyed while the server is up, with the reason in the tooltip, because its files are loaded while it runs.
+
+**How it works.** It is the r2modman and Gale convention: every `.dll` in the mod's plugins folder, and in its patchers and monomod folders if it has them, is renamed to `.dll.old`, and BepInEx loads only files that end in `.dll`. Switching on renames them back. Nothing is deleted, the mod keeps its version, its folder and its row, and nothing under `BepInEx\config` is touched either way.
+
+A switch is all or nothing. If a file that a rename would produce is already there, nothing is renamed and the toast names the two files. If a rename fails part way, the ones already done are put back. It is refused for BakaLoader's own plugins and the loader's own patchers, while a mod update is running, and for a realm you have switched away from. Each switch writes one line to the [Saga](Log-(Saga)) naming the folders and how many files it renamed.
+
+A switched off mod stays off through an update and through `Reinstall this version`, and a [Gale profile](Gale-profiles) counts it as installed at its version, so the follow does not put it back in.
+
+## Reinstall this version
+
+New in 1.2.15. On a Thunderstore mod, `Reinstall this version` installs the very version you have again, from Thunderstore, through the same road as a pasted link with that version in it. It is how you lay an old [nested](#where-a-packages-files-go) install out the new way without changing what version you run, and on a nested row the entry's tooltip says so: "Lays the files out the way a mod manager would". It needs the server stopped. It is not offered on a copy from Hexium or on a patcher-only row.
+
+## The Configs section of the menu
+
+New in 1.2.15. Above `Remove mod…` the row menu lists the config files that belong to that mod, one entry per file, with its folders in grey and the file name in bold. Click one and the [Configs](Configs-(Runes)) screen opens on that file. A mod with none says "No config files carry this mod's name".
+
+A file belongs to a mod when its name, with capitals, the extension and every `_`, `-` and space taken out, contains the mod's name, its `author.name` pair or the name in its manifest; BepInEx names a config after the plugin's id, so `com.someModAuthor.ModName.ExtraSettings.cfg` carries the name inside it. A file whose first folder is named after the mod's own package folder belongs too. The list is asked for once per mod per scan, the first time you open that row's menu.
 
 ## Installing from a link
 
@@ -243,7 +302,7 @@ https://thunderstore.io/package/download/denikson/BepInExPack_Valheim/5.4.2333/
 ror2mm://v1/install/thunderstore.io/denikson/BepInExPack_Valheim/5.4.2333/
 ```
 
-A link without a version installs the latest. A link with one installs exactly that version.
+A link without a version installs the latest. A link with one installs exactly that version. Either way the files land the way a mod manager lays them out; see [Where a package's files go](#where-a-packages-files-go).
 
 New in 1.1.0, with `Also check Hexium` turned on, a `hexium.gg` mod page address works in this same box, and the dialog body says so. It never installs straight from the paste. BakaLoader looks the package up, shows you what the download would be, and asks. With the switch off the paste is turned down, and the toast tells you where the switch is. See [Hexium](Hexium).
 
@@ -273,18 +332,19 @@ it is one folder however many realms name it. The page asks the host side which 
 is holding the folder, so the button you see and the answer you get on pressing it are the
 same answer.
 
-One kind of mod is the exception, and it is worth knowing why. An isolated install copies its
-`plugins` folder, which makes it that realm's own, but it links its `patchers` folder to the
-install it was made from, which makes that one shared. So a mod that has a part under
-`patchers` is refused while any realm on the linked install is up, even a realm you are not
-looking at, because the folder the removal would delete from is the folder that realm has
-loaded. A mod with no patcher part is never held up by another realm.
+One kind of mod can be the exception, on a realm made before 1.2.15. Such a realm has its own
+`plugins`, but its `patchers` folder is still a link to the install it was made from until
+BakaLoader first writes there, and until then that folder is shared. So on such a realm a mod
+that has a part under `patchers` is refused while any realm on the linked install is up, even a
+realm you are not looking at, because the folder the removal would delete from is the folder
+that realm has loaded. A realm made with 1.2.15 or later, or one whose patchers have already
+become its own, has no such link. A mod with no patcher part is never held up by another realm.
 
 ![Removing a mod](images/modal-remove-mod.png)
 
 The dialog says "The plugin folder is backed up to BepInEx\.bakaloader-removed, then removed." If it found config files whose names look like this mod's, it offers a checkbox, ticked, listing them: "Also delete 2 config files:" with the names underneath. Untick it to keep them. If it found none it says so.
 
-New in 1.0.6, a removal takes both halves of the mod. If `BepInEx\patchers` holds a folder with the same name as the one being removed, it is backed up next to the plugin folder and deleted with it. The dialog line only names the plugin folder, so this is worth knowing on its own: before 1.0.6, removing a mod that had a patcher part left that part behind, and it kept loading at every start. Only the named folder inside `patchers` is ever touched, never `patchers` itself. See [How mods are matched and updated](Mods-matching-and-updates) for the exact backup path.
+New in 1.0.6, a removal takes both halves of the mod. If `BepInEx\patchers` holds a folder with the same name as the one being removed, it is backed up next to the plugin folder and deleted with it. From 1.2.15 the same goes for the mod's folders under `BepInEx\monomod` and `BepInEx\core`. Nothing under `BepInEx\config` is removed unless the config checkbox in the dialog is ticked. The dialog line only names the plugin folder, so this is worth knowing on its own: before 1.0.6, removing a mod that had a patcher part left that part behind, and it kept loading at every start. Only the named folder inside `patchers` is ever touched, never `patchers` itself. See [How mods are matched and updated](Mods-matching-and-updates) for the exact backup path.
 
 Config matching is a heuristic. Both the file name and the mod name are reduced to lowercase letters and digits, and it matches if the file name contains the mod name. That catches `Therzie.Warfare.cfg`, `com.therzie.warfare.cfg` and plain `warfare.cfg`. It will not catch a config named after something else entirely.
 
@@ -348,7 +408,7 @@ Start the server. Open [Configs](Configs-(Runes)) and the mod's `.cfg` file is n
 
 **I removed a mod and it kept loading.** It had a patcher part. Before 1.0.6, removing a mod only took its folder in `BepInEx\plugins`, so a mod that also had a folder in `BepInEx\patchers`, like `Smoothbrain-StartupAccelerator`, left that half sitting there and it loaded at every start. From 1.0.6 both halves go together, and patcher mods are listed in the table so you can see they are there in the first place. See [Patcher mods](#patcher-mods).
 
-**Why does a mod show `-` in the Latest column?** The scanner could not match it to a Thunderstore package. Usually a renamed folder, sometimes a mod that is not on Thunderstore at all. See [How mods are matched and updated](Mods-matching-and-updates).
+**Why does a mod show `-` in the Thunderstore latest column?** The scanner could not match it to a Thunderstore package. Usually a renamed folder, sometimes a mod that is not on Thunderstore at all. See [How mods are matched and updated](Mods-matching-and-updates).
 
 **A mod just released and BakaLoader will not admit it.** Right click it and pick `Check this mod now`, which asks the package's own address rather than any list. If that still says you have the newest, the release really has not landed on Thunderstore's side yet. The wider fix for this is in [Where the version list comes from](#where-the-version-list-comes-from), and the old workaround, pasting the versioned link from the mod's Versions tab, still works and is still the fastest way to force one exact build.
 

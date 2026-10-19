@@ -24,11 +24,11 @@ The `Author-ModName` folder name has to match a package on the Valheim Thunderst
 
 What that means for you in practice:
 
-Ship your package so it unpacks to `Author-ModName/`, which is what Thunderstore already does.
+Ship your package the way Thunderstore and the mod managers expect, and BakaLoader lays it out the same way they do. From 1.2.15 each file goes by the first `plugins`, `patchers`, `monomod`, `core` or `config` folder in its path into `BepInEx\<that folder>\Author-ModName\` (config into `BepInEx\config` itself, and never over a file the host already has), and a file with none of those goes into `BepInEx\plugins\Author-ModName\` by its name alone. Keep `manifest.json` at the root of the package. See [Where a package's files go](Mods#where-a-packages-files-go).
 
 Keep `version_number` in `manifest.json` accurate. That number, not your assembly version, is what BakaLoader compares against the latest on Thunderstore.
 
-If your mod is not on Thunderstore, it will be listed with `-` in the Latest column and never offered an update. That is not an error state, it is just the limit of what a Thunderstore lookup can do. The row menu shows `Open Thunderstore page` greyed with "Not on Thunderstore".
+If your mod is not on Thunderstore, it will be listed with `-` in the Thunderstore latest column and never offered an update. That is not an error state, it is just the limit of what a Thunderstore lookup can do. The row menu shows `Open Thunderstore page` greyed with "Not on Thunderstore".
 
 A user who renames your folder breaks the match. There is nothing you can do about that and nothing BakaLoader can do either, since the folder name is the only identifier available.
 
@@ -68,7 +68,7 @@ If your item comes out in the wrong bucket, it is because of its `ItemType`. Ope
 
 ## How your config reaches the Configs editor
 
-BakaLoader lists every `*.cfg` file in `BepInEx\config`, top level only. BepInEx writes your config there on first load using your plugin GUID, so nothing is needed from you.
+BakaLoader lists every `.cfg`, `.yaml`, `.yml`, `.json` and `.md` file in `BepInEx\config` and in the folders inside it, so a config you keep in a folder of your own, or in a `.yaml` file, shows up too. That is new in 1.2.15; up to 1.2.14 the list held only the `.cfg` files at the top of the folder. BepInEx writes your `.cfg` there on first load using your plugin GUID, so nothing is needed from you. A host can also jump straight from your mod's row on the Mods screen to its files, see [The Configs section of the menu](Mods#the-configs-section-of-the-menu) and [Configs](Configs-(Runes)).
 
 The one place naming matters is mod removal. When a user removes your mod, BakaLoader offers to delete the config files that look like they belong to it. It reduces both the file name and the mod name to lowercase letters and digits and matches if the file name contains the mod name. So `Therzie.Warfare.cfg`, `com.therzie.warfare.cfg` and `warfare.cfg` all match a mod called Warfare. A config named after something unrelated to the mod will not be found, and the user will have to delete it themselves.
 
@@ -96,7 +96,7 @@ If you want your mod's items handled better in the picker, or its config found c
 
 A host wants your mod, `Author-Runeforge`, on their server.
 
-They stop the server, open Mods, press `Add from Thunderstore` and paste `https://thunderstore.io/c/valheim/p/Author/Runeforge/`. BakaLoader downloads the package and unpacks it to `BepInEx\plugins\Author-Runeforge\`. The toast names the version it installed.
+They stop the server, open Mods, press `Add from Thunderstore` and paste `https://thunderstore.io/c/valheim/p/Author/Runeforge/`. BakaLoader downloads the package and lays it out under `BepInEx`, with your plugin and `manifest.json` in `BepInEx\plugins\Author-Runeforge\`. The toast names the version it installed.
 
 They press `Scan Thunderstore`. Your mod appears with your name and author from the folder, your version from `manifest.json`, and `Current` in the Status column.
 

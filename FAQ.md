@@ -42,7 +42,7 @@
 
 **Where does it look for mods?** `BepInEx\plugins` under this profile's server executable, one level of folders deep.
 
-**Why does a mod show `-` in the Latest column?** The folder name did not match a Thunderstore package. It has to be `Author-ModName`. See [How mods are matched and updated](Mods-matching-and-updates).
+**Why does a mod show `-` in the Thunderstore latest column?** The folder name did not match a Thunderstore package. It has to be `Author-ModName`. See [How mods are matched and updated](Mods-matching-and-updates).
 
 **Does it install dependencies?** No. Paste each mod's Thunderstore link separately.
 

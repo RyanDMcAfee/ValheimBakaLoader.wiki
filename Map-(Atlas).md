@@ -76,11 +76,15 @@ The side panel is more specific, and 1.0.1 made it say which of these is true ra
 
 "There is a save on disk, but this reader could not make sense of it." There is a save, and the reader could not parse it, with no more specific reason available.
 
-"The save could not be read: `<reason>`" The reader had something to say. Real examples: `world version 44 is outside the supported range 9-41`, `Midgard is 402653184 bytes, past the 256 MB ceiling`, `chunk version 12 is not supported`, `file ended after 18332 of 41112 bytes`, `a world scan is already running`.
+"The save could not be read: `<reason>`" The reader had something to say. Real examples: `world version 44 is outside the supported range 9-42`, `Midgard is 402653184 bytes, past the 256 MB ceiling`, `chunk version 12 is not supported`, `file ended after 18332 of 41112 bytes`, `a world scan is already running`.
 
 ![The Map screen with no save to read yet](images/empty-map.png)
 
 A save that rotated while it was being read is not an error. The reader notices, re-reads the newer generation once, and says nothing.
+
+### Valheim 1.0.20 worlds
+
+New in 1.2.15 (issue 23). Valheim 1.0.20 writes world version 42, and up to 1.2.14 the Atlas and the Dashboard's world card turned such a world down with `world version 42 is outside the supported chunked range 40-41`. A 1.0.20 world reads exactly as a 1.0.19 one does now, with nothing to do on your side. The detail is in [World file formats](World-file-formats#valheim-1020-worlds-world-version-42).
 
 ## A worked example
 

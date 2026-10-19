@@ -242,7 +242,7 @@ This is not just a manner. Those answers travel with the write, and BakaLoader r
 
 ## What is shared between servers
 
-One install, one BepInEx. A server profile with its own isolated install still shares `BepInEx/core` and `BepInEx/patchers` with the base through directory junctions, and the loose loader files beside the executable are hard links to the base's. Writing BepInEx anywhere therefore writes it everywhere on that install.
+One install, one BepInEx. A server profile with its own isolated install still shares `BepInEx/core` with the base through a directory junction, and the loose loader files beside the executable are hard links to the base's. (`BepInEx/patchers` used to be shared the same way; from 1.2.15 it is each realm's own, see [Multiple servers](Multiple-servers#patchers-belong-to-their-realm).) Writing BepInEx anywhere therefore writes it everywhere on that install.
 
 That is why the row is not per profile, why it names the profiles it covers, and why a write is refused while any of them is up.
 

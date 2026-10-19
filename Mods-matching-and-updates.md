@@ -1,10 +1,10 @@
 # How mods are matched and updated
 
-This is the detail behind the [Mods](Mods) screen. Read it when a mod shows `-` in the Latest column, when a scan misses something you know is installed, or when you want to know exactly what gets replaced during an update.
+This is the detail behind the [Mods](Mods) screen. Read it when a mod shows `-` in the Thunderstore latest column, when a scan misses something you know is installed, or when you want to know exactly what gets replaced during an update.
 
 ## What gets scanned
 
-Two folders, both under `<server folder>\BepInEx`: `plugins`, and from 1.0.6 `patchers` beside it. Each profile has its own server folder, so each profile has its own plugin list. Its `patchers` folder may be shared with your other servers, which [Multiple servers](Multiple-servers) explains.
+Two folders, both under `<server folder>\BepInEx`: `plugins`, and from 1.0.6 `patchers` beside it. Each profile has its own server folder, so each profile has its own plugin list. A realm made before 1.2.15 may still share its `patchers` folder with your other servers until BakaLoader first writes there, which [Multiple servers](Multiple-servers#patchers-belong-to-their-realm) explains.
 
 BakaLoader enumerates the directories one level inside `plugins`. It does not go deeper, and it does not look at files in `plugins` itself. A loose `.dll` dropped straight into `plugins` is invisible to the scan. It will still load, because BepInEx finds it, but the Mods table will never show it.
 
@@ -28,7 +28,7 @@ The lookup key is then `{author}-{name}`, matched case insensitively against the
 
 ## What breaks the match
 
-**A renamed folder.** Rename `Azumatt-AzuExtendedPlayerInventory` to `AzuInventory` and the split gives no author, the key is wrong, and the lookup returns nothing. The mod still loads. It just shows `-` in Latest and never offers an update. Rename it back to `Author-ModName` and rescan.
+**A renamed folder.** Rename `Azumatt-AzuExtendedPlayerInventory` to `AzuInventory` and the split gives no author, the key is wrong, and the lookup returns nothing. The mod still loads. It just shows `-` in the Thunderstore latest column and never offers an update. Rename it back to `Author-ModName` and rescan.
 
 **A mod that is not on Thunderstore.** Nothing to match against. Same result, and this one is expected.
 
@@ -94,13 +94,15 @@ Check the extracted folder is not empty. An empty one fails with "Downloaded pac
 
 New in 1.1.0, delete any `.bakaloader-source.json` found anywhere under the extracted folder, before the files go near the live one. That file is BakaLoader's own note about where a mod came from, and a package must never be able to ship one and claim a history it does not have. If a strip removed anything, a warning goes in the log.
 
-Copy the current mod folder to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{yyyyMMdd-HHmmss}\`.
+Copy the mod's current folders under `plugins`, `patchers`, `monomod` and `core` to `BepInEx\.bakaloader-mod-backups\{Author-ModName}\{yyyyMMdd-HHmmss}\`.
 
-Empty the live mod folder and copy the extracted files in.
+Empty those folders and put each extracted file where a mod manager would, by the first `plugins`, `patchers`, `monomod`, `core` or `config` folder in its path. A config file already in `BepInEx\config` is never written over. New in 1.2.15; up to 1.2.14 this step copied the whole package as it came into the plugins folder. The full rule is on [Where a package's files go](Mods#where-a-packages-files-go).
+
+A mod that was switched off is switched off again once its new files are in, so they arrive as `.dll.old`.
 
 Delete the temp zip and the temp folder, whether it worked or not.
 
-If anything throws between the backup and the end, the backup goes back and the log says "Restored previous version of {mod}." If the restore itself fails too, the error names the backup folder so you can put it back by hand.
+If anything throws between the backup and the end, the backup goes back, every config file this update wrote new is taken away, and the log says "Restored previous version of {mod}." If the restore itself fails too, the error names the backup folder so you can put it back by hand.
 
 The direct download URL for a pinned version is built without an API call: `https://thunderstore.io/package/download/{owner}/{name}/{version}/`.
 
@@ -124,7 +126,7 @@ A mod you installed by hand is untouched by all of this. No note, no special tre
 
 ## Why configs survive
 
-Mod configs live in `BepInEx\config`. The update path only ever touches `BepInEx\plugins\{Author-ModName}`. It is not that configs are carefully preserved, it is that they are nowhere near the folder being emptied.
+Mod configs live in `BepInEx\config`, and that folder is never emptied. From 1.2.15 an install or an update does write there, but only a file the package ships that is not there yet. A file that is already there is the host's, edited or not, and it is left exactly as it is.
 
 ## Stopping the server
 
@@ -138,7 +140,9 @@ The plugin folder is copied to `BepInEx\.bakaloader-removed\{Author-ModName}\{st
 
 New in 1.0.6, the patcher half goes with it. A mod can ship a folder in `BepInEx\patchers` as well as one in `plugins`, and the removal looks for a patchers folder carrying the same name as the mod's folder. If one is there it is copied to `BepInEx\.bakaloader-removed\{Author-ModName}\{stamp}\patcher\{folder}\` and then deleted, so the removal leaves nothing behind that still loads. For a mod that is only a patcher, with no folder in `plugins` at all, that patcher folder is the one the backup path is named after and the only thing removed.
 
-Only the named folder inside `patchers` is ever deleted. `patchers` itself is never deleted or moved, and that matters more than it sounds: on a server with a separate install it is a junction pointing at the base install rather than a folder of its own, so deleting it would reach through to the shared files. See [Multiple servers](Multiple-servers).
+From 1.2.15 the mod's folders under `BepInEx\monomod` and `BepInEx\core` go the same way, when it has them.
+
+Only the named folder inside `patchers` is ever deleted. `patchers` itself is never deleted or moved, and that matters more than it sounds: on a realm made before 1.2.15 it can still be a junction pointing at the base install rather than a folder of its own, so deleting it would reach through to the shared files. Before a removal writes there, such a realm's patchers become its own copy. See [Multiple servers](Multiple-servers#patchers-belong-to-their-realm).
 
 Config matching for the optional delete is a name heuristic. Both the config file name and the mod name are reduced to lowercase letters and digits, and a config matches if its reduced name contains the reduced mod name. That covers `Therzie.Warfare.cfg`, `com.therzie.warfare.cfg` and `warfare.cfg` for a mod named Warfare. A config named after something unrelated will not be found, and you can always delete it yourself in [Configs](Configs-(Runes)).
 

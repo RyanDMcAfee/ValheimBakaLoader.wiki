@@ -66,7 +66,7 @@ With the switch on, a mod scan adds one step after the Thunderstore one, never i
 
 ![The Mods table with both marks on it](images/hexium-marks-row.png)
 
-**A blue mark on the Latest cell**, reading `newer on Hexium 1.67.0`. It appears only when Hexium's version is higher than what you have installed **and** higher than Thunderstore's newest, so it never appears just because the second site also carries the mod. A mod Thunderstore does not carry at all satisfies the second half on its own. Hovering it says:
+**A blue mark on the Thunderstore latest cell**, reading `newer on Hexium 1.67.0`. It appears only when Hexium's version is higher than what you have installed **and** higher than Thunderstore's newest, so it never appears just because the second site also carries the mod. A mod Thunderstore does not carry at all satisfies the second half on its own. Hovering it says:
 
 > Hexium holds a higher version than both what is installed and what Thunderstore has. Nothing is downloaded until you ask for it and read what it is.
 
@@ -160,11 +160,11 @@ Once a mod came from Hexium, BakaLoader stops touching it. That is the deal, and
 
 ![A Hexium copy Thunderstore has moved past](images/hexium-held-row.png)
 
-**A `HEXIUM` chip** sits beside the author. Hovering it:
+**A `HEXIUM` chip** sits beside the name, and from 1.2.15 the installed version sits in a blue pill of the same colour, where a Thunderstore install has only a grey outline, so the two sources can be told apart down the Installed column at a glance. Hovering the pill says "Installed from Hexium. The Thunderstore latest column may show a different version, and that is expected." Hovering the chip:
 
 > These files came from Hexium, so BakaLoader leaves them alone: this mod sits out Update all, the waiting count and the unattended restart. Swapping back to the Thunderstore build is offered from the row menu, and it asks first.
 
-**The Status pill reads `held` in amber**, not `Current`, once either site has moved past that copy. `Current` beside a Latest cell showing a higher number reads as though the row were level with the world, when in fact BakaLoader is deliberately standing still. Hovering it says "installed from Hexium; BakaLoader will not replace it on its own". A Hexium copy nothing has moved past is genuinely current and reads that way.
+**The Status pill reads `held` in amber**, not `Current`, once either site has moved past that copy. `Current` beside a Thunderstore latest cell showing a higher number reads as though the row were level with the world, when in fact BakaLoader is deliberately standing still. Hovering it says "installed from Hexium; BakaLoader will not replace it on its own". A Hexium copy nothing has moved past is genuinely current and reads that way.
 
 **`Update mod` is greyed** in the row menu, with the tip "This copy came from Hexium, so Thunderstore updates are not applied to it."
 
@@ -242,7 +242,7 @@ Both sites hold packages whose names differ only by their capitals, and an id fr
 
 What the site says is newest for you depends on what you have: an installed release is offered the newest stable release, and an installed pre-release also considers pre-releases whose numeric core is at or above the installed one.
 
-From there, two flags decide what the row draws. The blue mark needs Hexium's version to be higher than the installed one **and** higher than Thunderstore's. The amber one is only ever set on a Hexium install Thunderstore has since moved past. At most one mark hangs off the Latest cell, and a mark that would repeat the number already printed in that cell says the words alone, because "newer on Thunderstore 1.66.0" beside a cell reading 1.66.0 said the same thing twice.
+From there, two flags decide what the row draws. The blue mark needs Hexium's version to be higher than the installed one **and** higher than Thunderstore's. The amber one is only ever set on a Hexium install Thunderstore has since moved past. At most one mark hangs off the Thunderstore latest cell, and a mark that would repeat the number already printed in that cell says the words alone, because "newer on Thunderstore 1.66.0" beside a cell reading 1.66.0 said the same thing twice.
 
 The scan step fills in three fields on the row, the Hexium owner, name and version, and touches nothing else.
 
@@ -250,7 +250,9 @@ The scan step fills in three fields on the row, the Hexium owner, name and versi
 
 When BakaLoader installs from Hexium it writes one small file inside the mod folder, `.bakaloader-source.json`. It is how the app knows, at the next scan, that those files did not come from Thunderstore.
 
-It holds a schema number, the writer, which is the version that wrote it and reads `BakaLoader 1.2.0` on this release, the source (`hexium`, the only one today), the owner, name and version, the address it was fetched from, the file size and the time it was installed.
+It holds a schema number, the writer, which is the version of BakaLoader that wrote it, the source, the owner, name and version, the address it was fetched from, the file size and the time it was installed.
+
+From 1.2.15 a Thunderstore install leaves the same note, with the source `thunderstore`. It is what the Installed pill and the `Installed on` date on the [Mods](Mods) screen read. Only `hexium` changes how a row is treated; a `thunderstore` note changes nothing about updates.
 
 That note is believed only when all four of these hold:
 

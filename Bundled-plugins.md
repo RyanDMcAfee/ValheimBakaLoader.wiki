@@ -64,6 +64,14 @@ The part that matters is that it checks the kind and not only the name. A field 
 
 It needs a dedicated server on the machine to resolve against. On a machine with none it writes "SKIPPED: no Valheim dedicated server Managed folder found" into the test output and passes rather than failing somebody's checkout, on the principle that a gate which checked nothing must not look like a gate that passed.
 
+## What Valheim 1.0.20 changed about the cheated mark
+
+BakaLoader 1.2.15 ships Commander 1.9.3, Kill all 1.8.3 and Spawn helper 1.5.1 for this. Like every bundled plugin they go into each server at its next start, and there is nothing to do by hand.
+
+**What you see.** Nothing changes on screen. A spawn you asked to have marked, with `MarkSpawnedAsCheated` on, is marked again on a 1.0.20 server, and `Clear cheat marks` takes the mark off objects in a world 1.0.20 has written as well as one an older build wrote.
+
+**How it works.** The game keeps the "summoned through cheating means" mark on the object itself, under one named value. Up to Valheim 1.0.19 that value was a true or false. From 1.0.20 the game stores it as a number, and counts an object as cheated only when the number is 2. A plugin that wrote the old true wrote a 1 into that same slot, so on 1.0.20 a spawn the host asked to mark came out unmarked. The two spawn plugins now write the number: 2 for a marked spawn and 0 for an unmarked one. An older game reads any number but 0 as true through that same slot, and both read 0 as not cheated, so one write is right on either build. The sweep behind `Clear cheat marks`, in the Commander and in Kill all, asks for the number and takes off a 2 as well as the old true, and leaves a 0 alone. All three were rebuilt against the 1.0.20 server and checked against the 1.0.19 one too. 1.0.20 calls this world version `CheatCleanSlate`, and the game itself drops the mark from items saved by an older build the first time it loads them.
+
 ## How BakaLoader talks to the server
 
 BakaLoader talks to the server over Source RCON on `127.0.0.1` at the port in your settings, 25575 by default.
@@ -128,7 +136,7 @@ Scanned counts what the sweep has looked at out of what it set out to walk: grou
 
 The result line of every one of these sweeps is also written through Unity's own log, which a dedicated server prints on its output, behind the tag `[BakaLoader Commander]` and the sweep's name, for example `[BakaLoader Commander] killall: KillAll complete: 37 hostiles slain, 4 out of reach, 162 spared (players, pets & allies)`. Until 1.9.2 the line went only to the BepInEx log file, and BepInEx ships with its console logging off, so BakaLoader never saw it. BakaLoader reads the tagged line off the server's output and shows it in the Saga log.
 
-KillAll 1.8.2 carries the same sweeps, so `baka_cleanse_status` typed at the server console answers in the new shape too. It does not write the tagged line; only the Commander does.
+KillAll 1.8.2 and later carries the same sweeps, so `baka_cleanse_status` typed at the server console answers in the new shape too. It does not write the tagged line; only the Commander does.
 
 Anything it does not recognise is forwarded to `Console.instance.TryRunCommand` with silent fail and the allowed check skipped, so a devcommands mod is not needed for the rest.
 

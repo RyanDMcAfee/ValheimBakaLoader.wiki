@@ -74,7 +74,7 @@ BakaLoader does not copy the whole 2 GB game. It builds a new folder and fills i
 
 Every top level folder except `BepInEx` is a Windows directory junction pointing at the original: `valheim_server_Data`, `MonoBleedingEdge` and the rest. Those are the big read only game files and they are never duplicated.
 
-Inside `BepInEx`, `core` and `patchers` are junctions too. `plugins`, `config` and everything else are real copies. `cache` always starts empty, because it is keyed to the plugin set.
+Inside `BepInEx`, `core` is a junction too. `plugins`, `patchers`, `config` and everything else are real copies. `cache` always starts empty, because it is keyed to the plugin set.
 
 The loose files in the root, including the exe itself, are hard linked if they are on the same drive, or copied if not.
 
@@ -82,9 +82,19 @@ So two servers with separate installs share the game and share nothing that matt
 
 Three things deliberately do not travel into a new install, all of them from 1.2.6. `items.json` is the item list BakaLoader's indexer plugin writes at the BepInEx root, and it describes the mod set of the install it sits in: a realm provisioned with no mods inherited the other realm's list, so the spawn picker offered mods this realm does not have and a spawn was accepted for a prefab the server has never heard of. A realm writes its own list at its first start, and until it has, the picker says so. `LogOutput.log` is the loader's record of what it loaded, and a new realm opening its loader log to read a copy of another realm's session is the same kind of lie. And `.bakaloader-bepinex-backups` is bookkeeping about the BASE install's loader, tens of megabytes of it, which nothing in an instance will ever read, restore or prune.
 
-One honest exception, worth knowing before you remove anything. Because `patchers` is a junction and not a copy, there is only one of it behind all of your separate installs. A patcher mod sitting in there is there for every server, and removing a patcher mod on one server removes it for all of them. Plugins, configs and cache are real per server copies and behave the way you would expect. See [Patcher mods](Mods#patcher-mods).
+### Patchers belong to their realm
 
-BepInEx itself is the same shape of thing, and 1.2.0 is where BakaLoader started saying so. `core` is a junction and the loose loader files beside the exe are hard links, so there is one BepInEx behind every server on an install, not one each. That is why the row above the mod table reads the same on all of them, why the answer you give about looking after the loader covers all of them, and why a write to BepInEx is refused while any of them is up, including a server BakaLoader did not start. The unattended path does not force it either: it waits, and the [condition bar](The-condition-bar) names the servers it is waiting for. A profile on another drive holds real copies of the loose loader files rather than hard links, so after every write that finished those copies are refreshed from the base and a profile never runs a new core under an old `winhttp.dll`. A profile with its own real `BepInEx\core` rather than a link to the base's is left entirely alone. See [BepInEx](BepInEx).
+New in 1.2.15. A patcher mod installed on one server is on that server only, the same as a plugin.
+
+**How to use it.** Nothing to do. Install, update, switch off and remove patcher mods on the realm you are looking at, and the other realms are left as they are.
+
+**How it works.** Up to 1.2.14 every separate install got `BepInEx\patchers` as a junction to the base install, so there was only one patchers folder behind all of them. A patcher installed on one realm landed in the base install and loaded on every realm, and removing it from one took it from all of them. A realm made with 1.2.15 gets a real copy of the base's patchers folder instead (seeded from the realm it was copied from, when it copies mods). A realm made before keeps its junction until the moment BakaLoader is about to write under its `patchers` folder, for an install, an update, a removal or a switch off or on. Then the base's patchers are copied into a staging folder beside it, the link alone is removed (never what it points at), the copy moves into its place, and the [Saga](Log-(Saga)) carries one line:
+
+> The patchers folder of `<realm folder>` is now its own copy instead of a link to `<base install's patchers>`, so a patcher installed there loads on that server only.
+
+If that move fails, the old link is put back rather than leaving the realm with no patchers folder. Until it has happened, a realm made before 1.2.15 still shares the base's patchers, which is why a removal of a patcher mod there can still be held up by another realm that is running. See [Patcher mods](Mods#patcher-mods).
+
+BepInEx itself is still shared, and 1.2.0 is where BakaLoader started saying so. `core` is a junction and the loose loader files beside the exe are hard links, so there is one BepInEx behind every server on an install, not one each. That is why the row above the mod table reads the same on all of them, why the answer you give about looking after the loader covers all of them, and why a write to BepInEx is refused while any of them is up, including a server BakaLoader did not start. The unattended path does not force it either: it waits, and the [condition bar](The-condition-bar) names the servers it is waiting for. A profile on another drive holds real copies of the loose loader files rather than hard links, so after every write that finished those copies are refreshed from the base and a profile never runs a new core under an old `winhttp.dll`. A profile with its own real `BepInEx\core` rather than a link to the base's is left entirely alone. See [BepInEx](BepInEx).
 
 With separate install off, the profile points straight at a shared install. That does mean shared mods and shared configs, and the collision check will tell you so.
 
@@ -115,6 +125,12 @@ Right click a server chip.
 From 1.2.3 that form carries a switch, `Copy the world from <world>`, on by default. With it on the new realm starts with a copy of that world in its own save folder: the same map, the same buildings, the same chests, and the world's own seed, difficulty and switches come across with it. The world it was copied from is left exactly as it is. Turn the switch off and the new realm starts on a brand new, empty world, which is what `Duplicate…` always did before this and what nothing on the form used to say. A world somebody is running right now cannot be copied, because a copy taken while a server is writing to it is a copy of half a save: stop that server first.
 
 From 1.2.4 the copy is written with its own world id, so the game treats it as a separate world: explored ground and the pins a player has made themselves are kept per world inside that player's own character file, and without a new id both realms would have shared them. Each player's map of the copy therefore starts blank. What somebody wrote on a cartography table is a different thing, because that lives in the world save rather than in a character file: it comes across with the copy, the [Atlas](Map-(Atlas)) on the new realm draws the same recorded ground and the same table pins as the old one, and the first player to read that table in game gets that ground back. Anything anyone does on the copy leaves the world it came from alone.
+
+`Customize look…` changes how the chip looks. New in 1.2.15 (issue 20).
+
+**How to use it.** Pick `Customize look…`, choose a rune and a colour, and press Save. The dialog shows the chip as it will look while you choose. `The letter` puts back the first letter of the name, and `As it was` puts back the chip's own colour.
+
+**How it works.** The fourteen runes on offer are the Elder Futhark runes no screen in the sidebar already uses as its own mark (Uruz, Thurisaz, Ansuz, Gebo, Wunjo, Naudiz, Isa, Eihwaz, Algiz, Berkanan, Ehwaz, Laguz, Ingwaz and Othala), so a realm chip is never mistaken for a way into a screen. Perthro is left out too, because nobody agrees what it means, and a rune on a chip should mean something. Hover one for what it stands for. The eight colours (Ember, Gold, Amber, Moss, Frost, Blood, Bronze and Bone) are the interface's own, so every one reads against the sidebar. The choice is saved with that server's settings, as `lookRune` and `lookColor`, and nothing else in its settings is saved with it. Choosing a look for a realm you are not on switches to that realm first, the way `Duplicate…` does. A name the page does not know, from a hand edit, falls back to the letter and the chip's own colour.
 
 `Archive` hides it from the sidebar without deleting anything. Needs it stopped.
 
@@ -198,7 +214,7 @@ Update a mod on one and the other keeps the version it had.
 
 **How many can one machine run?** Valheim's dedicated server is light on CPU and heavy on RAM. A fresh world is around 2 GB. An old, heavily built world with ten players can be 10 to 12 GB. Count in RAM, not cores.
 
-**Do they share mods?** Only if you turn off Separate install. With it on, each has its own plugins and configs. Patcher mods are the exception, because `BepInEx\patchers` is shared by junction, and so is BepInEx itself, because `BepInEx\core` is shared the same way.
+**Do they share mods?** Only if you turn off Separate install. With it on, each has its own plugins, patchers and configs (patchers since 1.2.15; an older realm's become its own the first time BakaLoader writes there). BepInEx itself is shared, because `BepInEx\core` is shared by junction.
 
 **Can I keep one server on an older BepInEx?** Not on a shared install, and not on an isolated one either, because an isolated profile still shares `core` with the base. Two BepInEx versions on one machine means two separate installs of the game server. See [BepInEx](BepInEx).
 

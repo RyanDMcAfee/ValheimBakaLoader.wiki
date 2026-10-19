@@ -1,16 +1,22 @@
 # Configs (Runes)
 
-Edit your mods' config files without leaving the app. BepInEx writes a `.cfg` file per plugin, and this screen lists them and lets you change them in place.
+Edit your mods' config files without leaving the app. BepInEx writes a `.cfg` file per plugin, many mods keep `.yaml`, `.json` or `.md` files of their own beside it, and this screen lists them all and lets you change them in place.
 
 ![The Configs screen](images/screen-configs.png)
 
 ## The list
 
-Every `*.cfg` file in `<server folder>\BepInEx\config`, top level only. Click one to open it in the editor on the right. The subtitle says how many there are.
+Every `.cfg`, `.yaml`, `.yml`, `.json` and `.md` file in `<server folder>\BepInEx\config`, and in the folders inside it. Click one to open it in the editor on the right. The subtitle says how many there are.
+
+A file in a folder shows that folder first, in grey, and then its own name: `ModNameFolder/` and then `com.author.Mod.cfg`. The list is in path order, so a mod's folder of files stays together. New in 1.2.15 (issue 20): up to 1.2.14 the list held only the `.cfg` files at the top of the folder, so a mod that keeps its settings in a folder of its own, or in a `.yaml` file, had nothing here to open.
 
 A file with unsaved changes shows a dot beside its name.
 
-If the folder holds nothing, the list shows "no .cfg scrolls found". Usually that means the server has not been started since the mods were installed. BepInEx writes a plugin's config the first time it loads.
+If the folder holds nothing, the list shows "no config scrolls found". Usually that means the server has not been started since the mods were installed. BepInEx writes a plugin's config the first time it loads.
+
+### Opening a mod's configs from the Mods screen
+
+New in 1.2.15. Right click a mod on the [Mods](Mods) screen and the row menu has a `Configs` section, one entry per file that belongs to that mod. Click one and this screen opens with that file loaded. If a file here has unsaved changes, it asks first, the same as clicking another file in the list. How a file is matched to a mod is in [The Configs section of the menu](Mods#the-configs-section-of-the-menu).
 
 ## Searching the list
 
@@ -22,9 +28,9 @@ Type and the list narrows as you go, with `showing 1 of 3` underneath it while t
 
 The matching rule is the one the [Mods](Mods) search uses. What you type is cut at the spaces, and a file is kept only when every piece is somewhere in what that file can be found by, capitals ignored.
 
-A file can be found by three things. Its own name. The pieces of its name on their own, because the name is also split on dots, hyphens and underscores, so `extraslots` finds `shudnal.ExtraSlots.cfg`. And the mod that wrote it: where a scan has matched a plugin to that file name, the mod's name, its author and its full `Author-ModName` are all searchable, so an author's name finds their config even when the file is named after the plugin rather than the person.
+A file can be found by three things. Its own name, with the folders it sits in (new in 1.2.15, so typing a mod's folder name finds every file in it). The pieces of its name on their own, because the name is also split on dots, hyphens and underscores, so `extraslots` finds `shudnal.ExtraSlots.cfg`. And the mod that wrote it: where a scan has matched a plugin to that file name, the mod's name, its author and its full `Author-ModName` are all searchable, so an author's name finds their config even when the file is named after the plugin rather than the person.
 
-With a search on and nothing matching, the list reads `no scroll carries that`. With no files at all it still reads `no .cfg scrolls found`. Those are two different problems and they now read differently, so you can tell at a glance which one you have.
+With a search on and nothing matching, the list reads `no scroll carries that`. With no files at all it still reads `no config scrolls found`. Those are two different problems and they now read differently, so you can tell at a glance which one you have.
 
 The box narrows the list on screen and does nothing else. Opening, reading, saving and reverting all work from the full list and the whole file. It is emptied when you switch to another server profile, since the last realm's search is not this one's.
 
@@ -61,7 +67,7 @@ One file in this folder is written by BakaLoader rather than by a mod: `com.baka
 
 ## What the editor is
 
-A plain text box. No syntax highlighting, no validation, no undo beyond what the text box gives you. What you type is what is written.
+A plain text box, for every kind of file in the list. No syntax highlighting, no validation, no undo beyond what the text box gives you. What you type is what is written, so a `.yaml` or `.json` file is saved exactly as you typed it, whether it would parse or not.
 
 BepInEx config format is sections in square brackets, then `Key = Value`, with comments on lines starting with `#`. A typical file:
 
@@ -97,7 +103,9 @@ Some housekeeping falls out of that. Typing in the file clears the mark and the 
 
 ## What can be opened
 
-Only a bare `*.cfg` name in that one folder. A name with a path in it is refused, so nothing on this screen can reach outside `BepInEx\config`.
+**How it works.** Only a file the list could show: a path relative to `BepInEx\config`, with one of the five endings, that is already there. The path is checked on the host side every time, for a read and a save alike, rather than trusted from the page. It is refused when it is empty or rooted (a drive, a leading slash, a network share), when any part of it is `..`, `.` or empty, when it ends anywhere outside the config folder once Windows has worked it out, or when any folder or file on the way down is a link (a junction or a symbolic link), because a link could carry the read or the save somewhere else. A save never makes a new file: this screen only edits what a mod has written. So nothing here can reach outside `BepInEx\config`.
+
+The list itself does not follow links either, and stops five folders down.
 
 ## A worked example
 
@@ -117,7 +125,7 @@ Start the server. Check the [Log](Log-(Saga)) for the plugin loading without com
 
 **Can I edit `BepInEx.cfg` itself?** Yes, it is in the same folder and it is listed. Be careful, it controls whether BepInEx loads at all. Nothing BakaLoader does to BepInEx writes over it: installing or updating the loader leaves the whole `config` folder alone, and the pack's own `BepInEx.cfg` is written only when there is not one there already. See [BepInEx](BepInEx).
 
-**Do my configs survive a mod update?** Yes. Updating a mod only touches `BepInEx\plugins\<Author-ModName>`. Config files are in a different folder. See [How mods are matched and updated](Mods-matching-and-updates).
+**Do my configs survive a mod update?** Yes. From 1.2.15 a package that ships config files of its own gets them into this folder, but only the ones that are not here yet: a file that is already here is never written over, so your edits stay yours. See [Where a package's files go](Mods#where-a-packages-files-go).
 
 **Removing a mod deleted my config.** Only if you left the checkbox ticked in the removal dialog. It offers to delete configs whose names look like the mod's, and it copies them into the removal backup first.
 

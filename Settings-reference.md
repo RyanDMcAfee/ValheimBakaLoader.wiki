@@ -37,6 +37,8 @@ These are read when the server session starts and handed to the server on its co
 | RCON | `rconEnabled` | written into the Commander plugin's config at every server start |
 | RCON Port | `rconPort` | the same. Default 25575. |
 | RCON Password | `rconPassword` | the same. Plain text on disk. |
+| Customize look, on the realm chip's menu | `lookRune` | the rune the sidebar chip shows in place of the first letter of the name, by its name (`uruz`, `ansuz`). Missing means the letter, and a name the page does not know falls back to the letter. New in 1.2.15. Not a launch setting: the chip changes the moment you press Save, no restart. See [The chip menu](Multiple-servers#the-chip-menu). |
+| Customize look, on the realm chip's menu | `lookColor` | the colour the chip's letter or rune is drawn in, by name (`ember`, `moss`). Missing means the chip's own colour. New in 1.2.15, and like `lookRune` it shows at once. |
 | (no control) | `archived` | hides the profile from the sidebar. Set by the archive action. |
 | (no control) | `isolatedInstall` | whether BakaLoader provisioned this profile its own install |
 | (no control) | `modManifest` | the mod set this server was last seen running |
