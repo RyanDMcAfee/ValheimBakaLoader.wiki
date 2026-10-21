@@ -38,7 +38,10 @@ These are read when the server session starts and handed to the server on its co
 | RCON Port | `rconPort` | the same. Default 25575. |
 | RCON Password | `rconPassword` | the same. Plain text on disk. |
 | Customize look, on the realm chip's menu | `lookRune` | the rune the sidebar chip shows in place of the first letter of the name, by its name (`uruz`, `ansuz`). Missing means the letter, and a name the page does not know falls back to the letter. New in 1.2.15. Not a launch setting: the chip changes the moment you press Save, no restart. See [The chip menu](Multiple-servers#the-chip-menu). |
+| Make a test copy, on the realm chip's menu | `testCopyOf` | the profile name of the realm this one is a test copy of. Missing for a realm that is not one. Set when the test copy is made and moved along when the source is renamed; a deleted source leaves it standing. While it is set the realm is never listed, whatever `community` says. New in 1.2.16. See [Making a test copy](Multiple-servers#making-a-test-copy). |
 | Customize look, on the realm chip's menu | `lookColor` | the colour the chip's letter or rune is drawn in, by name (`ember`, `moss`). Missing means the chip's own colour. New in 1.2.15, and like `lookRune` it shows at once. |
+| This realm, on the Discord screen | `heraldOn`, `heraldWebhookUrl`, `heraldThreadId`, `heraldShareAddress`, `heraldSharePassword`, `heraldTitle`, `heraldStatusLine` | the realm's own Discord post: its switch, its webhook and thread (blank means the app-wide ones), whether the post carries the address and the password, and its title and status line. Missing means off, the app-wide webhook, the address shared and the password not. New in 1.2.16. Not a launch setting: the post is edited within seconds. See [Discord (Herald)](Discord-(Herald)#this-realm). |
+| This realm's event posts, on the Discord screen | `heraldRoutineOn`, `heraldRoutineWebhookUrl`, `heraldRoutineThreadId`, `heraldCrashOn`, `heraldCrashWebhookUrl`, `heraldCrashThreadId`, `heraldCrashRoleId`, `heraldPlayersOn`, `heraldPlayersWebhookUrl`, `heraldPlayersThreadId` | the realm's three kinds of event post (server news, crashes, players joining and leaving): each one's switch, and its webhook and thread (blank means the realm's own), plus the role a crash post pings. Missing means off and no ping. New in 1.2.16. Read when each post is sent. See [Discord (Herald)](Discord-(Herald)#event-posts). |
 | (no control) | `archived` | hides the profile from the sidebar. Set by the archive action. |
 | (no control) | `isolatedInstall` | whether BakaLoader provisioned this profile its own install |
 | (no control) | `modManifest` | the mod set this server was last seen running |
@@ -56,7 +59,7 @@ The `Restart pending` row on the [condition bar](The-condition-bar) is narrower 
 
 ### What is checked before a start
 
-Server name must not equal the world name. Password rules apply when password validation is on. Port must be 1 to 65535. RCON port must differ from the game port. Save interval must be no larger than either backup interval. Short backup interval must be no larger than long. World preset, modifier and key names must be ones the game knows. `-logFile` in Additional Launch Args turns the start down outright. Three more are taken back out of the command line as it is built, each with its reason written to the log: `-demomode`, `-joinserverwithcharacter` and `-resetmodifiers`, the last because BakaLoader already sends a reset ahead of the world settings and a second one, appended last, would clear them.
+Server name must not equal the world name. Password rules apply when password validation is on. Port must be 1 to 65535. RCON port must differ from the game port. Save interval must be no larger than either backup interval. Short backup interval must be no larger than long. World preset, modifier and key names must be ones the game knows. `-logFile` in Additional Launch Args turns the start down outright. Four more are taken back out of the command line as it is built, each with its reason written to the log: `-demomode`, `-joinserverwithcharacter`, `-resetmodifiers`, because BakaLoader already sends a reset ahead of the world settings and a second one, appended last, would clear them, and `-public` with its value, because the Public switch owns the listing and the game obeys the last `-public` it reads.
 
 ## App wide settings
 
@@ -76,7 +79,7 @@ Server name must not equal the world name. Password rules apply when password va
 | Show Norse names (App tab) | `plainTerminology`, inverted | swaps Norse labels for plain English | Immediately |
 | Logs folder (Log settings) | `logsFolderPath` | where both log kinds are written. Blank is the default. | Immediately for the app log, next session for a server log |
 | Keep BakaLoader's own log (Log settings) | `writeApplicationLogsToFile` | writes `ApplicationLogs_<date>.txt` | Immediately |
-| Discord fields and toggles | `discordSharingEnabled`, `discordShareAddress`, `discordSharePassword`, `discordEventPosts`, `discordWebhookUrl`, `discordWebhookThreadId` | see [Discord](Discord-(Herald)) | Immediately |
+| Discord fields and toggles | `discordSharingEnabled`, `discordEventPosts`, `discordWebhookUrl`, `discordWebhookThreadId` | the master switch over every realm, the old single event posts switch (read once, when 1.2.16 turns it into the three kinds on the realm that took the post), and the app-wide webhook and thread every realm posts through unless it has its own. `discordShareAddress`, `discordSharePassword`, `discordTitle` and `discordStatusLine` are still in the file and still read, once, when 1.2.16 hands the old single post to its realm; after that each realm's own keys above are used. See [Discord](Discord-(Herald)) | Immediately |
 | Custom domain (the DOMAIN chip) | `customJoinDomain` | shown in place of the raw public address | Immediately |
 
 ### The two BepInEx keys are read together
@@ -105,7 +108,7 @@ These are real and they work. They just have no switch at the moment.
 
 `windowBounds` and `windowMaximized` are window geometry, saved when you resize or close.
 
-`discordStatusMessageId` is the id of the Discord post, so it can be edited rather than re-posted.
+`discordStatusMessageId` was the id of the one Discord post before 1.2.16. Each realm now keeps its own as `heraldStatusMessageId` (with `heraldStatusMessageSignature` beside it), so it can be edited rather than re-posted; the old key is left as it was so a build from before can still find the same post. `heraldPerRealmMigrated` says the hand over has been done.
 
 `saveProfileOnStart` is present in the file and round trips, but nothing reads it.
 

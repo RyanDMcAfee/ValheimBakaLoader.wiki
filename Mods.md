@@ -39,6 +39,8 @@ With the second site on it names both: `63 loaded · Thunderstore and Hexium che
 
 Hover the line and it says which of Thunderstore's two addresses answered: `via listing index` for the fresh one, `via full listing` for the fallback. See [Where the version list comes from](#where-the-version-list-comes-from).
 
+New in 1.2.16: when any row carries a `Needs` pill, an amber sentence beside the line counts them, for example `2 mods need something they do not have`. It is gone when nothing is missing. See [What a mod needs](#what-a-mod-needs).
+
 ## The BepInEx row
 
 Above the table there is a row for BepInEx itself, the loader every mod on this screen runs under. It says whether it is installed, which version you have, and whether BakaLoader is keeping it current. New in 1.2.0.
@@ -99,13 +101,15 @@ The headers keep working for as long as the window is open. Before 1.2.1 they st
 
 **Status** is `Update` in amber when a newer version exists, `Current` in green, `Off` on a mod you have switched off (new in 1.2.15, see [Switching a mod off](#switching-a-mod-off)), `held` in amber on a copy installed from the second mod site that something has since moved past (new in 1.1.0), `not listed` when a version list did come back and this package was not in it (new in 1.1.2), or `Not checked` in grey on every row at once when the scan never reached Thunderstore (new in 1.2.4). While an update is running this cell shows that mod's own progress instead: `Queued`, then `Updating`, then a green `✓ 1.9.5 → 1.9.7` when it lands or `Failed:` with the reason. The fresh scan that follows the run puts the plain pill back.
 
+New in 1.2.16, a second amber pill can sit beside the Status pill: `Needs MySix_Core` when the mod's manifest asks for one mod this server does not give it, or `Needs 2 mods` when it is more than one. Hover it for the list, one line each, saying whether that mod is not installed, older than the version asked for, or installed but switched off. A folder you copied in by hand with no `manifest.json` never gets one, because nothing says what it needs. See [What a mod needs](#what-a-mod-needs).
+
 `not listed` is its own answer on purpose. A row whose newest version nobody knows is not up to date and must not claim to be, so it reads `not listed` rather than `Current`, hovering the Thunderstore latest column says `not listed on Thunderstore right now`, and no update is offered. Nothing is removed and nothing is rolled back; the next scan that finds the package clears the note. A list that never came back at all, or one that has been sitting unread long enough to be out of date, is a different thing, and the row says nothing rather than something wrong.
 
 `Not checked` is the whole-table version of the same rule, new in 1.2.4. When a scan reads your BepInEx folder and then cannot reach Thunderstore, the table is still your own install and it stays: every row keeps its name, its installed version and its menu, the Thunderstore latest column has nothing in it, and Status reads `Not checked` rather than `Current`. The line under the title says `Thunderstore index not read yet`, a toast says the site was not read, and the [Saga log](Log-(Saga)) carries the whole reason: which kind of failure it was, and how long the site will be left alone before BakaLoader asks again. A `newer on Hexium` mark can still appear on a row while this is showing, because that answer comes from the other site and does not depend on Thunderstore at all. Up to 1.2.3 a scan like this emptied the table instead.
 
 **Possibly outdated** reads `Yes` when this mod's newest Thunderstore version came out before Valheim was last updated, and is blank the rest of the time. It is a hint, not proof, and [Possibly outdated](#possibly-outdated) below explains exactly what it means and does not mean. The column folds away when the window is narrower than 1100 pixels, since it is the least important one.
 
-Right click a row for the row menu. These are always in it: `Update mod`, `Check this mod now`, `Open Thunderstore page`, `Switch off` (or `Switch on`), a `Configs` section, and `Remove mod…`. `Reinstall this version` is there too on any Thunderstore mod with a version. With the second mod site turned on, a row can carry up to three more. See [Mods from the second site](#mods-from-the-second-site).
+Right click a row for the row menu. These are always in it: `Update mod`, `Check this mod now`, `Open Thunderstore page`, `Switch off` (or `Switch on`), a `Configs` section, and `Remove mod…`. `Reinstall this version` is there too on any Thunderstore mod with a version, and from 1.2.16 `Install what it needs` on a row with a `Needs` pill. With the second mod site turned on, a row can carry up to three more. See [Mods from the second site](#mods-from-the-second-site).
 
 The three that are new in 1.2.15 each have a section below: [Switching a mod off](#switching-a-mod-off), [Reinstall this version](#reinstall-this-version), and [The Configs section of the menu](#the-configs-section-of-the-menu).
 
@@ -312,7 +316,32 @@ Bad links get a specific message rather than a generic failure. "Paste a Thunder
 
 New in 1.2.0, a paste with no BepInEx installed is no longer simply refused. Once you have answered yes to BakaLoader looking after BepInEx, it fetches the loader first, shows you how far along it is, and then carries on and installs the mod you pasted, so you do not paste the link a second time. Before you have answered, and after a no, it asks first, in a dialog that shows the address it would fetch from so you can change it, and only then continues. Paste the loader's own Thunderstore link while BepInEx is yours to keep and it is installed as the loader rather than added as a mod, and the toast says so; paste it while BakaLoader is looking after BepInEx and nothing is fetched, because there is nothing there for you to put in by hand, and a notice says where the switch is instead. See [BepInEx](BepInEx).
 
-**Dependencies are not installed for you.** If a mod needs another mod, paste that one's link too. There is no dependency resolver.
+From 1.2.16, when the mod you pasted needs other mods this server does not have, BakaLoader asks about them once the mod is in. See [What a mod needs](#what-a-mod-needs). Before 1.2.16 nothing did: a mod went in without the library it is built on and simply never loaded.
+
+## What a mod needs
+
+New in 1.2.16. Most mods are built on other mods (a core library, Jotunn, a shared API), and every Thunderstore package lists those in its `manifest.json`. If one is missing, BepInEx writes `Could not load ... missing dependencies` into its own log and quietly skips the mod. That is how a host ended up with MySix_ForgeOfPotential installed by link and never loading: it needs MySix_Core, and nothing on screen said so.
+
+**How to use it.** Paste a mod's link with `Add from Thunderstore` as usual. When it has gone in and it needs something this server does not have, a dialog opens: "MySix_ForgeOfPotential needs these to load", with one line per mod.
+
+- A mod that is not installed has a tick, and so does one that is installed but older than the version asked for. Untick any you do not want.
+- A mod that is installed but switched off has no tick and a `Switch on` button instead, because switching it back on is the fix, not a second copy.
+- `Install` fetches the ticked ones from Thunderstore, newest build, one at a time, then scans once. `Not now` closes the dialog and fetches nothing.
+
+Nothing is fetched without that press. If you say `Not now`, the row keeps its `Needs` pill, and the row menu's `Install what it needs` opens the same dialog whenever you are ready. The server has to be stopped for the install: with it running, the dialog says so and `Install` stays greyed, because BakaLoader will not write into a plugins folder a running server has open. A switched-off mod is switched on the same way the row menu does it, which also needs the server stopped.
+
+**How it works.** When a link install succeeds, BakaLoader reads what that build says it needs. For a link with no version that is the package page it already asked; for a link with a version on it, it asks that version's own page once, after the files are in, so a site that will not answer can never stop a pinned install that would otherwise have worked. Each dependency is then matched against the mods in this server's plugins folder by its `Owner-Name`:
+
+- not there is `not installed`;
+- there, but with a version lower than the one asked for, is `older than needed`;
+- there, but switched off (its `.dll` files renamed `.dll.old`), is `switched off`;
+- a copy with no version on it at all counts as good enough, since nobody can say it falls short.
+
+The BepInEx pack every mod lists counts as there whenever BepInEx is installed or BakaLoader looks after it, because the pack never sits in the plugins folder. The walk follows the chain: a dependency already on disk is followed through its own manifest, and one that is not is followed through what its newest release says it needs, so the dialog shows a library's own library too. A shared mod is only looked at once, a loop between two mods ends, and the number of questions one install can ask the site is capped.
+
+The pill on the table is the same check made from the manifests on disk alone, one level deep: a scan asks no site about dependencies, so it costs nothing extra. A library's own missing library shows on the library's row, not on every mod above it.
+
+A [Gale profile](Gale-profiles) walk and a row's `Reinstall this version` never open this dialog. Both are meant to run without questions, so they install exactly what they were asked to and nothing else; a mod they put in that needs something gets its pill on the next scan like any other.
 
 ## Removing a mod
 

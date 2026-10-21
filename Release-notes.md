@@ -2,6 +2,22 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.16
+
+**The Herald works per realm.** Each realm has its own switch, webhook, thread and status post, and the Discord screen edits the realm on screen. Updating changes nothing in your channel: the realm your post described keeps it, and every other realm starts off. See [Discord (Herald)](Discord-(Herald)).
+
+**Event posts in three kinds.** Routine news, crashes and players joining or leaving each have their own switch, webhook and thread per realm; a crash can ping one role, and a new post lists mods an update moved. The old Event posts switch carries over for the realm that keeps your post.
+
+**Forum channels and a preview.** A forum webhook gives each realm one forum post with routine news as replies, and the Discord screen previews the post before anything is sent.
+
+**A mod says what it needs.** An install offers the dependencies a mod is missing, and a Mods row whose dependency is missing, too old or switched off says so. See [Mods](Mods).
+
+**Gale profiles bring their config files**, each with a preview, backed up before replacing, never touching files the profile does not carry; the mods only your server has are listed beside them. See [Gale profiles](Gale-profiles).
+
+**Make a test copy of a realm**, unlisted, with its own world, mods and save folder, and optionally a `_bakaT` copy of a character. See [Multiple servers](Multiple-servers).
+
+**The Saga keeps two running realms apart.**
+
 ## 1.2.15
 
 **The Atlas reads Valheim 1.0.20 worlds.** 1.0.20 writes world version 42, and the Map and the Dashboard's world card turned such a world down with "outside the supported chunked range 40-41". 42 changed what the cheated mark is and nothing about how a save is laid out, so a 1.0.20 world reads the way a 1.0.19 one does (issue 23). See [World file formats](World-file-formats#valheim-1020-worlds-world-version-42).

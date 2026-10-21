@@ -68,6 +68,30 @@ running it right now, or the world is not in its save folder any more, the copy 
 already off with the reason under it. Before this the copy was attempted at the end, failed
 there, and left a stack trace in the log.
 
+## Making a test copy
+
+New in 1.2.16 (issue 20). A test copy is a second realm made from one you already have, so you can try an Iron Gate update or a new mod on it without backing up and restoring the real one.
+
+**How to use it.** Right click the realm's chip and pick `Make a test copy…`. The dialog is the Duplicate one with everything set for a test:
+
+- The name is the realm's own with `_bakaT` on the end (`Second Sunset_bakaT`), and the world is copied as `<world>_bakaT`. Both can be changed. A name another realm already has is refused with "There is already a server named ... A test copy needs a name of its own."
+- `Separate install` is on and is seeded from that realm's own BepInEx: its plugins, its patchers and its configs, even when another realm is the one on screen.
+- `Separate save folder` is on, and the password is the realm's own.
+- `List in the community browser` is off and cannot be turned on. The reason sits under it: "A test copy never shows in the server list."
+- `Copy a character for it (optional)` lists the characters on this PC. Pick one and BakaLoader writes a copy of it called `<name>_bakaT` next to it once the realm is made. Leave it on `No character` to skip that.
+
+Press `Make the test copy`. You land on the new realm the way Duplicate leaves you. Its chip carries a small `T`, and the title bar says `test copy of Second Sunset` beside its name. In the game, pick the `_bakaT` character when you join the test copy.
+
+Truncated also asked for a way to stop the main character joining the test realm. That cannot be done: Valheim's admin, ban and permit lists are by platform id, not by character, so any list that kept the main character out would keep you out too.
+
+Merging changes back from the test copy into the real realm (the "show me the differences" half of the ask) is not in this release. It is a real diff of two worlds and two config trees, and it is coming on its own.
+
+**How it works.** A test copy is made by the same create Duplicate uses, with one more field, `testCopyOf`, that names the source realm. The source is looked up by name, so its BepInEx folder is the one the install is seeded from and its settings are what the copy starts from, whichever realm you were standing on. The world copy is the Duplicate copy, so the test world has its own world id and each player's map of it starts blank. The copy is never listed, and that is held by BakaLoader rather than by the dialog: create turns listing off for a test copy whatever it is sent, every settings save of a test copy turns it off again, and every start passes `-public 0` for one, so a hand edit of the settings file cannot list it either. A `-public` in Additional launch arguments is taken out of every start line, its value with it, because the game obeys the last `-public` it reads and the extra arguments go last; the copy takes the source's extra arguments as they are, so this is what keeps a `-public 1` there from listing it. Renaming the source updates its copies. Deleting the source leaves the copy standing; its `T` turns to an outline and the title bar says `test copy, source gone`. That stays true if you later make a new realm with the old source's name: the copy remembers that its source was deleted, so the new realm does not quietly become its source.
+
+The character copy reads the game's own character files, in `characters_local` (and `characters`, where Steam Cloud keeps them) under the Valheim save folder, and changes none of them. The layout is the game's own (PlayerProfile.SavePlayerToDisk in the 0.221 game): the character's data as one block with its length in front, then a SHA-512 of that block. The name sits in the middle of the block, so BakaLoader walks every field the game would, for every character version the game still loads, and only trusts the place it found the name in when the walk ends exactly at the end of the block. Anything it cannot walk that way is refused rather than guessed at. The copy is the same bytes with the name changed and the hash made again, so it keeps the character's player id: anything the character built or warded on the copied world still answers to it. It is written under the file name the game itself gives a character, the name in lower case (`ragnar_bakat.fch`), as a new file only. If that file is already there the copy is refused with "BakaLoader never writes over a character", and the file is left as it was.
+
+Why `_bakaT` and not a shorter suffix: Truncated asked for something nobody would type by chance, which `_test` is not. The game's own code holds a new character's name to three letters or more and nothing else; which keys the name box takes is set in the game's scene, not in its code, and the game loads whatever name a character file holds. So the copy keeps `_bakaT` as asked.
+
 ## What "separate install" actually does
 
 BakaLoader does not copy the whole 2 GB game. It builds a new folder and fills it selectively.
@@ -121,6 +145,8 @@ Right click a server chip.
 `Rename…` renames the profile. Needs it stopped.
 
 `Duplicate…` opens the new server form seeded from this one.
+
+`Make a test copy…` opens the same form set up for a test: names ending in `_bakaT`, never listed, and an optional character copy. New in 1.2.16. See [Making a test copy](#making-a-test-copy).
 
 From 1.2.3 that form carries a switch, `Copy the world from <world>`, on by default. With it on the new realm starts with a copy of that world in its own save folder: the same map, the same buildings, the same chests, and the world's own seed, difficulty and switches come across with it. The world it was copied from is left exactly as it is. Turn the switch off and the new realm starts on a brand new, empty world, which is what `Duplicate…` always did before this and what nothing on the form used to say. A world somebody is running right now cannot be copied, because a copy taken while a server is writing to it is a copy of half a save: stop that server first.
 

@@ -30,6 +30,8 @@ Once you have said yes, the version question goes out inside each restart window
 
 **`gale.kesomannen.com`**, only for a server you have pasted a Gale profile code into, and only at three moments: once after the window opens, when you open the Mods screen, and when you press `Check now`. It reads that profile's mod list and nothing is sent but the code in the address. See [Gale profiles](Gale-profiles).
 
+**The storage host behind a Gale profile's files**, from 1.2.16, only when you open the Gale dialog on a server that follows a profile, or press `Refresh` in it. Gale answers the profile's address with a redirect to where the profile's zip is kept, and BakaLoader follows it, over https only, to download the zip and read the profile's config files. Nothing is sent but the request for that file. The check at the three moments above still talks to `gale.kesomannen.com` and nothing else. See [How the config files are read](Gale-profiles#how-the-config-files-are-read).
+
 That is the complete list.
 
 ## The second mod site

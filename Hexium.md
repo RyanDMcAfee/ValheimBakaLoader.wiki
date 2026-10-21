@@ -126,7 +126,7 @@ Then, when the package lists dependencies, the list of them under:
 
 > This package says it needs these, and BakaLoader does not fetch them for you:
 
-There is no dependency resolver on this path, the same as on the Thunderstore one. If a mod needs another mod, you fetch that one too.
+From 1.2.16 each line of that list is checked against the mods on this server, the same check the Mods table's `Needs` pill makes, and a line that is a problem says which: `not installed`, `older than needed` or `switched off`. A line with no mark is there, on and new enough. BakaLoader still does not fetch them from Hexium for you; if one is on Thunderstore, its link in `Add from Thunderstore` does the rest. See [What a mod needs](Mods#what-a-mod-needs).
 
 And finally, if the server is up:
 
@@ -200,7 +200,7 @@ No automatic Hexium update of any kind. Not in `Update all`, not in the waiting 
 
 No request to hexium.gg with the switch off. Not a lookup, not a page opened in your browser, nothing.
 
-No dependency fetching from Hexium. The dialog lists what the package says it needs and says plainly that it does not fetch them.
+No dependency fetching from Hexium. The dialog lists what the package says it needs, marks the ones this server does not have, and says plainly that it does not fetch them.
 
 No install straight from a pasted link. A paste resolves, then asks.
 

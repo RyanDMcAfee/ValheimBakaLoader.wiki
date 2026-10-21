@@ -14,6 +14,10 @@ The live server log, with the noise filtered out, a search box and a console lin
 
 Type in the search box to keep only lines containing what you typed. It works with a level filter, so `Error` plus `world` shows error lines mentioning the world.
 
+## With two realms running
+
+The Saga shows the realm on screen. Each line BakaLoader writes says which realm it was written for, a start, a stop, a sweep, a mod install or an update, and a line from another realm waits hidden until you switch to that realm, where the lines the Saga has held all along are in place, in order, with the switch divider still marking where you turned. Lines from before the page opened, or older than the Saga keeps, are fetched again and land after the divider rather than where they first happened. The Saga keeps about twelve hundred lines, and when it is full the line that goes is the oldest one of whichever realm has the most, so a realm that is starting up and printing thousands of lines in the background cannot push the realm you are reading off the top. Lines that belong to no realm, like a language download or a change to the text size, show on every realm. The filter pills and the search box work the same on top of that, and the Dashboard's recent log card follows the same rule. Nothing is written into the lines themselves, so what you copy is still the log exactly as it happened.
+
 ## Following the log
 
 The log follows the newest line by default. Scroll up and it stops, so a line you are reading does not jump away. A `↓ 12 new` pill appears in the corner counting what arrived while you were reading. Click it to jump back to the bottom and start following again.
