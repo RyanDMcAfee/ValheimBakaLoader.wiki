@@ -1,5 +1,8 @@
 # Statistics (Skald)
 
+**Where it is from 1.2.17:** Statistics is a section on the Dashboard, above the Log, folded until you open it with the arrow beside its heading.
+
+
 How long the server has been up, how many times it has started, who plays the most and who dies the most. All counted on this machine, and none of it leaves.
 
 ![The Statistics screen](images/screen-statistics.png)

@@ -2,6 +2,20 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.17
+
+**A simpler sidebar.** It holds Dashboard, Players, Map, Mods and Settings. Statistics and the Log are sections on the Dashboard, Configs is a section on the Mods screen, and Discord is a section at the foot of Settings. Each section folds with the arrow beside its heading and remembers how you left it, and anything that points at a folded section opens it and makes it glow for a moment.
+
+**Nothing jumps any more.** Things that appear when you tick a box or press a button roll or fade in, and everything below moves with them.
+
+**The Discord screen is one simple card per realm.** A switch, the webhook it posts through, what the post shows and which messages it also sends, each with its own boxes rolling in under it when ticked, a preview beside Publish and a (?) on every heading. The every-realm switch is gone and your setup carries over. See [Discord (Herald)](Discord-(Herald)).
+
+**Configs find their mod.** A mod is paired with its config files by the plugin ID inside its DLL, the same name BepInEx gives the file. See [Configs (Runes)](Configs-(Runes)).
+
+**The window snaps** like any Windows window: drag it to the top to maximize, to a side or a corner to snap, and hover the maximize button for Windows 11's snap layouts.
+
+**Following a Gale profile is a button** beside Add from Thunderstore. See [Gale profiles](Gale-profiles).
+
 ## 1.2.16
 
 **The Herald works per realm.** Each realm has its own switch, webhook, thread and status post, and the Discord screen edits the realm on screen. Updating changes nothing in your channel: the realm your post described keeps it, and every other realm starts off. See [Discord (Herald)](Discord-(Herald)).

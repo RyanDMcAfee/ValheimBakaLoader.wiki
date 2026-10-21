@@ -101,7 +101,7 @@ The headers keep working for as long as the window is open. Before 1.2.1 they st
 
 **Status** is `Update` in amber when a newer version exists, `Current` in green, `Off` on a mod you have switched off (new in 1.2.15, see [Switching a mod off](#switching-a-mod-off)), `held` in amber on a copy installed from the second mod site that something has since moved past (new in 1.1.0), `not listed` when a version list did come back and this package was not in it (new in 1.1.2), or `Not checked` in grey on every row at once when the scan never reached Thunderstore (new in 1.2.4). While an update is running this cell shows that mod's own progress instead: `Queued`, then `Updating`, then a green `✓ 1.9.5 → 1.9.7` when it lands or `Failed:` with the reason. The fresh scan that follows the run puts the plain pill back.
 
-New in 1.2.16, a second amber pill can sit beside the Status pill: `Needs MySix_Core` when the mod's manifest asks for one mod this server does not give it, or `Needs 2 mods` when it is more than one. Hover it for the list, one line each, saying whether that mod is not installed, older than the version asked for, or installed but switched off. A folder you copied in by hand with no `manifest.json` never gets one, because nothing says what it needs. See [What a mod needs](#what-a-mod-needs).
+New in 1.2.16, a second amber pill can sit beside the Status pill: `Needs Someone_CoreLib` when the mod's manifest asks for one mod this server does not give it, or `Needs 2 mods` when it is more than one. Hover it for the list, one line each, saying whether that mod is not installed, older than the version asked for, or installed but switched off. A folder you copied in by hand with no `manifest.json` never gets one, because nothing says what it needs. See [What a mod needs](#what-a-mod-needs).
 
 `not listed` is its own answer on purpose. A row whose newest version nobody knows is not up to date and must not claim to be, so it reads `not listed` rather than `Current`, hovering the Thunderstore latest column says `not listed on Thunderstore right now`, and no update is offered. Nothing is removed and nothing is rolled back; the next scan that finds the package clears the note. A list that never came back at all, or one that has been sitting unread long enough to be out of date, is a different thing, and the row says nothing rather than something wrong.
 
@@ -320,9 +320,9 @@ From 1.2.16, when the mod you pasted needs other mods this server does not have,
 
 ## What a mod needs
 
-New in 1.2.16. Most mods are built on other mods (a core library, Jotunn, a shared API), and every Thunderstore package lists those in its `manifest.json`. If one is missing, BepInEx writes `Could not load ... missing dependencies` into its own log and quietly skips the mod. That is how a host ended up with MySix_ForgeOfPotential installed by link and never loading: it needs MySix_Core, and nothing on screen said so.
+New in 1.2.16. Most mods are built on other mods (a core library, Jotunn, a shared API), and every Thunderstore package lists those in its `manifest.json`. If one is missing, BepInEx writes `Could not load ... missing dependencies` into its own log and quietly skips the mod. That is how a host ended up with Someone_ModA installed by link and never loading: it needs Someone_CoreLib, and nothing on screen said so.
 
-**How to use it.** Paste a mod's link with `Add from Thunderstore` as usual. When it has gone in and it needs something this server does not have, a dialog opens: "MySix_ForgeOfPotential needs these to load", with one line per mod.
+**How to use it.** Paste a mod's link with `Add from Thunderstore` as usual. When it has gone in and it needs something this server does not have, a dialog opens: "Someone_ModA needs these to load", with one line per mod.
 
 - A mod that is not installed has a tick, and so does one that is installed but older than the version asked for. Untick any you do not want.
 - A mod that is installed but switched off has no tick and a `Switch on` button instead, because switching it back on is the fix, not a second copy.

@@ -8,13 +8,15 @@ It is per server and it is off until you paste a code.
 
 ## How to use it
 
-Open the [Mods](Mods) screen. Under the BepInEx row there is a box called `Follow a Gale profile`.
+Open the [Mods](Mods) screen. Beside `Add from Thunderstore` there is a button called `Follow a Gale profile`.
 
 1. In Gale, open the profile your players use and sync it. Gale gives you a short code to share (six letters and digits) and a longer id it syncs with. Either one works.
-2. Paste it into the box and press `Check now`, or press Enter.
-3. The line under the box says what the check found, for example `Checked just now at 21:38: 2 to add, 1 to update. Press Review to see the list.` A second sentence says when you last approved the profile.
+2. Press `Follow a Gale profile`, paste the code into the small dialog and press `Follow`, or press Enter. A code that is not one is refused in the dialog, in one sentence, and nothing is saved.
+3. The dialog closes, the code is saved for this server and the first check runs. The button now reads `Following a Gale profile`, and under it a line says what the check found, for example `Checked just now at 21:38: 2 to add, 1 to update. Press Review to see the list.` A second sentence says when you last approved the profile.
 4. Press `Review`. The dialog lists every mod the profile has that this server does not, and every mod the server has at a different version, with the profile's version beside the server's. Each one is ticked.
 5. Untick anything you do not want on the server, then press `Install`. `Not now` closes the dialog and changes nothing.
+
+Press `Following a Gale profile` any time to open or close that line, with `Check now`, `Review` and `Forget` beside it. Until 1.2.17 the box for the code sat under the BepInEx row all the time, on every server, whether it followed a profile or not.
 
 The mods go in one at a time, with the same progress line and the same messages the Mods screen shows when you paste a link. They load the next time the server starts.
 
@@ -24,7 +26,7 @@ On a server with no BepInEx yet, a profile that carries the BepInEx pack gets it
 
 When the profile changes again, a row comes up on the [condition bar](The-condition-bar): `Gale profile changed`, with how many mods there are to add and to update, a `Review` button that opens the same dialog, and `Dismiss`.
 
-`Forget` stops following the profile. The code, the last approval and your unticks are all cleared, and BakaLoader asks Gale nothing more for that server. The mods it installed stay where they are.
+`Forget` stops following the profile. The code, the last approval and your unticks are all cleared, and BakaLoader asks Gale nothing more for that server. The mods it installed stay where they are. The button goes back to `Follow a Gale profile`, and to follow a profile again you paste its code in the dialog.
 
 ### Unticking a mod
 
@@ -62,13 +64,13 @@ Before a file is replaced, the one on the server is copied into `BepInEx\.bakalo
 
 The third part lists the mods this server has that the profile does not name, with their versions. It says `Gale does not have these. BakaLoader never removes them.` and that is all it is for: a list, so you can see what your players' Gale will not have. Each row has `Switch off` (or `Switch on` for one that is already off, which carries the `Off` mark the Mods table uses). That is the Mods screen's own switch: the mod's .dll files are renamed .dll.old and back, nothing is deleted. It is greyed out while the server is running.
 
-When there are mods like this, the line under the box says how many, and `Review` opens the dialog even when there is nothing to install.
+When there are mods like this, the line under the button says how many, and `Review` opens the dialog even when there is nothing to install.
 
 ## How it works
 
 The profile is read from Gale's sync service at `gale.kesomannen.com`, from the address that gives a profile's mod list and the time it was last changed. Reading it needs no account and sends nothing but the code in the address.
 
-BakaLoader asks at three moments and no others: once after the window opens, each time you open the Mods screen, and when you press `Check now`. The request runs in the background and is given ten seconds. If Gale does not answer, or answers with something that is not a profile, the line under the box says so in one sentence and nothing else happens: no condition bar row, no popup.
+BakaLoader asks at three moments and no others: once after the window opens, each time you open the Mods screen, and when you press `Check now`. The request runs in the background and is given ten seconds. If Gale does not answer, or answers with something that is not a profile, the line under the button says so in one sentence and nothing else happens: no condition bar row, no popup.
 
 The comparison is made against the server's own plugins folder, read the same way the Mods screen reads it: the name and version in each mod's `manifest.json`. Names are compared without caring about upper and lower case, and versions as versions, so `1.2` on the server and `1.2.0` in the profile are the same. For each mod in the profile the answer is one of these:
 
@@ -85,7 +87,7 @@ A mod you switched off on the server (new in 1.2.15, see [Switching a mod off](M
 
 The condition bar row comes up only when there is something to add or update that you have not unticked, and only when the profile's last change time is different from the one you last approved or dismissed. It sits under every row about something going wrong right now, under the unsaved stop and the stray save folder rows, and above the mod updates and restart pending rows.
 
-The line under the box shows `Review` whenever the dialog has something to show: mods to add or update, mods only this server has, or config files the profile would change. Until the dialog has been opened once, BakaLoader does not know about the configs, so `Review` is there then too.
+The line under the button shows `Review` whenever the dialog has something to show: mods to add or update, mods only this server has, or config files the profile would change. Until the dialog has been opened once, BakaLoader does not know about the configs, so `Review` is there then too.
 
 `Install` takes each ticked mod through the Mods screen's own install from Thunderstore, with the profile's version written into the address, so the download, its size check and its failure messages are the same ones you get from a pasted link. Dependencies are not resolved, the same as a pasted link: a profile from Gale normally lists them itself. Your unticks are saved first. When every ticked mod has gone in, the profile's change time is stored as approved and the row clears. If one fails, nothing is stored, so the row and the list stay for the ones still to do. The ones that did go in are read off the server's folder again straight away, without asking Gale, so they drop out of the counts and are not offered a second time.
 

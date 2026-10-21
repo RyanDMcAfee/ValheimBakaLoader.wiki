@@ -1,5 +1,8 @@
 # Configs (Runes)
 
+**Where it is from 1.2.17:** Configs is a section on the Mods screen, under the mod list, folded until you open it with the arrow beside its heading. A mod's row menu still jumps straight to its config files, and since 1.2.17 a mod is paired with its config files by the plugin ID inside its DLL, the same name BepInEx gives the file.
+
+
 Edit your mods' config files without leaving the app. BepInEx writes a `.cfg` file per plugin, many mods keep `.yaml`, `.json` or `.md` files of their own beside it, and this screen lists them all and lets you change them in place.
 
 ![The Configs screen](images/screen-configs.png)

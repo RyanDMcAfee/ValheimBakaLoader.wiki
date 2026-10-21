@@ -1,5 +1,8 @@
 # Dashboard (Hearth)
 
+**From 1.2.17:** the sidebar holds Dashboard, Players, Map, Mods and Settings. The Dashboard carries Statistics and the Log as sections below it, folded until you open them; each section remembers whether you left it open, and anything that points at a folded section opens it and makes it glow for a moment.
+
+
 The Dashboard is the screen you leave open. It shows whether the server is up, who is on it, when it last saved, what address to give your friends, and the last few lines of the log, all at once.
 
 ![The Dashboard](images/screen-dashboard.png)

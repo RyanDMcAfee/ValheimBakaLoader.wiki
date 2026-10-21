@@ -1,5 +1,8 @@
 # Log (Saga)
 
+**Where it is from 1.2.17:** the Log is a section at the foot of the Dashboard, folded until you open it with the arrow beside its heading. BakaLoader remembers whether you left it open.
+
+
 The live server log, with the noise filtered out, a search box and a console line you can type into. When something goes wrong this is the first place to look.
 
 ![The Log screen](images/screen-log.png)
