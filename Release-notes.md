@@ -2,6 +2,10 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.2.18
+
+**The Settings screen names the right world after a realm switch.** The Editing line could show the previous realm's world for a moment, and a Save pressed in that moment could have kept it; both now use the realm on screen (issue 25).
+
 ## 1.2.17
 
 **A simpler sidebar.** It holds Dashboard, Players, Map, Mods and Settings. Statistics and the Log are sections on the Dashboard, Configs is a section on the Mods screen, and Discord is a section at the foot of Settings. Each section folds with the arrow beside its heading and remembers how you left it, and anything that points at a folded section opens it and makes it glow for a moment.
