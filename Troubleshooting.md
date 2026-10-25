@@ -181,7 +181,7 @@ If you already moved the folder by hand, there is nothing to tell you and nothin
 
 **Broadcasts do not reach anyone in game.** Same causes. Check the Network card for whether RCON is bound.
 
-**The log stopped updating.** Scroll to the bottom, or click the `↓ N new` pill. It stops following on purpose when you scroll up.
+**The log stopped updating.** It is paused, on purpose: you scrolled down to read, or pressed `Pause`. Since 1.3.0 the newest line is at the top, so click the `↑ N new lines, back to the top` chip or `Live`, or scroll back to the top. See [Log](Log-(Saga)).
 
 **An adopted server logs nothing.** BakaLoader can only read the output of a process it started. Stop the server and start it from the app.
 
@@ -223,7 +223,7 @@ If you already moved the folder by hand, there is nothing to tell you and nothin
 
 ## Updating BakaLoader itself
 
-**The app closed for an update and came back on the old version.** Look at the top of the Saga first: the updater writes down what happened and the next start says it, see [What RESULT.txt says](#what-resulttxt-says) below. The updater waits up to four minutes for BakaLoader to close (long enough for the slowest world save a close can wait for), allows it one more second, and then checks whether the process has really gone. If it is still there it stops and writes nothing at all, which is why you are back on the version you had rather than on half of each. Nothing is damaged and there is nothing to clean up. Check that no BakaLoader window is still open, including one behind another window and one opened by a profile set to start with the app, then open the update dialog again from the pill or the sidebar version and take it again. With `Auto-update BakaLoader` on, it stages the same update again by itself the next time it looks.
+**The app closed for an update and came back on the old version.** Look at the first lines the Saga wrote after the restart (at the bottom since 1.3.0, where the oldest lines are): the updater writes down what happened and the next start says it, see [What RESULT.txt says](#what-resulttxt-says) below. The updater waits up to four minutes for BakaLoader to close (long enough for the slowest world save a close can wait for), allows it one more second, and then checks whether the process has really gone. If it is still there it stops and writes nothing at all, which is why you are back on the version you had rather than on half of each. Nothing is damaged and there is nothing to clean up. Check that no BakaLoader window is still open, including one behind another window and one opened by a profile set to start with the app, then open the update dialog again from the pill or the sidebar version and take it again. With `Auto-update BakaLoader` on, it stages the same update again by itself the next time it looks.
 
 **It says a server is still running and I only have one.** It counts every server in every window, not the one in front of you, and it counts more than Running: a server that is stopping, one sitting between a restart's stop and its relaunch, a start the launch guard has not answered yet, and a held automatic start with its retry armed. A Valheim server update rewriting any install counts too. Stop what is up, answer whatever the condition bar is asking, then try again.
 
@@ -233,7 +233,7 @@ If you already moved the folder by hand, there is nothing to tell you and nothin
 
 ### What RESULT.txt says
 
-From 1.2.13 the part of an update that copies the new files in is BakaLoader itself, started a second time as the updater in a small window titled `Updating BakaLoader`. Before it starts the app again it writes `RESULT.txt` in `%LOCALAPPDATA%\BakaLoaderUpdate`. The next time BakaLoader starts, it turns that file into lines at the top of the Saga and deletes it, so you normally never see the file itself. If BakaLoader did not come back after an update, open it in Notepad: it is a handful of `name: value` lines.
+From 1.2.13 the part of an update that copies the new files in is BakaLoader itself, started a second time as the updater in a small window titled `Updating BakaLoader`. Before it starts the app again it writes `RESULT.txt` in `%LOCALAPPDATA%\BakaLoaderUpdate`. The next time BakaLoader starts, it turns that file into the first lines of the Saga (the oldest, so at the bottom since 1.3.0) and deletes it, so you normally never see the file itself. If BakaLoader did not come back after an update, open it in Notepad: it is a handful of `name: value` lines.
 
 - `result` is how the update ended. `updated` means it went in. `rolled_back` means a file could not be written, and every file the update had already replaced was put back, so you are on the version you had. `still_running` means BakaLoader had not closed four minutes after it was asked to, so nothing was written. `nothing_staged` means the updater found nothing waiting in `update-pending`, so nothing was written either.
 - `file` and `detail` name the file a `rolled_back` update stopped on and the reason Windows gave, often that another program is using it. A scanner checking the file, an editor holding it open, or a second BakaLoader still running are the usual causes. `unrestored` counts files that could not be put back; anything but `0` there means unzipping the release over the folder by hand, with the app closed.

@@ -2,6 +2,24 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.3.0
+
+**The sidebar opens into its sections.** Click the hall you are on and its sections roll down under it as round bronze buttons; press one and the hall folds the others and opens that one, landed in view. Rest the pointer on another hall and its buttons slide out beside the rail. The arrows on the page still work, and several sections can stand open; only the sidebar buttons fold the rest.
+
+**Every section heading stays on screen.** Headings stick at the top and the bottom of the hall as you scroll, and an opened section lands fully in view after its roll (issue 27).
+
+**Statistics stands under the map** on the Map hall, so the Dashboard is the overview and the Log (issue 27). Saved answers carry over.
+
+**The Log reads newest first**, with the command line on top and the full date and time on every line from the host's clock. Scrolling back pauses the Log where you are; a chip leads back to the top and a Live button shows the state (issue 27).
+
+**The Gale review is two sections**, Mods and Configs, each with Tick all and Untick all; the mods only on this server are rows with a switch. A first review starts with nothing ticked, and one button installs what is ticked (issue 27).
+
+**Test copies are named after the realm**, show their source, allow a rename that only changes the case, and always get their own install and save folder; the character dropdown lists Steam Cloud characters too (issue 27). See [Multiple servers](Multiple-servers#making-a-test-copy).
+
+**Changes come back from a test copy.** On the source realm's Mods hall, Follow my test copy makes Check now, Review and Install read the test copy instead of a Gale profile; the world is never copied back (issue 20).
+
+**The page comes back with the window** after a minimize (issue 26), and the heartbeat now also says which language and settings are in use; see [Privacy and network](Privacy-and-network).
+
 ## 1.2.18
 
 **The Settings screen names the right world after a realm switch.** The Editing line could show the previous realm's world for a moment, and a Save pressed in that moment could have kept it; both now use the realm on screen (issue 25).

@@ -6,6 +6,8 @@ No mod is needed and nothing is sent anywhere. The whole thing runs on your mach
 
 ![The Map screen](images/screen-map.png)
 
+From 1.3.0 [Statistics](Statistics-(Skald)) sits under the map as a folded section, and the map itself folds away behind the arrow beside the Map heading; with Statistics folded the map fills the screen down to the Statistics heading, and folding either one never changes how far the map is zoomed.
+
 ## The toolbar
 
 `Recenter` fits the whole world in the window. Double clicking the map does the same.

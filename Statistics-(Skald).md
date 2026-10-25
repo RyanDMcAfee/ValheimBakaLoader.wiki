@@ -1,6 +1,6 @@
 # Statistics (Skald)
 
-**Where it is from 1.2.17:** Statistics is a section on the Dashboard, above the Log, folded until you open it with the arrow beside its heading.
+**Where it is from 1.3.0:** Statistics is a section on the Map screen, under the map, folded until you open it with the arrow beside its heading. Opening it scrolls the screen so the numbers come up under the Map heading, and folding it again brings the whole map back into view. Before 1.3.0 it was on the Dashboard, above the Log, and BakaLoader remembers whether you left it open across the move.
 
 
 How long the server has been up, how many times it has started, who plays the most and who dies the most. All counted on this machine, and none of it leaves.

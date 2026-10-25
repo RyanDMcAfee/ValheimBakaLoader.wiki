@@ -74,18 +74,21 @@ The unattended one is this. If you are reading a language other than English and
 
 ## The heartbeat
 
-Every five minutes while the app is open, starting twenty seconds after launch, BakaLoader sends three fields, and since 1.2.6 a fourth when you have pressed anything since the last beat:
+Every five minutes while the app is open, starting twenty seconds after launch, BakaLoader sends four fields, and since 1.2.6 a fifth when you have pressed anything since the last beat:
 
 ```
 {
   "deviceHash": "...",
   "appVersion": "1.2.6",
   "serverRunning": true,
+  "setup": { "language": "en", "autoUpdateApp": true, "autoUpdateMods": false, "startWithWindows": true, "discord": false, "realms": 2, "testCopies": 0 },
   "commands": { "8f2a1c4e9b70d356": { "kick": 3, "restart": 1, "modUpdate": 2 } }
 }
 ```
 
 `deviceHash` is a one way hash of your MAC address and machine name. It cannot be turned back into either. `appVersion` is the version of the app. `serverRunning` is a true or false.
+
+`setup`, since 1.3.0, is how the install is set up: the interface language as one of the app's own codes (`en`, `ru`, `ja`, `zh-Hans`, `zh-Hant`, or `other` for anything else), whether the app and the mods update themselves, whether BakaLoader starts with Windows, whether any realm posts to Discord, and how many realms and test copies there are. Switches and counts only, so no realm name, webhook or folder travels with it.
 
 `commands` is how many times each host command was pressed since the last beat, per realm. Pressed, not ran: the count is taken when the button is pressed, so a command the server refused is still one press. Counts and nothing else. The realm is a one way key over a random value this install keeps to itself and the realm name together, sixteen characters of a SHA-256, so two realms on one machine are told apart without either NAME leaving it, and the same realm name on two machines is two different keys. That random value is made once, the first time a count is taken, kept in `userprefs.json` as `analyticsSalt`, and never sent anywhere. Until 1.2.6 the key was salted with `deviceHash` instead, which travels in the same beat as the counts: anybody holding one beat held the salt and could hash a list of server names against it until one matched, so the counts were anonymous and the key beside them was not. A key whose salt is published beside it is not a one way key. The command names are a fixed short list of BakaLoader's own (`kick`, `cleanse`, `restart`, `modRemove` and so on), never an argument: a count of kicks travels and never who was kicked. A console line you type yourself is counted under its VERB and nothing after it, so `rcon.baka_spawn` travels and the prefab, the coordinates and the player name do not. That verb is the only key a host types, so it is held to plain ASCII letters, digits, underscores and dots, cut to twenty four characters: a line whose first word carries any other character is not counted at all rather than counted with that character taken out, because most of a name is still a name and Valheim names are very often written in a script that is not ASCII. At most sixty four different keys per realm, so a line you mistyped all evening cannot grow the beat. A command that names its own realm (a config write, a start, a realm save) is counted against THAT realm rather than against whichever one the window happens to be showing.
 
@@ -110,6 +113,8 @@ New in 1.1.0, a mod installed or updated from [Hexium](Hexium) writes `src: "hex
 The [Map](Map-(Atlas)) is rendered locally from your world file. It is not served over the network, there is no web server, and nothing about your world is sent anywhere.
 
 Your player list, your worlds, your configs and your logs are all local files.
+
+A test copy keeps its own install and save folder, so nothing done on it reaches the realm it came from until you take its mods back from that realm's Mods hall. A test copy made before 1.3.0 with `Separate install` or `Separate save folder` switched off keeps sharing that folder with its source. BakaLoader does not move it apart for you: delete that copy and make a new one, which gets an install and a save folder of its own.
 
 ## Files it writes
 
@@ -173,7 +178,7 @@ Check the download against the release page, read the source if you want to, and
 
 ## Questions people ask
 
-**Does it phone home with my server details?** No. The heartbeat is three fields, plus a count of button presses per realm under a one way key, and none of them are about your server beyond whether one is running.
+**Does it phone home with my server details?** No. The heartbeat is four fields, plus a count of button presses per realm under a one way key, and none of them are about your server beyond whether one is running, how many realms you have and whether one posts to Discord.
 
 **Can I run it fully offline?** Mostly. Mod scanning and updates need Thunderstore, the update check needs GitHub, and the public address line needs ipify. Everything else works with no network at all.
 
