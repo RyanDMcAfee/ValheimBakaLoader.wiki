@@ -222,6 +222,8 @@ Click `ADVANCED` to open it. Everything here is about how the server behaves on 
 
 **Empty-Server Restart** with **Empty Delay (min)**. Restart the server when the last player has been gone this long. The label updates as you type, so it reads "Restart when empty for 5 min".
 
+**Empty-Server Stop** and **After the Stop**, new in 1.3.1. Stop the server, with a world save, when the last player has been gone for the same Empty Delay, and leave it stopped; the label reads "Stop when empty for 5 min". After the Stop, "Shut Windows down after the stop", asks Windows for a shutdown with a minute's notice once the server has stopped, and `shutdown /a` in a command prompt calls it off. It is dimmed and cannot be moved while Empty-Server Stop is off. Restart and Stop are one choice: turning one on turns the other off. The Empty Delay box wakes for either. Both switches are read from the saved profile each time the last player leaves, so they work without a restart. See [Stop when empty](Automatic-restarts#stop-when-empty).
+
 **Scheduled Restart** with **Restart Interval (h)**. Restart every N hours with an in game countdown. The countdown is timed so the restart lands on the hour rather than starting its warnings then.
 
 **Restart on Crash** with **Crash Delay (s)**. Relaunch after a crash, after waiting this long.

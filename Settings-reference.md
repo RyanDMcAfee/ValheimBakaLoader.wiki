@@ -31,7 +31,9 @@ These are read when the server session starts and handed to the server on its co
 | Restart on Crash | `autoRestart` | relaunch after a non zero exit |
 | Crash Delay (s) | `autoRestartDelay` | wait before that relaunch. Default 10. |
 | Empty-Server Restart | `emptyServerRestart` | restart when the last player has been gone a while |
-| Empty Delay (min) | `emptyServerRestartDelayMinutes` | how long. Default 5. |
+| Empty Delay (min) | `emptyServerRestartDelayMinutes` | how long. Default 5. Shared with the stop below. |
+| Empty-Server Stop | `emptyServerStop` | stop the server, with a world save, when the last player has been gone that long, and leave it stopped. Wins over `emptyServerRestart` when both are true. Missing reads as false. New in 1.3.1. See [Stop when empty](Automatic-restarts#stop-when-empty). |
+| After the Stop | `emptyServerStopShutsDownWindows` | once that stop has landed, ask Windows to shut down with a minute's notice (`shutdown /a` cancels). Read only while `emptyServerStop` is true. Missing reads as false. New in 1.3.1. |
 | Scheduled Restart | `scheduledRestart` | restart on an interval with a countdown |
 | Restart Interval (h) | `scheduledRestartHours` | the interval. Default 6. |
 | RCON | `rconEnabled` | written into the Commander plugin's config at every server start |
@@ -55,7 +57,9 @@ If the file cannot be read, the relaunch keeps the settings it is already runnin
 
 `autoStart` is the one that works the other way round. It is read when BakaLoader launches, so it matters the next time the app starts rather than the next time this server does.
 
-The `Restart pending` row on the [condition bar](The-condition-bar) is narrower than that. It works by comparing command lines, so it only notices a change to something that reaches one: `name`, `world`, `community`, `port`, `crossplay`, `password`, `saveInterval`, `backupCount`, `backupIntervalShort`, `backupIntervalLong`, `valheimSaveDataFolder`, the world modifiers and keys, and `additionalArgs`. `rconEnabled`, `rconPort`, `rconPassword`, `autoRestart`, `autoRestartDelay`, `emptyServerRestart`, `emptyServerRestartDelayMinutes`, `scheduledRestart`, `scheduledRestartHours`, `writeServerLogsToFile` and `valheimServerPath` never appear on the command line, so saving one of them while the server is up raises no row. The next restart still picks them up.
+The four empty server keys, `emptyServerRestart`, `emptyServerStop`, `emptyServerStopShutsDownWindows` and `emptyServerRestartDelayMinutes`, do not wait for a restart either. Since 1.3.1 they are read from the saved profile each time the last player leaves, and the stop reads its two again when its wait runs out, so a switch saved while the server is up counts from the next time it empties.
+
+The `Restart pending` row on the [condition bar](The-condition-bar) is narrower than that. It works by comparing command lines, so it only notices a change to something that reaches one: `name`, `world`, `community`, `port`, `crossplay`, `password`, `saveInterval`, `backupCount`, `backupIntervalShort`, `backupIntervalLong`, `valheimSaveDataFolder`, the world modifiers and keys, and `additionalArgs`. `rconEnabled`, `rconPort`, `rconPassword`, `autoRestart`, `autoRestartDelay`, `emptyServerRestart`, `emptyServerRestartDelayMinutes`, `emptyServerStop`, `emptyServerStopShutsDownWindows`, `scheduledRestart`, `scheduledRestartHours`, `writeServerLogsToFile` and `valheimServerPath` never appear on the command line, so saving one of them while the server is up raises no row. The next restart still picks them up, and the four empty server keys are picked up sooner, as above.
 
 ### What is checked before a start
 

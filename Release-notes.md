@@ -2,6 +2,16 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.3.1
+
+**Stop when empty.** In Settings > Advanced two new switches sit beside the Restart when empty row (issue 28). Stop when empty for N min uses the same Empty Delay box, and Shut Windows down after the stop can only be turned on while the stop is on. When the last player leaves, a timer starts; if nobody joins before it runs out, BakaLoader saves the world and stops the server, and the server stays stopped. With the second switch on, Windows then shows its own shutdown notice for one minute, and shutdown /a in a command prompt cancels it. Restart and Stop are one choice, so turning one on turns the other off, and both now count from the next time the server empties without a restart of the server. [Automatic restarts](Automatic-restarts)
+
+**A Gale profile mod that is only on Hexium.** The review used to call that mod removed and offer nothing (issue 30). Now, with Also check Hexium on, the walk asks Hexium about that one mod once and the review shows what it found: an Install from Hexium button for the exact build, which asks first and covers that mod alone; a button that opens its page when Hexium has another version; otherwise not on Thunderstore, with the reason in the tooltip and where to turn the switch on when it is off. A long failure on a mod row reads Failed, hover for why, with the whole sentence in its tooltip, and the review walk clears the notes it wrote when it ends. [Gale profiles](Gale-profiles)
+
+**Toasts come back down after a dialog closes.** A toast fired after a dialog had closed landed mid-screen, where the dialog's buttons had been, until the next dialog or a resize (issue 29). The fading copy a dialog leaves behind was being measured as the dialog itself.
+
+**The page comes back after a restore on a PC with two displays.** Restoring a maximized BakaLoader from the taskbar could leave a blank window that took no clicks until it was dragged or moved with Win and an arrow key (issue 26). While the window was coming back, Windows could not yet say which display it was on and answered with the other one, so the page was placed outside the window. The window now asks by its own rectangle, and an answer that is not where the window is no longer moves the page.
+
 ## 1.3.0
 
 **The sidebar opens into its sections.** Click the hall you are on and its sections roll down under it as round bronze buttons; press one and the hall folds the others and opens that one, landed in view. Rest the pointer on another hall and its buttons slide out beside the rail. The arrows on the page still work, and several sections can stand open; only the sidebar buttons fold the rest.

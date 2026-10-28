@@ -24,7 +24,7 @@ The mods go in one at a time, with the same progress line and the same messages 
 
 From 1.2.15 they also land in the same folders Gale puts them in on your players' machines: plugins, patchers, monomod, core and config, by the rule on [Where a package's files go](Mods#where-a-packages-files-go). Before that a server's folders and a Gale profile's never matched, because every package was unpacked whole into its plugins folder (issue 19).
 
-On a server with no BepInEx yet, a profile that carries the BepInEx pack gets it put in first, the way the Mods screen does, and pressing `Install what is ticked` counts as your yes to that; if the profile does not carry it, the button stays off while a mod is ticked, until you put BepInEx in from the BepInEx row. A mod whose pinned version is no longer on Thunderstore (the package was deprecated or that version removed) is reported by name and version, the rest still go in, and the next review marks it `not available` instead of offering it again.
+On a server with no BepInEx yet, a profile that carries the BepInEx pack gets it put in first, the way the Mods screen does, and pressing `Install what is ticked` counts as your yes to that; if the profile does not carry it, the button stays off while a mod is ticked, until you put BepInEx in from the BepInEx row. A mod whose pinned version is no longer on Thunderstore (the package was deprecated or that version removed) is reported by name and version, the rest still go in, and the next review marks it `not available` instead of offering it again. From 1.3.1 a mod Thunderstore never had at all is told apart from that, and Hexium can be asked about it: see [A mod that is only on Hexium](#a-mod-that-is-only-on-hexium).
 
 When the profile changes again, a row comes up on the [condition bar](The-condition-bar): `Gale profile changed`, with how many mods there are to add and to update, a `Review` button that opens the same dialog, and `Dismiss`.
 
@@ -70,6 +70,25 @@ The rows marked `Only here` are the mods this server has that the profile does n
 
 When there are mods like this, the line under the button says how many, and `Review` opens the dialog even when there is nothing to install.
 
+### A mod that is only on Hexium
+
+New in 1.3.1 (issue 30). A profile can pin a mod, or a build of one, that Thunderstore does not carry, and Gale on your players' machines can still have it from [Hexium](Hexium). Before 1.3.1 the review called that row `not available` and offered nothing, and the walk left a red `Failed: ...` pill on the mod's row in the Mods table that ran out of its column and stayed there after later installs.
+
+Now, when `Install what is ticked` reaches a mod Thunderstore does not have and [Also check Hexium](Hexium#turning-it-on) is on, BakaLoader asks Hexium about that one mod, once, and the next review shows the answer on its row:
+
+- **on Hexium**: Hexium has the exact build the profile pins. The row has no tick, so `Tick all` and `Install what is ticked` pass it by. Under the name is an `Install from Hexium` button for that mod alone. It opens the same consent dialog the Mods screen's Hexium install does, for this one mod, and it asks again every time you press it. Once the mod is in, the profile is compared again and the row goes.
+- **on Hexium, another version**: Hexium has the mod but not the version the profile pins. Nothing installs from here. `Open on Hexium` opens its page in your browser so you can see what it has.
+- **not on Thunderstore**: Hexium has nothing by that name either, Hexium could not be asked, or the switch is off. Hovering the tag says which, and with the switch off it says where to turn it on. The row keeps its tick: tick it and install again to try again, and with the switch on that asks Hexium again.
+- **not available**: Thunderstore had the package but no longer has that version. This is the same as before 1.3.1.
+
+When a walk finds builds Hexium has, a toast counts them, for example `2 mods are not on Thunderstore and Hexium has the builds. Press Review and use Install from Hexium on each row.`
+
+With the switch off, the walk asks Hexium nothing at all. A Thunderstore link you paste into `Add from Thunderstore` yourself never asks Hexium either: for a package Thunderstore never had, the toast says so and that Gale on the players' machines may still carry it.
+
+The red pill is fixed too. A failure longer than 60 characters reads `Failed, hover for why` with the whole sentence in its tooltip, the pills a walk wrote go when the walk ends, the way `Update all`'s do, and an install from Hexium clears that mod's pill as well.
+
+How it works: each answer is kept in the server's profile under `galeHexium`, one entry per mod and version, together with whether Thunderstore had no package by that name or only lacked that version. The review only reads what is kept, so opening the dialog never contacts Hexium. A later install of the same mod, from either site, clears its entry, and so do following another profile and `Forget`. If you switch to another server while a walk is running, nothing more is asked for the one you left.
+
 ## How it works
 
 The profile is read from Gale's sync service at `gale.kesomannen.com`, from the address that gives a profile's mod list and the time it was last changed. Reading it needs no account and sends nothing but the code in the address.
@@ -110,6 +129,7 @@ The button writes the bytes the profile has, exactly as they were in the downloa
 - It never removes a mod. There is no part of it that can.
 - It never installs anything you have not seen and ticked in the dialog and pressed `Install what is ticked` for. There is no automatic install, and the scheduled restart does not reach for it.
 - It never installs into a plugins folder a running server has open.
+- It never installs from Hexium as part of `Install what is ticked`. A build that is only on Hexium goes in from its own button, after its own consent dialog, one mod at a time.
 - It never asks Gale about a server that has no code pasted, and never asks at any moment other than the three above.
 - It never sends Gale anything about you, your server or your players. The code in the address is the whole request.
 - It never writes a config you have not ticked, never touches a config the profile does not carry, and never deletes a config. A file it replaces is kept in `BepInEx\.bakaloader-config-backups` first.

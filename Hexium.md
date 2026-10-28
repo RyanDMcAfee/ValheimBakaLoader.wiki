@@ -86,7 +86,7 @@ One convenience while you are in there: the Mods search box reads the chip and t
 
 ## Installing from Hexium
 
-There are two ways in, and both end at the same dialog.
+There are two ways in from the Mods screen, and both end at the same dialog.
 
 **From the row.** Press the blue mark, or right click and pick `Install the Hexium build`.
 
@@ -95,6 +95,8 @@ There are two ways in, and both end at the same dialog.
 > A hexium.gg address works here as well. BakaLoader will show you what it found and ask before it fetches anything.
 
 With the switch off, a pasted hexium.gg address is refused and the toast tells you where the switch is.
+
+**From a Gale profile review**, from 1.3.1. When a server follows a [Gale profile](Gale-profiles) that pins a build Thunderstore does not carry, the walk asks Hexium about that one mod and the review marks the row `on Hexium` with an `Install from Hexium` button of its own. It ends at the same dialog as the other two ways, for that one mod, and it is never part of the review's `Install what is ticked`. See [A mod that is only on Hexium](Gale-profiles#a-mod-that-is-only-on-hexium) for the other tags such a row can carry.
 
 ### The dialog
 
