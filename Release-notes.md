@@ -2,6 +2,14 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.3.2
+
+**A BepInEx update waits for the next stop.** The bar a restart raises for a pack too new to put in unwatched arrives while the server is starting again, so its Install it now always met a running server, failed in a toast and left nothing behind (issue 31). Now it asks whether to queue the update. A queued update goes in the next time every server on that BepInEx is stopped, inside a restart, at a plain stop or before the next start, and survives BakaLoader closing. The bar offers Stop, install and start again, which starts again only the servers that were running, and Cancel the update. Check BepInEx now asks Thunderstore by hand. A refusal names each server once. [BepInEx](BepInEx)
+
+**Add from link takes a zip on this PC.** Paste the full path of a .zip, or press Browse, to install a Thunderstore or Hexium package a Gale profile cannot carry, such as a test build (issue 32). BakaLoader reads a copy, refuses any path that leaves the mod's folder, shows what it read first and backs up a copy it replaces. The mod is marked Local, so Update all and the unattended restart leave it alone. A zip install is refused while the server runs and is not counted in the heartbeat. [Installing from a zip](Mods#installing-from-a-zip-on-this-pc)
+
+**Tick many mods and switch them in one go.** A tick column, Tick all shown, Untick all, Tick the switched off, and Switch off ticked and Switch on ticked, with Shift-click for a range (issue 33). One request and one rescan for the whole set: fifty mods went from 3.5 seconds to a seventh of a second. A locked file leaves only that mod as it was, marked Failed with the reason. [Switching many mods](Mods#switching-many-mods-at-once)
+
 ## 1.3.1
 
 **Stop when empty.** In Settings > Advanced two new switches sit beside the Restart when empty row (issue 28). Stop when empty for N min uses the same Empty Delay box, and Shut Windows down after the stop can only be turned on while the stop is on. When the last player leaves, a timer starts; if nobody joins before it runs out, BakaLoader saves the world and stops the server, and the server stays stopped. With the second switch on, Windows then shows its own shutdown notice for one minute, and shutdown /a in a command prompt cancels it. Restart and Stop are one choice, so turning one on turns the other off, and both now count from the next time the server empties without a restart of the server. [Automatic restarts](Automatic-restarts)

@@ -81,7 +81,7 @@ What you typed is held in the app rather than in the box, so a scan, an update o
 
 ## The table
 
-Eight columns: Name, Author, Installed, Thunderstore latest, Installed on, Updated, Status and Possibly outdated. Every one but the last sorts when you click its header.
+Nine columns: a tick box, then Name, Author, Installed, Thunderstore latest, Installed on, Updated, Status and Possibly outdated. Every one from Name to Status sorts when you click its header. The tick box is new in 1.3.2, see [Switching many mods at once](#switching-many-mods-at-once).
 
 **The table rests on Name, A to Z.** Click a header to sort by it, click again to reverse, and a third click puts the table back on Name, A to Z. Switching to another server puts it back there too. The version and date columns start with the newest at the top, because that is the end anyone looks at first. New in 1.2.15: the table used to rest in the order the folder scan happened to find the mods, which is no order at all to a person reading it (issue 20).
 
@@ -282,6 +282,32 @@ A switch is all or nothing. If a file that a rename would produce is already the
 
 A switched off mod stays off through an update and through `Reinstall this version`, and a [Gale profile](Gale-profiles) counts it as installed at its version, so the follow does not put it back in.
 
+## Switching many mods at once
+
+New in 1.3.2 (issue 33).
+
+When a start breaks after you added a few mods, the quickest way to find the one to blame is to switch half of them off, start, and halve again. With sixty mods that used to be sixty right clicks each round. Now every row has a tick box at its left, and a bar above the table switches every ticked mod in one go.
+
+**How to use it.** Stop the server and tick the rows you want. Hold Shift and click a second box to tick, or untick, every row between the two in the order the table shows them, so a sort by Author or by Installed on gives you a ready made half. The bar has five buttons:
+
+- `Tick all shown` ticks every row the table is showing now.
+- `Untick all` clears every tick, including any the search is hiding.
+- `Tick the switched off` ticks every row on screen that is off, so you can put them all back in one go.
+- `Switch off ticked` switches off every ticked mod that is on.
+- `Switch on ticked` switches on every ticked mod that is off.
+
+The bar counts what is ticked and what is shown. The two switch buttons are greyed while the server is up, with the reason in the tooltip, for the same reason the row menu's are. The three tick buttons and the boxes stay open while it runs, so you can get the next half ready before you stop it. A button with nothing to do is greyed, such as `Untick all` with nothing ticked.
+
+Ticks stay put through a search, a sort and a scan. A tick on a row the search is hiding still counts, and the bar says how many are hidden. Before it switches a set that includes hidden rows, BakaLoader asks first and lists every mod it is about to switch, so nothing changes that you cannot see. Switching to another server clears the ticks, and a scan drops the tick of any mod that is no longer in the folder.
+
+From the keyboard, Tab to a box and press Space to tick it, or Shift and Space for a range. Each box is labelled with its mod's name for a screen reader, and the count is read out when it changes.
+
+**How it works.** The whole set goes to BakaLoader in one request and the folder is read once, not once per mod. Each mod is switched exactly as the row menu does it, all or nothing for that mod, so one locked file leaves only its own mod as it was and the rest are switched. That mod's Status reads `Failed` with the reason on hover until the next scan. A mod already the way you asked is passed over and counted as such. BakaLoader's own plugins and the loader's own patchers have no box. If the server comes up while a batch is running, the mods not yet reached are left alone. One scan follows a batch that moved anything, and one line goes to the [Saga](Log-(Saga)) naming what moved and what did not.
+
+Switching a library off under a mod that needs it is allowed, because that is what halving is for. The row that needs it picks up a `Needs` pill on the scan that follows, so you can see what you broke. See [What a mod needs](#what-a-mod-needs).
+
+On disk it is the same `.dll.old` rename as one switch, so a batch can be undone with one press of the other button while the ticks are still there.
+
 ## Reinstall this version
 
 New in 1.2.15. On a Thunderstore mod, `Reinstall this version` installs the very version you have again, from Thunderstore, through the same road as a pasted link with that version in it. It is how you lay an old [nested](#where-a-packages-files-go) install out the new way without changing what version you run, and on a nested row the entry's tooltip says so: "Lays the files out the way a mod manager would". It needs the server stopped. It is not offered on a copy from Hexium or on a patcher-only row.
@@ -317,6 +343,34 @@ Bad links get a specific message rather than a generic failure. "Paste a Thunder
 New in 1.2.0, a paste with no BepInEx installed is no longer simply refused. Once you have answered yes to BakaLoader looking after BepInEx, it fetches the loader first, shows you how far along it is, and then carries on and installs the mod you pasted, so you do not paste the link a second time. Before you have answered, and after a no, it asks first, in a dialog that shows the address it would fetch from so you can change it, and only then continues. Paste the loader's own Thunderstore link while BepInEx is yours to keep and it is installed as the loader rather than added as a mod, and the toast says so; paste it while BakaLoader is looking after BepInEx and nothing is fetched, because there is nothing there for you to put in by hand, and a notice says where the switch is instead. See [BepInEx](BepInEx).
 
 From 1.2.16, when the mod you pasted needs other mods this server does not have, BakaLoader asks about them once the mod is in. See [What a mod needs](#what-a-mod-needs). Before 1.2.16 nothing did: a mod went in without the library it is built on and simply never loaded.
+
+## Installing from a zip on this PC
+
+New in 1.3.2, the same box takes a package zip that is already on your PC, such as a test build a mod's author sent you before it is on Thunderstore. Paste the zip's full path, or press `Browse` beside the box and pick it. Explorer's `Copy as path` works as it comes, quotes and all, and so do a `file:///` address and a network share path such as `\\nas\mods\Acme-Aurora-1.4.0.zip`. A bare file name, a relative path or one starting with `%USERPROFILE%` is not a full path, and the toast says so rather than guessing which folder you meant.
+
+The zip has to be a Thunderstore or Hexium package: `manifest.json` at the top of the zip with a `name` and a `version_number`, and at least one .dll. A zip of the mod's folder rather than of what is inside it is turned down with the folder's name, so you know to zip the contents instead. The `__MACOSX` and `.DS_Store` leftovers a Mac adds are ignored.
+
+Nothing goes in on the first press. BakaLoader copies the zip to a private temporary file, reads that copy, and asks you: the owner, name and version from the manifest, the file name and its size, where the owner came from, and what it would replace. Installing reads the file again from its path, so if the author's rebuild landed while the question was open, the rebuild is what goes in. The temporary copy is deleted either way, and Cancel leaves nothing behind.
+
+A Thunderstore package's manifest does not say who publishes it, so BakaLoader takes the owner from the copy already on this server with the same name. When the server has none, the file name has to say it, in the shape a Thunderstore download has: `Acme-Aurora-1.4.0.zip`. It never guesses. An owner nobody named would make a second folder for the same plugin, and BepInEx would load both copies. If the installed copy is under one owner and the file name says another, the zip is turned down, and if two owners on this server have a mod of that name, the file name decides which one this is.
+
+The question says what the install replaces: the installed version and the zip's, a step back to an older version said as such, the same number again (the usual case for a rebuilt test build), and a switched-off copy, which stays off after the install. The old files are backed up first, the same as an update, and your config files are kept as they are. When the package says it needs other mods, the question lists them, and once it is in BakaLoader offers whatever this server is missing, the same as for a link. See [What a mod needs](#what-a-mod-needs).
+
+The server has to be stopped. While this realm's server is running the zip is refused, a mod the server does not have yet included, so the test build is loaded from the start the first time you see it run.
+
+Some files are refused outright, each with its own reason: one larger than 600 MB, one that would unpack to more than 2 GB or holds more than 20,000 files, an entry whose path points outside the mod's folder, a download still in progress (`.crdownload`) or an empty file, one another program has open, and the BepInEx pack or one of BakaLoader's own plugins. A share that never answers gives up after two minutes instead of holding the window.
+
+### The Local mark
+
+A mod installed this way carries a `Local` tag beside its name, its Installed version sits in a dashed outline, and its status pill says `local`. It is the same kind of note the Hexium mark is: BakaLoader writes `.bakaloader-source.json` in the mod's folder with `"source": "local"` and the zip's file name. The folder the zip came from is not written there, because that note ends up in support zips.
+
+### Why Update all leaves it alone
+
+A test build is often numbered beside the published one, and a pre-release such as `1.4.0-beta.1` counts as older than `1.4.0`. Under the ordinary rule the next Update all, the waiting count or the unattended restart would put the published build over the one you chose to test. So a Local copy sits out all three. `Update` in its row menu is greyed with the reason, and `Reinstall this version` is not offered, because the same number on Thunderstore is the published build. `Check this mod` still asks Thunderstore, tells you its newest version, and leaves the copy as it is.
+
+To go back to the published build, paste the mod's Thunderstore link in the same box. That install writes a Thunderstore note and the row is back on the ordinary road. Editing the mod's manifest.json by hand does the same, because the note only counts for the version it was written at.
+
+A realm that follows a [Gale profile](Gale-profiles) compares by name and version only, so a Local copy at the profile's version reads as the same and nothing is offered for it. A build the follow had marked as gone from Thunderstore stops being offered once a zip puts it in.
 
 ## What a mod needs
 

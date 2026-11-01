@@ -110,6 +110,8 @@ The [Statistics](Statistics-(Skald)) journal, `analytics.json`, is never uploade
 
 New in 1.1.0, a mod installed or updated from [Hexium](Hexium) writes `src: "hexium"` on its own line in that journal, so the two sources can be told apart afterwards. The key is simply absent for a Thunderstore install. It goes in the same local file as everything else there, and that file still goes nowhere.
 
+New in 1.3.2, a mod installed from a zip on this PC (see [Installing from a zip on this PC](Mods#installing-from-a-zip-on-this-pc)) is not counted anywhere. It is not a press in the heartbeat's `commands`, neither when the zip is read nor when it is installed, and it is not a line in the Statistics journal's mod history. A test build is between you and the mod's author. Reading the zip connects to nothing: the file is copied to a temporary file on this PC, read there, and deleted. Once it is in, the mods its manifest says it needs are looked up on Thunderstore when this server does not have them, the same question a link install asks, and that question names those mods and not the zip. A link pasted in the same box is counted the way it always was.
+
 The [Map](Map-(Atlas)) is rendered locally from your world file. It is not served over the network, there is no web server, and nothing about your world is sent anywhere.
 
 Your player list, your worlds, your configs and your logs are all local files.
@@ -130,7 +132,7 @@ A test copy keeps its own install and save folder, so nothing done on it reaches
 
 Two more of BakaLoader's own small files can turn up beside it, and neither holds anything about you either: `BepInEx\.bakaloader-bepinex-writing` while a write is actually running, which is what lets an interrupted write be undone at the next read, and `.bakaloader-bepinex.json.stale`, the note set aside when something other than BakaLoader writes to an install it had been looking after. See [BepInEx](BepInEx).
 
-**`.bakaloader-source.json`**, one small file inside a mod folder, and only inside a mod folder BakaLoader installed from [Hexium](Hexium). It records that those files did not come from Thunderstore, which is how the app knows to leave that mod out of its own updates. It names the schema, the writer, the source, the owner, name and version, the address it came from, the size and the time. Nothing about you is in it, and it is never sent anywhere.
+**`.bakaloader-source.json`**, one small file inside a mod folder BakaLoader installed, from Thunderstore, from [Hexium](Hexium) or from a zip on this PC. It records where those files came from, which is how the app knows to leave a Hexium or a zip copy out of its own updates. It names the schema, the writer, the source, the owner, name and version, the address it came from, the size and the time. For a zip the address is the zip's file name only, never the folder it sat in. Nothing about you is in it, and it is never sent anywhere.
 
 **Your Valheim save folder** for backups and restores, always as copies beside the world, never editing a world in place. And, during a restore, writing the world back.
 

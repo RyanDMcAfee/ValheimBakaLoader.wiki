@@ -222,7 +222,7 @@ A pack that Thunderstore listed less than 72 hours ago does not go in at a resta
 
 > BepInEx 5.4.2400 came out too recently for a restart to put it in unwatched. A restart after 23 September 04:00 will take it, and you can install it by hand before then.
 
-The button is not held back by any of this. Neither are pre-releases, which a restart also never takes, nor a package Thunderstore has flagged as one to move away from, nor a version Thunderstore has taken down altogether. Those four all say so on the row, and the manual press ignores all four.
+The button is not held back by any of this, and neither is a queued update, which is your press too. Neither are pre-releases, which a restart also never takes, nor a package Thunderstore has flagged as one to move away from, nor a version Thunderstore has taken down altogether. Those four all say so on the row, and the manual press ignores all four.
 
 One more thing a restart will not do: unpack a download nobody could check. Thunderstore's live endpoint does not publish a size, so BakaLoader takes the size for that exact version out of the community index it already reads. With no size from either place a restart refuses, and a press goes ahead with a line in the log saying nothing was verified. Putting back a file that went missing is checked a different way, and a stricter one: BakaLoader fetches the version its own note names and holds every file in that download against the checksum it wrote down when it installed that version. One file that does not match and nothing is written.
 
@@ -256,9 +256,72 @@ The unattended path defers rather than writing: a **BepInEx update waiting** row
 
 A server BakaLoader did not start counts too. Before a write it looks for a live `valheim_server` process running out of this install, whether or not BakaLoader is the thing that launched it, and refuses with the same sentence.
 
+Each server is named once. A process that a running profile owns is that profile, so a base install's one live realm reads `Still up: Default`. Up to 1.3.1 it read `Still up: Default, Valheim dedicated server`, which looked like two servers. A process BakaLoader did not start is still named by its folder, because nothing else names it. The waiting and queued bars use the same list.
+
 The reason is not caution for its own sake. Replacing `BepInEx/core` under a world that is up replaces the files a running game has open, on an install two other servers are also reading.
 
 A profile whose install is on another drive holds real copies of the loose loader files rather than hard links to the base's. After every write that finished, those copies are refreshed from the base, so a profile never ends up running a new core under an old `winhttp.dll`. A profile with its own real `BepInEx\core`, rather than a link to the base's, is left entirely alone.
+
+## Install it now with a server up: the queue
+
+New in 1.3.2. When a restart turns a new pack down as too new to take unwatched, the bar it raises offers **Install it now**. That bar arrives as the restarted server comes back up, so in 1.3.1 the press always met a server that counted as up: the write was refused in a toast that was gone five seconds later, and the bar had already been marked read. Nothing on screen said anything after that.
+
+From 1.3.2 a press while any server on this BepInEx is up writes nothing and asks instead:
+
+> **Install BepInEx once the servers stop?**
+>
+> A server on this BepInEx is up, so BepInEx 5.4.2360 cannot go in right now. Queue it and it installs the next time every server on this BepInEx is stopped. Or stop them now: each one saves its world, BepInEx goes in, and the ones that were up start again. Still up: Default.
+
+There are three answers.
+
+- **Queue it** keeps your yes for later. The bar you pressed goes, and a **BepInEx update queued** bar takes its place until the pack has gone in.
+- **Stop, install and start again** does it now. See below.
+- **Cancel** changes nothing, and the bar you pressed stays up.
+
+The bar you pressed is only marked read once the write has gone in or the queue has taken it. A refusal for any other reason puts that bar back with the reason written into it, so it outlasts the toast.
+
+## The queued update
+
+The **BepInEx update queued** bar names the version and the servers still up:
+
+> BepInEx 5.4.2360 goes in the next time every server on this BepInEx is stopped, because they all load the same one. Still up: Default.
+
+The row above the mod table says the same thing: `Version 5.4.2360 is queued and goes in the next time every server on this install is stopped.` The bar carries **Stop, install and start again** and **Cancel the update**. Cancel takes the queue off and nothing is written.
+
+The queue goes in at the first of these moments when nothing on this BepInEx is up:
+
+- a server stops, whether you stopped it or stop when empty did
+- a restart window, after the server is down and before it comes back up
+- a server starts, before anything else in the start
+
+A stop when empty that is about to shut Windows down is the one stop it waits past. Windows goes down a minute later, and a write cut short there leaves an install that loads neither version, so the queue waits for the next start instead.
+
+It takes the pack Thunderstore serves at that moment, which may be newer than the one you were shown, and what it tells you afterwards names the version that actually went in. It is your own press, so the 72 hour wait does not hold it, and it runs with the Upkeep switch off as well. The switch is not changed by it.
+
+It is kept on disk, so closing BakaLoader does not lose it. The next start of any server on this BepInEx puts it in before anything else.
+
+When it cannot run yet, it stays queued and the bar says why: a server still up, a file something else has open, Thunderstore not answering, or another BepInEx write already running. Any other refusal, a download that does not match its listing for one, is not something trying again would fix, so the queue is taken off and the bar says what went wrong.
+
+## Stop, install and start again
+
+This stops every server on this BepInEx that is up, waits for each one to save its world and close, writes the queued pack, and starts again exactly the servers it stopped. A server you had already stopped stays stopped. The button greys while it runs, and a second press is told BepInEx is already being written.
+
+It will not start when a server BakaLoader did not launch is running out of this install, from the Steam library or a shortcut. It refuses before stopping anything and names that server by its folder, because BakaLoader cannot stop it, and stopping the others for a write that still could not run would take worlds down for nothing.
+
+If a server does not go down in time, nothing is written and nothing it had stopped is started again, so you are not left with one world back up beside one that would not go down:
+
+> These servers did not stop in time, so BepInEx was not written and nothing was started again. The update is still queued. Still up: Default.
+
+That sentence stays on the row until the next write, and the queue stays too.
+
+## Check BepInEx now
+
+**Check BepInEx now** is on the BepInEx row on the [Mods](Mods) screen whenever there is a BepInEx to check, and under the BepInEx switch in Upkeep. It asks Thunderstore what a write would read and writes nothing. It answers in one of four ways:
+
+- the pack here is the current one: `BepInEx 5.4.2361 is the current pack, so there is nothing to update.`
+- a newer pack a restart would take: `Thunderstore has BepInEx 5.4.2361, which is newer than the one here.`
+- a newer pack a restart would turn down, the 72 hour wait or one of the rules beside it: the same bar that restart would raise comes back, even if you closed it for that pack, because you asked
+- Thunderstore did not answer: the sentence for that, and nothing is recorded and no bar goes up
 
 ## A world running with no mods
 
@@ -429,6 +492,28 @@ After the download it can still decline, and the row says which of these it was:
 
 If the step throws for any reason, the restart still happens and the row says what did not land. The world coming back up matters more than the loader being a version behind.
 
+## The queue on disk
+
+The queue is `bepInExQueuedUpdate` in the app preferences. It holds the version you were shown, when you said yes, and the answers your press carried, such as writing over an install BakaLoader did not make, so the write that runs later carries the same answers and does not ask again. A file from 1.3.1 has no such key and reads as nothing queued.
+
+The write it runs is a manual one, the same as a press on the row, and it takes the current pack. When it ends:
+
+- written: the queue is taken off, and the outcome names what went in
+- a server up, a locked file, no answer from Thunderstore, or another write in the slot: the queue stays, with that reason on the bar
+- anything else: the queue is taken off, and the failure stands on the bar the way a restart window's failure does
+
+Only the yes that ran is taken off. A newer yes given while a write was running stays queued.
+
+Where it runs. The stop hook skips a stop that is the first half of a restart, because the restart window runs the queue itself in the gap, and it skips a stop with the Windows power-off due. In a restart window the queue is the whole loader step when there is one: the ordinary plan, which is where the consent switch and the 72 hour wait are read, does not run after it, so there is one write per window. A start runs it first, before the switch is read and before the companion plugins go in. The start that follows a restart window, or Stop, install and start again, skips it, because that step has just run it.
+
+## How Stop, install and start again waits
+
+It takes the BepInEx write slot first, which is also its latch, so it and every other write are one at a time. It asks for the servers BakaLoader did not start before anything else, and any at all refuses. It then takes a list of the servers that are up, asks each one to stop, and looks again every quarter of a second, asking again any that is still coming up. It waits as long as the longest save wait among them plus the close grace, the same deadline closing BakaLoader uses. Then it runs the queued write, and starts each server on the list through the ordinary start path, launch guard included, whatever the write came to: a world left down after a loader update is an outage.
+
+## How Check BepInEx now decides
+
+It reads the same listing a write reads, with twenty seconds to answer, compares it with the install, and asks the rule a restart window would apply. A pack a window would refuse is recorded as that refusal under the same key the window would use, and the key of a closed bar is cleared only when it is that exact key. That is why a check brings back a bar you closed for the same pack and never one for a different fact. It takes no write slot and touches no file.
+
 ## What you are told afterwards
 
 A restart happens with nobody watching, so a line in the log is not telling anybody. What the last unattended write came to stands on the condition bar until you close it:
@@ -499,9 +584,9 @@ For the four reasons a press cannot help with (another mod manager drives this i
 
 **Can I keep one server on an older BepInEx?** Not on a shared install. Give it a fully isolated install when you create it, and it still shares core with the base, so the honest answer is no. Two BepInEx versions on one machine means two separate installs of the game server.
 
-**It says a pack is waiting and never goes in.** Something on that install is always up. Stop every server on it once and the next restart window writes it, or press **Update to the current pack** on the row while they are all stopped.
+**It says a pack is waiting and never goes in.** Something on that install is always up. Stop every server on it once and the next restart window writes it, or press **Update to the current pack** on the row while they are all stopped. From 1.3.2 the bar's **Install it now** can also queue it, or stop them for you and start them again. See [the queue](#install-it-now-with-a-server-up-the-queue).
 
-**It says a pack came out too recently.** That is the 72 hour wait. A restart will take it once the pack has been listed three days; the button takes it now.
+**It says a pack came out too recently.** That is the 72 hour wait. A restart will take it once the pack has been listed three days; the button takes it now. **Check BepInEx now** asks again whenever you like.
 
 **My BepInEx broke and I want the old one back.** Press **Put the saved copy back** on the row. If the row is not offering it, there is no saved copy on that install, which means BakaLoader has not replaced anything there yet.
 
