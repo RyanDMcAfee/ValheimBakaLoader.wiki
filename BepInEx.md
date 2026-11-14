@@ -19,7 +19,7 @@ The row carries a version, a pill, a sentence and, in most of its states, a butt
 | Pill | What it means | The button |
 | --- | --- | --- |
 | **Missing** | `Not installed, so nothing in this list would load.` | **Install BepInEx** |
-| **Looked after** | `Kept up to date by BakaLoader.` | none, because the next restart window moves it |
+| **Looked after** | `Kept up to date by BakaLoader.` | **Install now** once a newer pack is known, and otherwise none, because the next moment every server is down moves it |
 | **Yours to update** | `BakaLoader put this pack in and is not looking after it.` | **Update to the current pack** |
 | **Outside** | `Installed outside BakaLoader, so there is no telling whether a newer pack is out.` | **Update to the current pack**, which asks first |
 | **Outside** (after a drift) | `Something else has written to this BepInEx since BakaLoader put it there, so BakaLoader stopped looking after it.` | **Update to the current pack**, which asks first |
@@ -214,6 +214,20 @@ The step that moves BepInEx runs inside the restart window, with the server down
 
 It costs one version lookup. An unreachable Thunderstore writes nothing and the server still comes back.
 
+## When a known update goes in on its own
+
+New in 1.3.3. With **kept up to date** on, a newer pack BakaLoader already knows about goes in at the next moment every server on this BepInEx is down, and there are three of those:
+
+- a restart window, as before
+- the stop of the last server that was up, whether you pressed Stop or stop when empty did
+- just before a start, when nothing else on this BepInEx is up
+
+Known means a restart window found it and had to wait, **Check BepInEx now** found it, or a restart left it alone for the 72 hour wait and that wait is now over. Nothing asks Thunderstore at a stop or a start unless one of those is true, so a stop and a start on a current install cost nothing at all. The 72 hour wait and every other rule a restart keeps hold here too. A stop with Windows about to shut down writes nothing, for the same reason the queue waits past it, and a start never goes ahead while a write a stop began is still running.
+
+### Two servers on one BepInEx
+
+Two servers that share a BepInEx and restart on schedules of their own are never both down by themselves, so a restart window on one always finds the other up. Up to 1.3.2 that meant the pack waited for ever. From 1.3.3 stopping both by hand puts it in at the second stop, and **Install now** on the row, or **Stop, install and start again** on the waiting bar, does it in one press: players get a minute's warning, both servers go down, BepInEx goes in, and both come back.
+
 ## The 72 hour wait
 
 None of this applies to a REPAIR. Putting back a file an antivirus took is not a new loader going in: the pack that comes back is the one the note names, which is the one already running on this install, so the three day wait and the rules beside it have nothing to say about it and do not hold it up.
@@ -246,13 +260,15 @@ One install, one BepInEx. A server profile with its own isolated install still s
 
 That is why the row is not per profile, why it names the profiles it covers, and why a write is refused while any of them is up.
 
-Every button on the row that would write the loader is greyed while that is true, rather than failing when you press it, and hovering it says why:
+Install, repair and restore are greyed while that is true, rather than failing when you press them, and hovering one says why:
 
 > Stop the servers that are up first. BakaLoader counts them as loading this same BepInEx.
 
 A write asked for anyway comes back naming them: `BakaLoader counts these servers as loading this same BepInEx, so nothing is written while one of them is up. Still up: Midgard, Test.` While a write is actually running, the same buttons are greyed with `BepInEx is being written right now.` instead.
 
-The unattended path defers rather than writing: a **BepInEx update waiting** row appears on [the condition bar](The-condition-bar), naming the version and which servers it is waiting for, and the write happens at the next window when they are all down.
+**Install now** and **Update to the current pack** are the exception from 1.3.3. They are never greyed for a server being up: pressed then, they ask the queue question below, which can stop the servers and do it now. Only a write already running greys them.
+
+The unattended path defers rather than writing: a **BepInEx update waiting** row appears on [the condition bar](The-condition-bar), naming the version and which servers it is waiting for, and the write happens at the next moment they are all down: a restart window, the last stop, or the next start. The row carries **Stop, install and start again** for when that moment is now.
 
 A server BakaLoader did not start counts too. Before a write it looks for a live `valheim_server` process running out of this install, whether or not BakaLoader is the thing that launched it, and refuses with the same sentence.
 
@@ -262,6 +278,10 @@ The reason is not caution for its own sake. Replacing `BepInEx/core` under a wor
 
 A profile whose install is on another drive holds real copies of the loose loader files rather than hard links to the base's. After every write that finished, those copies are refreshed from the base, so a profile never ends up running a new core under an old `winhttp.dll`. A profile with its own real `BepInEx\core`, rather than a link to the base's, is left entirely alone.
 
+## Install now
+
+New in 1.3.3. With BakaLoader keeping BepInEx up to date, the row offers **Install now** beside **Check BepInEx now** whenever a newer pack is already known: one waiting, one a restart left alone for the 72 hour wait, or one you queued. It is your own press, so the 72 hour wait does not hold it and it writes with the Upkeep switch off as well. With nothing up it writes straight away and says which version went in. With a server up it asks the queue question below. On the other states the row's **Update to the current pack** is this same press, so there is never a second button doing the same thing.
+
 ## Install it now with a server up: the queue
 
 New in 1.3.2. When a restart turns a new pack down as too new to take unwatched, the bar it raises offers **Install it now**. That bar arrives as the restarted server comes back up, so in 1.3.1 the press always met a server that counted as up: the write was refused in a toast that was gone five seconds later, and the bar had already been marked read. Nothing on screen said anything after that.
@@ -270,12 +290,12 @@ From 1.3.2 a press while any server on this BepInEx is up writes nothing and ask
 
 > **Install BepInEx once the servers stop?**
 >
-> A server on this BepInEx is up, so BepInEx 5.4.2360 cannot go in right now. Queue it and it installs the next time every server on this BepInEx is stopped. Or stop them now: each one saves its world, BepInEx goes in, and the ones that were up start again. Still up: Default.
+> A server on this BepInEx is up, so BepInEx 5.4.2360 cannot go in right now. Stop, install and start again does it now: players on a server get a one-minute warning, the servers still up stop and save their worlds, BepInEx goes in, and the same servers start again. Or queue it, and it goes in the next time every server on this BepInEx is down. Still up: Default.
 
-There are three answers.
+There are three answers. The same question opens from the row, from the bar a restart raised, and from the waiting bar.
 
+- **Stop, install and start again** does it now, and is the one in colour. See below.
 - **Queue it** keeps your yes for later. The bar you pressed goes, and a **BepInEx update queued** bar takes its place until the pack has gone in.
-- **Stop, install and start again** does it now. See below.
 - **Cancel** changes nothing, and the bar you pressed stays up.
 
 The bar you pressed is only marked read once the write has gone in or the queue has taken it. A refusal for any other reason puts that bar back with the reason written into it, so it outlasts the toast.
@@ -305,6 +325,10 @@ When it cannot run yet, it stays queued and the bar says why: a server still up,
 ## Stop, install and start again
 
 This stops every server on this BepInEx that is up, waits for each one to save its world and close, writes the queued pack, and starts again exactly the servers it stopped. A server you had already stopped stays stopped. The button greys while it runs, and a second press is told BepInEx is already being written.
+
+### The one-minute warning
+
+New in 1.3.3. A server with players on gets the warning a manual restart gives before it goes down: `Server restarting in 1 minute!`, then 30 seconds, then 10, then `Server restarting NOW!`, with the same countdown chip on screen that a manual restart shows. The words say restarting because the server does come back. A server with nobody on stops at once, and so does one with RCON off, exactly as a manual restart would. Every server is warned at the same moment, so two busy servers cost one minute and not two, and nothing is written until the last of them is down. A toast says who was warned the moment the countdowns start. A restart countdown already running on a server is replaced by this one: the players do not hear it called off, they hear one countdown, and the server goes down once and comes back once.
 
 It will not start when a server BakaLoader did not launch is running out of this install, from the Steam library or a shortcut. It refuses before stopping anything and names that server by its folder, because BakaLoader cannot stop it, and stopping the others for a write that still could not run would take worlds down for nothing.
 

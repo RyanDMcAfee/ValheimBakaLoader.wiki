@@ -2,6 +2,18 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.3.3
+
+**Install now for BepInEx, with a warning for players.** An update found by a restart or by Check BepInEx now only ever went in at a scheduled restart, and with two servers on one BepInEx a restart of one always met the other still up, so it never went in at all (issue 31). The BepInEx row now offers Install now beside Check BepInEx now as soon as a newer pack is known, and the waiting bar offers Stop, install and start again. With nothing up, Install now writes at once. With a server up it asks first, and Stop, install and start again gives players on each server the same one-minute warning a manual restart gives, stops the servers and saves their worlds, puts BepInEx in once all of them are down, and starts the same servers again. An empty server stops without the wait. A restart countdown already running on a server is replaced by this one, so players hear one countdown and the server comes back once.
+
+**A found update goes in at the last stop or the next start.** While BakaLoader keeps BepInEx up to date, a newer pack it already knows about now goes in the next time every server on that BepInEx is down: at a restart as before, when the last of them stops, or just before the next start. The 72 hour wait for unwatched installs still applies. A stop or a start never asks Thunderstore anything unless a newer pack is already known.
+
+**Mods table sorting.** Status sorts by a fixed order that is the same in every language (issue 34): Update, Held, Not listed, Not checked, Local, Off, Current, Bundled on the first click, and the reverse on the second. It used to sort only on whether an update was waiting, so a list with no updates never moved. Updated and Installed on treat an empty date as the lowest value, the way Thunderstore latest treats an empty version, so Hexium-only and Local rows no longer sit at the bottom both ways round. The sentence that named the sort no longer takes room in the head, where it shifted the search box and the buttons on every click; the header's arrow and colour say it, and screen readers still hear it.
+
+**Restarts when RCON cannot be reached.** With RCON switched on but not answering, a scheduled restart, or a restart with players online, logged that it was restarting without the in-game warning and then left the server running. It now restarts, as the line says.
+
+This release carries language packs for Japanese, Russian, Simplified Chinese and Traditional Chinese, and the client companion zip.
+
 ## 1.3.2
 
 **A BepInEx update waits for the next stop.** The bar a restart raises for a pack too new to put in unwatched arrives while the server is starting again, so its Install it now always met a running server, failed in a toast and left nothing behind (issue 31). Now it asks whether to queue the update. A queued update goes in the next time every server on that BepInEx is stopped, inside a restart, at a plain stop or before the next start, and survives BakaLoader closing. The bar offers Stop, install and start again, which starts again only the servers that were running, and Cancel the update. Check BepInEx now asks Thunderstore by hand. A refusal names each server once. [BepInEx](BepInEx)
