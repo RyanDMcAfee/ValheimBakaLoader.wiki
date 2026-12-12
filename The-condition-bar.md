@@ -192,7 +192,9 @@ Title `Mod updates`. Severity information.
 
 > 2 mods have newer versions on Thunderstore. New versions load the next time the server starts.
 
-`Review in Mods` goes to the [Mods](Mods) screen.
+`Review in Mods` goes to the [Mods](Mods) screen and closes the row on the way, the same as `Dismiss` (new in 1.3.4): the same number of updates does not raise it again.
+
+New in 1.3.4, while the row stands with you on the Mods screen, where the list it talks about is already in front of you, `Dismiss` counts down from ten, for example `Dismiss (7)`, and closes the row when it reaches nothing, the same as a press on it. The count waits while the pointer is on the bar or a button of it has the keyboard, while the window is behind another one or minimized, and while another row has the bar. Leave the Mods screen and the count stops and the row stays, with a plain `Dismiss`; come back with the row still up and it starts from ten again.
 
 ## Restart pending
 

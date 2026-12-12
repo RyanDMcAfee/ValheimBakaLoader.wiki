@@ -18,7 +18,7 @@ Open the [Mods](Mods) screen. Beside `Add from Thunderstore` there is a button c
 4. Press `Review`. The dialog has two sections, `Mods` and `Configs`. Press a section's head to fold it away or open it again. `Mods` is one table with a state for each mod: `Add` for a mod the profile has and this server does not, `Update` for one the server has at a different version (the server's version and the profile's are both shown), and `Only here` for one this server has and the profile does not. The mods that are already the same are folded under one line, for example `40 mods already the same`. The first time you review a profile nothing is ticked.
 5. Tick what you want, one at a time or with `Tick all` in the section's head (`Untick all` takes them off again). The head counts as you go, for example `2 of 5 ticked`. Then press `Install what is ticked`. It stays greyed out until something is ticked. `Not now` closes the dialog and changes nothing.
 
-Press `Following a Gale profile` any time to open or close that line, with `Check now`, `Review` and `Forget` beside it. Until 1.2.17 the box for the code sat under the BepInEx row all the time, on every server, whether it followed a profile or not.
+Press `Following a Gale profile` any time to open or close that line, with `Check now`, `Review` and `Forget` beside it. Until 1.2.17 the box for the code sat under the BepInEx row all the time, on every server, whether it followed a profile or not. New in 1.3.4, the line is the last row of the Mods heading, under the buttons, so it stays at the top of the screen with the button that opened it. Before that it opened above the table, and on a screen scrolled down a long list it opened out of sight, behind the heading.
 
 The mods go in one at a time, with the same progress line and the same messages the Mods screen shows when you paste a link. They load the next time the server starts.
 
@@ -62,6 +62,8 @@ Tick a file to write it, or press `Tick all` in the section's head. A file you l
 
 While the server is running, the section says so in a sentence and the button is greyed out. Stop the server first: a running server can write its configs back over the new ones.
 
+The review follows the server while it is open. Stop the server from the header and the sentence goes and the button comes on where it stands, with your ticks kept, so there is no need to close the review and open it again; start it and the button greys again. The same goes for a realm that shares this server's install. New in 1.3.4.
+
 Before a file is replaced, the one on the server is copied into `BepInEx\.bakaloader-config-backups\<date-time>\`, under the same folders it had in `BepInEx\config`. Each apply makes its own dated folder. To go back, copy the file from there over the new one.
 
 ### Only here
@@ -99,6 +101,7 @@ The comparison is made against the server's own plugins folder, read the same wa
 
 - **to add**: in the profile, switched on, not on the server
 - **to update**: on the server at a different version, higher or lower; the server follows the profile, and the dialog marks a step down as older
+- **kept**: from 1.3.4 (issue 36-6), on the server at a newer version than the profile pins, where that copy was installed from a zip on this PC or from [Hexium](Hexium). That is a test build you put there on purpose, so it is never put back to the pin: the row says `Kept` with both versions, for example `1.3.0-rc.1, the profile pins 1.2.9`, has no tick, is left out of `Tick all` and the counts, and never raises the condition bar row on its own. Hover `Kept` for the reason. When the profile pins that version or a newer one, the row is `same` or `to update` again as usual. A copy from Thunderstore, or one whose version cannot be read as a version, is treated as before.
 - **same**: nothing to do
 - **unticked**: you said no to it earlier
 - **switched off**: off in the profile, so skipped

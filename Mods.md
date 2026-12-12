@@ -278,7 +278,7 @@ Two rules sit on top of that table. **A config file that is already there is nev
 
 New in 1.2.15 (issue 20).
 
-**How to use it.** Stop the server, right click the mod and pick `Switch off`. The row dims and its Status reads `Off`. Pick `Switch on` from the same menu to bring it back; it loads at the next start. Both are greyed while the server is up, with the reason in the tooltip, because its files are loaded while it runs.
+**How to use it.** Stop the server, right click the mod and pick `Switch off`. The row dims and its Status reads `Off`. Pick `Switch on` from the same menu to bring it back; it loads at the next start. Both are greyed while the server is up, with the reason in the tooltip, because its files are loaded while it runs. A menu you opened while the server ran follows it: the moment the server has stopped, both come on where they stand, with no need to open the menu again, and a start greys them again just as fast. While the server is still stopping, the tooltip says it is waiting for that. New in 1.3.4.
 
 **How it works.** It is the r2modman and Gale convention: every `.dll` in the mod's plugins folder, and in its patchers and monomod folders if it has them, is renamed to `.dll.old`, and BepInEx loads only files that end in `.dll`. Switching on renames them back. Nothing is deleted, the mod keeps its version, its folder and its row, and nothing under `BepInEx\config` is touched either way.
 
@@ -300,7 +300,7 @@ When a start breaks after you added a few mods, the quickest way to find the one
 - `Switch off ticked` switches off every ticked mod that is on.
 - `Switch on ticked` switches on every ticked mod that is off.
 
-The bar counts what is ticked and what is shown. The two switch buttons are greyed while the server is up, with the reason in the tooltip, for the same reason the row menu's are. The three tick buttons and the boxes stay open while it runs, so you can get the next half ready before you stop it. A button with nothing to do is greyed, such as `Untick all` with nothing ticked.
+The bar counts what is ticked and what is shown. The two switch buttons are greyed while the server is up, with the reason in the tooltip, for the same reason the row menu's are, and they follow the server as it starts and stops. The three tick buttons and the boxes stay open while it runs, so you can get the next half ready before you stop it. A button with nothing to do is greyed, such as `Untick all` with nothing ticked.
 
 Ticks stay put through a search, a sort and a scan. A tick on a row the search is hiding still counts, and the bar says how many are hidden. Before it switches a set that includes hidden rows, BakaLoader asks first and lists every mod it is about to switch, so nothing changes that you cannot see. Switching to another server clears the ticks, and a scan drops the tick of any mod that is no longer in the folder.
 
@@ -457,7 +457,7 @@ When a scan finds updates, a notice sits above the page:
 
 > Mod updates. 2 mods have newer versions on Thunderstore. New versions load the next time the server starts.
 
-with a `Review in Mods` button. It stays until you deal with it or dismiss it.
+with a `Review in Mods` button. It stays until you deal with it or dismiss it. New in 1.3.4, `Review in Mods` closes it as it takes you to the list, and on the Mods screen itself the `Dismiss` button counts ten seconds down and then closes it. The count waits while the pointer or the keyboard is on the bar and while the window is out of sight, and it stops if you leave the Mods screen, where the notice then stays. See [The condition bar](The-condition-bar#mod-updates).
 
 New in 1.1.0, a dismissal sticks. It is remembered against the number of waiting updates, so the notice no longer comes back on the next redraw of the screen, which it used to do on every letter typed into the mod search. A mod that picks up an update afterwards changes the count and raises the notice again, and taking the updates forgets the dismissal altogether.
 

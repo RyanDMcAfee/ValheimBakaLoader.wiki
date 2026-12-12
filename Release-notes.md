@@ -2,6 +2,26 @@
 
 The full notes for every release are on the [releases page](https://github.com/RyanDMcAfee/ValheimBakaLoader/releases). These are the ones that matter for anything written in this wiki.
 
+## 1.3.4
+
+**Reduce motion.** Settings, App tab, This computer has a new switch, Reduce motion (issue 37). It holds the fire on the Dashboard on one still frame and stops the glowing letters, the blinking cursor and the log lines sliding in, so nothing in the window keeps repainting while a server sits idle. Turn it on when you manage the server PC over a remote desktop connection, where every moving pixel has to cross the link. It is off by default and takes effect at once. The window already went still when it was minimized or behind another window; this is for when you are looking at it. Turning animation effects off in Windows now does the same while BakaLoader is open, not only at the next launch, and covers every endless animation, not some of them. A still fire no longer goes blank after the window changes size.
+
+**Toasts keep their place over a dialog.** Installing from the Gale profile review or from Add from link fired toasts and then opened a second dialog a moment later, and the toasts already on screen rode up to that dialog's buttons and back (issue 35). A toast on screen now never travels upward, and a toast fired by a dialog's OK appears after that dialog has closed, at the foot where it belongs.
+
+**Menus and dialogs follow the server.** An open right click menu, the tick bar, the Remove confirm, the needs dialog and the Gale review each read whether the server was running once, when they opened, so after a stop you had to close and reopen them before Install, Remove or Switch off would work (issue 36). They now follow the server as it stops and starts, with what you ticked or typed left alone. While the server is still stopping, the greyed action says so.
+
+**Mods page.**
+
+- The line that Following a Gale profile opens is now part of the head that stays at the top of Mods, so it shows wherever you have scrolled to.
+- Review in Mods on the mod updates bar also closes the bar. When the bar stands while you are already in Mods, its Dismiss button counts down from ten and the bar tidies itself. The count waits while the pointer is on the bar or the window is in the background.
+- In the Gale review and the test copy review, a mod you installed from a zip or from Hexium that is newer than the version the profile pins is shown as Kept. It is never ticked and never counted as waiting, so following a profile no longer offers to roll a test build back. When the profile catches up, the row goes back to normal by itself.
+
+**A test copy can replace its earlier test character.** Making a test copy with a character that already has a test character used to stop there. You can now choose to replace it with a fresh copy. BakaLoader first backs the old one up into its own backups folder and reads the backup back; if that fails, nothing is replaced. The dialog says where the backup goes and the log records the path. Only the test character BakaLoader itself made from that same character can be replaced, never the original, and never while the Valheim game is running on this PC.
+
+**A server's own copy follows a game update.** After Steam updated the Valheim dedicated server, a server that runs from its own copy of the game folder could fail to start with a Unity version error, because the copy still held the server program and Unity files from before the update. The copy now follows the main install at every start, and when an old server window or crash box still holds a file it names that file instead of starting a server that would crash. The host's own doorstop_config.ini and start scripts are left alone. [Multiple servers](Multiple-servers#what-separate-install-actually-does)
+
+This release carries language packs for Japanese, Russian, Simplified Chinese and Traditional Chinese, and the client companion zip.
+
 ## 1.3.3
 
 **Install now for BepInEx, with a warning for players.** An update found by a restart or by Check BepInEx now only ever went in at a scheduled restart, and with two servers on one BepInEx a restart of one always met the other still up, so it never went in at all (issue 31). The BepInEx row now offers Install now beside Check BepInEx now as soon as a newer pack is known, and the waiting bar offers Stop, install and start again. With nothing up, Install now writes at once. With a server up it asks first, and Stop, install and start again gives players on each server the same one-minute warning a manual restart gives, stops the servers and saves their worlds, puts BepInEx in once all of them are down, and starts the same servers again. An empty server stops without the wait. A restart countdown already running on a server is replaced by this one, so players hear one countdown and the server comes back once.

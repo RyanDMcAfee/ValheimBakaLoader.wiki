@@ -16,6 +16,8 @@ Symptoms, likely causes and what to check. If none of this covers it, the log us
 
 **BakaLoader will not close.** Same cause: "An update is running. BakaLoader will close when it finishes." It closes by itself when the update is done. A second close click within ten seconds insists, unless steamcmd is writing files right then.
 
+**"Failed to initialize player" or "Invalid serialized file version" right after a Valheim update.** A server with its own copy of the install was still running the server program from before the update against the new game data. From 1.3.4 the copy is brought up to date at every start, so pressing Start again is the fix. If the start is refused with "This server's own copy of the game folder could not be brought up to date", an old server window or crash box still holds the file it names: close it and start again. See [Multiple servers](Multiple-servers#what-separate-install-actually-does).
+
 **A validation error when you press Save Config.** The server name cannot equal the world name, the RCON port cannot equal the game port, the save interval cannot be larger than either backup interval, and the password has rules. The message names the one that failed.
 
 ## Players cannot join

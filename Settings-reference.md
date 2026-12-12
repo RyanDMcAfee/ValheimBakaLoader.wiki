@@ -77,6 +77,7 @@ Server name must not equal the world name. Password rules apply when password va
 | Messages to players (App tab) | `playerMessageLanguage` | the language of the in-game restart countdown and of the Discord posts. `same` follows the interface, `en` pins it to English, and a language code pins it to that language | Immediately, read fresh when a sentence is written |
 | (the globe in the title bar) | `language` | the language the interface is shown in: `en`, or the code of a pack you have installed | Immediately, with no reload |
 | Start minimized (App tab) | `startMinimized` | the window opens minimized to the taskbar | Next app launch |
+| Reduce motion (App tab) | `reduceMotion` | holds the Dashboard fire on one still frame and stops the endless glows, the blinking cursor and the log line slide. Turning off Animation effects in Windows does the same, and either one is enough. For a window watched over a remote desktop connection, where every moving pixel crosses the link. Off when the key is missing | Immediately |
 | Require a 5 character password (Settings) | `enablePasswordValidation` | stops a start whose password breaks Valheim's own rule, rather than letting the game turn it down | Next server start |
 | Start BakaLoader with Windows (App tab) | `startWithWindows` | writes or removes the Windows Run entry for your own account | Immediately, and only when this switch itself moved |
 | Share anonymous usage stats (App tab) | `shareAnonymousStats` | allows the heartbeat | Immediately, read fresh on every beat |
